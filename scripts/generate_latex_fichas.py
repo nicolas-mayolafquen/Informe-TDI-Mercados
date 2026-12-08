@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""Genera las tablas LaTeX del Grupo 2 desde data/processed/grupo2_fichas.json.
+
+Contrato: docs/context/04_pipeline_datos_excel.md, sección 2.B.
+
+Salidas (en --out, por defecto report/generated/; no editar a mano):
+  tabla_unidades_analisis.tex     resumen de unidades de análisis (Sección 1)
+  tabla_comparativa_regional.tex  matriz de los 10 ítems cerrados (Sección 4)
+  fichas_grupo2.tex               fichas completas en longtable (Sección 3)
+
+Uso:
+  python scripts/generate_latex_fichas.py [--json RUTA] [--out DIR]
+
+Reglas:
+- Los textos se copian íntegros desde el JSON (que a su vez viene del Excel). Solo se
+  escapan para LaTeX; nunca se resumen ni se completan.
+- Las fichas vacías se listan como pendientes y las celdas vacías llevan \\pendiente,
+  para que el log de LaTeX cuente lo que falta.
+- Cada archivo es autocontenido: trae su entorno, \\caption y \\label.
+- Un carácter que pdflatex no pueda componer detiene el script e indica dónde está.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from extract_excel import _URL, norm, recortar_url  # noqa: E402  (misma detección de URLs que la extracción)
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_JSON = ROOT / "data" / "processed" / "grupo2_fichas.json"
+DEFAULT_OUT = ROOT / "report" / "generated"
+CITA_BASE = r"\cite{el7018_base_fichas}"
+
+CERRADOS = [
+    "integracion_actividades", "estructura_propiedad", "existencia_mercado", "categoria_mayorista", "tipo_despacho",
+    "configuracion_nodal", "apertura_minorista", "comercializadores", "agregadores", "integracion_regional",
+]
+# Encabezados cortos de la matriz comparativa (el nombre completo va en la leyenda).
+ENCABEZADO_CORTO = {
+    "integracion_actividades": "Integr. de activi\\-dades",
+    "estructura_propiedad": "Propie\\-dad",
+    "existencia_mercado": "Merca\\-do mayo\\-rista",
+    "categoria_mayorista": "Catego\\-ría mayo\\-rista",
+    "tipo_despacho": "Despa\\-cho",
+    "configuracion_nodal": "Config. nodal",
+    "apertura_minorista": "Aper\\-tura mino\\-rista",
+    "comercializadores": "Comer\\-cia\\-liza\\-dores",
+    "agregadores": "Agre\\-ga\\-dores",
+    "integracion_regional": "Integr. regio\\-nal",
+}
+# Abreviaturas de las respuestas cerradas. La categoría mayorista se numera C1..C8 según
+# el orden de la hoja «Categorías mayoristas» (se arma en tiempo de ejecución).
+ABREVIATURAS = {
+    "Integración vertical": "IV",
+    "Separación parcial": "SP",
+    "Separación de actividades": "SA",
+    "Pública": "Púb.",
+    "Privada": "Priv.",
+    "Mixta": "Mixta",
+    "Sí": "Sí",
+    "No": "No",
+    "Despacho centralizado": "Cent.",
+    "Autodespacho": "Auto.",
+    "Coexistencia de ambos": "Coex.",
+    "Uninodal": "Uni.",
+    "Multinodal": "Multi.",
+    "Suministro cautivo": "Caut.",
+    "Apertura parcial": "Parc.",
+    "Apertura plena": "Plena",
+    "Sin información": "S/I",
+    "No aplica": "N/A",
+}
+# Etiquetas cortas para países con varias fichas: (ISO, texto que debe aparecer en el
+# nombre del sistema, etiqueta). Si ninguna calza, se usa el ficha_id y se avisa.
+ETIQUETAS_SUBSISTEMA = [
+    ("PK", "NGC", "Red Nacional"),
+    ("PK", "K-Electric", "K-Electric"),
+    ("PK", "Azad Jammu", "AJK"),
+    ("PK", "Gilgit", "Gilgit-Baltistán"),
+    ("LK", "LKA-1", "red nacional"),
+    ("LK", "LKA-2", "islas de Jaffna"),
+]
+
+# ---------------------------------------------------------------------------------------
+# Escapado LaTeX
+# ---------------------------------------------------------------------------------------
+
+_ESPECIALES = {
+    "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+}
+# Caracteres fuera de Latin-1 que pdflatex no compone con inputenc: se traducen.
+_UNICODE = {
+    "≥": r"$\geq$", "≤": r"$\leq$", "→": r"$\rightarrow$", "←": r"$\leftarrow$", "≈": r"$\approx$",
+    "−": "-", "‑": "-", " ": "~", "​": "", "﻿": "",
+}
+# Caracteres fuera de Latin-1 que inputenc (utf8) sí compone.
+_ADMITIDOS = set("–—‘’‚“”„†‡•…‰‹›€")
+
+
+class CaracterNoAdmitido(ValueError):
+    pass
+
+
+def _escapar(texto: str, donde: str) -> str:
+    """Escapa una línea de texto plano (sin saltos de línea)."""
+    salida = []
+    for ch in texto:
+        if ch in _ESPECIALES:
+            salida.append(_ESPECIALES[ch])
+        elif ch in _UNICODE:
+            salida.append(_UNICODE[ch])
+        elif ord(ch) < 0x7F or 0xA0 <= ord(ch) <= 0xFF or ch in _ADMITIDOS:
+            salida.append(ch)
+        else:
+            raise CaracterNoAdmitido(f"Carácter U+{ord(ch):04X} ({unicodedata.name(ch, '?')}) en {donde}: "
+                                     f"agrégalo a _UNICODE en scripts/generate_latex_fichas.py.")
+    return "".join(salida)
+
+
+def _unir_lineas(lineas: list[str]) -> str:
+    return r"\newline ".join(ln.strip() for ln in lineas if ln.strip())
+
+
+def tex(texto: str | None, donde: str = "") -> str:
+    """Escapa texto plano para LaTeX; los saltos de línea pasan a \\newline."""
+    if not texto:
+        return ""
+    return _unir_lineas([_escapar(ln, donde) for ln in texto.split("\n")])
+
+
+def tex_url(url: str, donde: str) -> str:
+    if any(c in url for c in "{}\\"):
+        raise CaracterNoAdmitido(f"URL con llaves o barra invertida en {donde}: {url}")
+    return r"\url{" + url + "}"
+
+
+def tex_fuente(texto: str | None, donde: str) -> str:
+    """Texto de la fuente íntegro, con cada URL envuelta en \\url{} (misma regex que la extracción).
+
+    Las URLs no cruzan saltos de línea, así que se procesa línea por línea."""
+    if not texto:
+        return ""
+    lineas = []
+    for linea in texto.split("\n"):
+        partes, pos = [], 0
+        for m in _URL.finditer(linea):
+            url = recortar_url(m.group(0))
+            partes.append(_escapar(linea[pos:m.start()], donde))
+            partes.append(tex_url(url, donde))
+            pos = m.start() + len(url)
+        partes.append(_escapar(linea[pos:], donde))
+        lineas.append("".join(partes))
+    return _unir_lineas(lineas)
+
+
+# ---------------------------------------------------------------------------------------
+# Utilidades
+# ---------------------------------------------------------------------------------------
+
+
+def etiqueta_corta(ficha: dict, n_fichas_pais: int, avisos: list[str]) -> str | None:
+    """None si el país tiene una sola ficha (basta el nombre del país)."""
+    if n_fichas_pais <= 1:
+        return None
+    for iso, clave, etiqueta in ETIQUETAS_SUBSISTEMA:
+        if ficha["iso"] == iso and ficha.get("sistema") and clave in ficha["sistema"]:
+            return etiqueta
+    avisos.append(f"{ficha['ficha_id']}: sin etiqueta corta; agregar a ETIQUETAS_SUBSISTEMA.")
+    return ficha["ficha_id"]
+
+
+def nombre_corto(ficha: dict, etiqueta: str | None) -> str:
+    return f"{ficha['pais']}: {etiqueta}" if etiqueta else ficha["pais"]
+
+
+def pendiente(texto: str) -> str:
+    return r"\pendiente{" + texto + "}"
+
+
+def encabezado(meta: dict, descripcion: str) -> list[str]:
+    return [
+        f"% {descripcion}",
+        "% Generado por scripts/generate_latex_fichas.py desde data/processed/grupo2_fichas.json.",
+        f"% Excel: {meta['fuente']} (SHA-256 {meta['sha256'][:12]}), extraído el {meta['generado']}.",
+        "% NO EDITAR A MANO: corregir el Excel y ejecutar `make tables`.",
+        "",
+    ]
+
+
+def fecha_extraccion(meta: dict) -> str:
+    a, m, d = meta["generado"][:10].split("-")
+    return f"{d}-{m}-{a}"
+
+
+# ---------------------------------------------------------------------------------------
+# 1. Tabla de unidades de análisis
+# ---------------------------------------------------------------------------------------
+
+
+def delimitacion(ficha: dict, k: int, n: int) -> str:
+    if ficha["estado"] == "vacía":
+        return "---"
+    if n > 1:
+        return f"Subsistema {k} de {n}"
+    alcance = norm(ficha.get("alcance_geografico"))
+    if not alcance:
+        return "Ficha única " + pendiente("alcance vacío en la base")
+    if "fragmentacion homogenea" in alcance or "agrupacion" in alcance:
+        return "Ficha única; agrupa redes aisladas con un mismo marco"
+    return "Ficha única nacional"
+
+
+def tabla_unidades(meta: dict, fichas: list[dict], por_pais: dict) -> str:
+    L = encabezado(meta, "Tabla de unidades de análisis del Grupo 2 (Sección 1).")
+    L += [
+        r"\begin{table}[H]",
+        r"\centering",
+        r"\caption{Unidades de análisis del Grupo 2. «Subsistema $k$ de $n$»: el país se divide en fichas "
+        r"independientes porque sus subsistemas tienen reglas, propiedad o mecanismos mayoristas distintos. "
+        r"La columna «Ficha» remite a la ficha completa, que incluye el alcance geográfico. "
+        r"Fuente: base común del curso~" + CITA_BASE
+        + f", extraída el {fecha_extraccion(meta)}; fecha de corte: " + r"\fechacorte.}",
+        r"\label{tab:unidades-analisis}",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabularx}{\linewidth}{@{}l c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm} l r@{}}",
+        r"\toprule",
+        r"País & ISO & Sistema o subsistema & Delimitación & Estado & Ficha \\",
+        r"\midrule",
+    ]
+    estado_txt = {"completa": "completa", "parcial": "parcial", "vacía": "pendiente"}
+    pais_previo = None
+    for f in fichas:
+        hermanas = por_pais[f["iso"]]
+        k, n = hermanas.index(f) + 1, len(hermanas)
+        if f["estado"] == "vacía":
+            sistema = pendiente("ficha sin completar")
+        elif f.get("sistema"):
+            sistema = tex(f["sistema"], f"{f['ficha_id']} sistema")
+        else:
+            sistema = pendiente("nombre del sistema vacío en la base")
+        nuevo_pais = f["iso"] != pais_previo
+        if pais_previo is not None and nuevo_pais:
+            L.append(r"\addlinespace[2pt]")
+        pais = tex(f["pais"]) if nuevo_pais else ""
+        iso = f["iso"] if nuevo_pais else ""
+        L.append(f"{pais} & {iso} & {sistema} & {delimitacion(f, k, n)} & {estado_txt[f['estado']]} & "
+                 rf"\ref{{ficha:{f['ficha_id']}}} \\")
+        pais_previo = f["iso"]
+    L += [r"\bottomrule", r"\end{tabularx}", r"\end{table}", ""]
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------------------------------
+# 2. Matriz comparativa regional
+# ---------------------------------------------------------------------------------------
+
+
+def tabla_comparativa(meta: dict, definicion: dict, fichas: list[dict], etiquetas: dict) -> str:
+    categorias = [c for c in definicion["categoria_mayorista"]["opciones"] if c != "Sin información"]
+    abrev = dict(ABREVIATURAS)
+    abrev.update({c: f"C{i}" for i, c in enumerate(categorias, 1)})
+
+    L = encabezado(meta, "Matriz comparativa regional del Grupo 2 (Sección 4).")
+    L += [
+        r"\begin{table}[H]",
+        r"\centering",
+        r"\caption{Matriz comparativa regional: respuesta de cada unidad de análisis en los diez ítems de lista "
+        r"cerrada. Abreviaturas bajo la tabla. Fuente: base común del curso~" + CITA_BASE
+        + f", extraída el {fecha_extraccion(meta)}; fecha de corte: " + r"\fechacorte.}",
+        r"\label{tab:comparativa-regional}",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{2.5pt}",
+        r"\renewcommand{\arraystretch}{1.25}",
+        r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}*{10}{>{\centering\arraybackslash}p{1.12cm}}@{}}",
+        r"\toprule",
+        "Unidad de análisis & " + " & ".join(ENCABEZADO_CORTO[k] for k in CERRADOS) + r" \\",
+        r"\midrule",
+    ]
+    for f in fichas:
+        fila = tex(nombre_corto(f, etiquetas[f["ficha_id"]]))
+        if f["estado"] == "vacía":
+            L.append(fila + r" & \multicolumn{10}{c}{" + pendiente("ficha sin completar") + r"} \\")
+            continue
+        resp = {it["clave"]: it for it in f["items"]}
+        celdas = []
+        for k in CERRADOS:
+            it = resp.get(k)
+            valor = (it or {}).get("respuesta")
+            if not valor:
+                celdas.append(pendiente("vacía"))
+            elif not it.get("respuesta_valida") or valor not in abrev:
+                celdas.append(pendiente("fuera de lista"))
+            else:
+                celdas.append(tex(abrev[valor]))
+        L.append(fila + " & " + " & ".join(celdas) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip", r"\begin{minipage}{\linewidth}", r"\scriptsize\raggedright"]
+
+    # Leyenda generada desde las listas del Excel.
+    grupos_leyenda = [
+        ("Integración de actividades", ["Integración vertical", "Separación parcial", "Separación de actividades"]),
+        ("Propiedad", ["Pública", "Privada"]),
+        ("Despacho", ["Despacho centralizado", "Autodespacho", "Coexistencia de ambos"]),
+        ("Configuración nodal", ["Uninodal", "Multinodal"]),
+        ("Apertura minorista", ["Suministro cautivo", "Apertura parcial"]),
+    ]
+    partes = []
+    for titulo, valores in grupos_leyenda:
+        partes.append(r"\textbf{" + titulo + ":} " + "; ".join(f"{abrev[v]} = {tex(v.lower())}" for v in valores))
+    partes.append(r"\textbf{Categoría mayorista:} " + "; ".join(f"C{i} = {tex(c.lower())}" for i, c in enumerate(categorias, 1)))
+    partes.append(r"\textbf{Comunes:} S/I = sin información; N/A = no aplica")
+    L.append(". ".join(partes) + ".")
+    L += [r"\end{minipage}", r"\end{table}", ""]
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------------------------------
+# 3. Fichas completas
+# ---------------------------------------------------------------------------------------
+
+
+# longtable corta página entre filas, nunca dentro de una. Un ítem con detalle o fuentes
+# muy largos se reparte en varias filas consecutivas (sin perder texto), agrupando párrafos
+# del detalle y líneas de la fuente hasta ~media página por fila. Anchos aproximados en
+# caracteres por línea de cada columna (0,47 y 0,29 \linewidth en carta, 11 pt).
+CAR_LINEA_DETALLE, MAX_LINEAS_DETALLE = 50, 26
+CAR_LINEA_FUENTE, MAX_LINEAS_FUENTE = 30, 32
+
+
+def repartir(segmentos: list[str], car_linea: int, max_lineas: int) -> list[list[str]]:
+    grupos, actual, alto = [], [], 0
+    for s in segmentos:
+        h = max(1, -(-len(s) // car_linea))
+        if actual and alto + h > max_lineas:
+            grupos.append(actual)
+            actual, alto = [], 0
+        actual.append(s)
+        alto += h
+    if actual:
+        grupos.append(actual)
+    return grupos
+
+
+def filas_item(it: dict, fid: str) -> list[str]:
+    donde = f"{fid} {it['celdas']['respuesta']}"
+    if not it["respuesta"]:
+        respuesta = pendiente("respuesta vacía")
+    elif it["respuesta_valida"] is False:
+        respuesta = tex(it["respuesta"], donde) + " " + pendiente("fuera de lista")
+    else:
+        respuesta = tex(it["respuesta"], donde)
+    rotulo = rf"\textbf{{{it['n']}. {tex(it['item'])}}}\newline {respuesta}"
+
+    lineas_det = [ln for ln in (it["detalle"] or "").split("\n") if ln.strip()]
+    lineas_fue = [ln for ln in (it["fuente_texto"] or "").split("\n") if ln.strip()]
+    grupos_det = repartir(lineas_det, CAR_LINEA_DETALLE, MAX_LINEAS_DETALLE) or [[]]
+    grupos_fue = repartir(lineas_fue, CAR_LINEA_FUENTE, MAX_LINEAS_FUENTE) or [[]]
+
+    filas = []
+    for i in range(max(len(grupos_det), len(grupos_fue))):
+        det = tex("\n".join(grupos_det[i]), f"{fid} {it['celdas']['detalle']}") if i < len(grupos_det) else ""
+        fue = tex_fuente("\n".join(grupos_fue[i]), f"{fid} {it['celdas']['fuente']}") if i < len(grupos_fue) else ""
+        if i == 0:
+            det = det or pendiente("detalle vacío")
+            fue = fue or pendiente("fuente vacía")
+        filas.append([rotulo if i == 0 else "", det, fue])
+    if it["fuente_texto"] and not it["fuentes"]:
+        filas[-1][2] += " " + pendiente("sin URL")
+    return [f"{a} & {b} & {c} \\\\" for a, b, c in filas]
+
+
+def ficha_tex(meta: dict, f: dict, etiqueta: str | None) -> list[str]:
+    fid = f["ficha_id"]
+    # Título corto (país o país: subsistema); el nombre completo va en los metadatos.
+    corto = tex(nombre_corto(f, etiqueta))
+    L = [f"% {'=' * 70}", f"% {fid}", f"% {'=' * 70}",
+         r"\Needspace{22\baselineskip}% título, metadatos y primeras filas en la misma página",
+         r"\nivelficha{" + corto + "}" + rf"\label{{ficha:{fid}}}", ""]
+    if f["estado"] == "vacía":
+        L += [pendiente(f"ficha sin completar en la base común a la fecha de extracción ({fecha_extraccion(meta)})"), ""]
+        return L
+
+    def meta_o_pendiente(valor, campo):
+        return tex(valor, f"{fid} {campo}") if valor else pendiente(f"{campo} vacío en la base")
+
+    L += [
+        r"\begingroup\footnotesize",
+        r"\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.1cm}>{\raggedright\arraybackslash}X@{}}",
+        rf"Ficha & {fid} (hoja «{tex(f['hoja'])}», celda {f['celda_ancla']}) \\",
+        rf"País (código) & {tex(f['pais'])} ({f['iso']}) \\",
+        rf"Sistema o subsistema & {meta_o_pendiente(f.get('sistema'), 'nombre del sistema')} \\",
+        rf"Alcance geográfico & {meta_o_pendiente(f.get('alcance_geografico'), 'alcance geográfico')} \\",
+        rf"Estado & {f['estado']}; {f['n_fuentes_unicas']} URL distintas citadas \\",
+        r"\end{tabularx}\par\smallskip",
+        r"\Needspace{10\baselineskip}% evita que la tabla empiece al pie de página solo con el encabezado",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\renewcommand{\arraystretch}{1.15}",
+        r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}"
+        r">{\raggedright\arraybackslash}p{0.47\linewidth}"
+        r">{\raggedright\arraybackslash\scriptsize}p{0.29\linewidth}@{}}",
+        r"\caption{Ficha " + fid + ": " + corto + ". Fuente: base común del curso~" + CITA_BASE
+        + r"; fecha de corte: \fechacorte.}" + rf"\label{{tab:ficha-{fid}}}\\",
+        r"\toprule",
+        r"Ítem y respuesta & Detalle o fundamento & Fuente o enlace \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\multicolumn{3}{@{}l}{\textit{Ficha " + fid + r" (continuación)}} \\",
+        r"\toprule",
+        r"Ítem y respuesta & Detalle o fundamento & Fuente o enlace \\",
+        r"\midrule",
+        r"\endhead",
+        r"\midrule",
+        r"\multicolumn{3}{r@{}}{\textit{Continúa en la página siguiente}} \\",
+        r"\endfoot",
+        r"\bottomrule",
+        r"\endlastfoot",
+    ]
+    dimension_previa = None
+    for it in f["items"]:
+        if it["dimension"] != dimension_previa:
+            # \\* impide el salto de página justo después del rótulo de la dimensión.
+            L.append(r"\rowcolor{azulmarino!8}\multicolumn{3}{@{}l}{\textbf{" + tex(it["dimension"]) + r"}} \\*")
+            dimension_previa = it["dimension"]
+        else:
+            L.append(r"\addlinespace[3pt]")
+        L += filas_item(it, fid)
+    L += [r"\end{longtable}", r"\endgroup", ""]
+    return L
+
+
+def fichas_tex(meta: dict, fichas: list[dict], etiquetas: dict) -> str:
+    L = encabezado(meta, "Fichas completas del Grupo 2 (anexo del informe).")
+    L.append("% Cada ficha se titula con \\nivelficha (definido en report/preamble.tex), lleva")
+    L.append("% \\label{ficha:<ficha_id>} y su longtable \\label{tab:ficha-<ficha_id>}.")
+    L.append("")
+    for f in fichas:
+        L += ficha_tex(meta, f, etiquetas[f["ficha_id"]])
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------------------------------
+# Programa principal
+# ---------------------------------------------------------------------------------------
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--json", type=Path, default=DEFAULT_JSON)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    args = ap.parse_args(argv)
+
+    if not args.json.exists():
+        print(f"No existe {args.json}. Ejecuta antes: python scripts/extract_excel.py", file=sys.stderr)
+        return 2
+    datos = json.loads(args.json.read_text(encoding="utf-8"))
+    meta, fichas = datos["metadata"], datos["fichas"]
+    definicion = {d["clave"]: d for d in datos["items_definicion"]}
+
+    por_pais = defaultdict(list)
+    for f in fichas:
+        por_pais[f["iso"]].append(f)
+    avisos: list[str] = []
+    etiquetas = {f["ficha_id"]: etiqueta_corta(f, len(por_pais[f["iso"]]), avisos) for f in fichas}
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    try:
+        salidas = {
+            "tabla_unidades_analisis.tex": tabla_unidades(meta, fichas, por_pais),
+            "tabla_comparativa_regional.tex": tabla_comparativa(meta, definicion, fichas, etiquetas),
+            "fichas_grupo2.tex": fichas_tex(meta, fichas, etiquetas),
+        }
+    except CaracterNoAdmitido as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    for nombre, contenido in salidas.items():
+        (args.out / nombre).write_text(contenido, encoding="utf-8", newline="\n")
+
+    estados = Counter(f["estado"] for f in fichas)
+    n_pend = sum(c.count(r"\pendiente{") for c in salidas.values())
+    print(f"Fichas: {len(fichas)} ({estados['completa']} completas, {estados['parcial']} parciales, {estados['vacía']} vacías)")
+    print(f"Marcas \\pendiente generadas: {n_pend}")
+    for a in avisos:
+        print(f"AVISO: {a}")
+    print(f"Salidas en {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

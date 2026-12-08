@@ -1,0 +1,37 @@
+% Tabla de unidades de análisis del Grupo 2 (Sección 1).
+% Generado por scripts/generate_latex_fichas.py desde data/processed/grupo2_fichas.json.
+% Excel: data/raw/Fichas_TI_EL7018_consolidado.xlsx (SHA-256 dcf1adc79bfe), extraído el 2026-12-08 13:43.
+% NO EDITAR A MANO: corregir el Excel y ejecutar `make tables`.
+
+\begin{table}[H]
+\centering
+\caption{Unidades de análisis del Grupo 2. «Subsistema $k$ de $n$»: el país se divide en fichas independientes porque sus subsistemas tienen reglas, propiedad o mecanismos mayoristas distintos. La columna «Ficha» remite a la ficha completa, que incluye el alcance geográfico. Fuente: base común del curso~\cite{el7018_base_fichas}, extraída el 08-12-2026; fecha de corte: \fechacorte.}
+\label{tab:unidades-analisis}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm} l r@{}}
+\toprule
+País & ISO & Sistema o subsistema & Delimitación & Estado & Ficha \\
+\midrule
+Afganistán & AF & Sistema Eléctrico Nacional de Afganistán (operado por Da Afghanistan Breshna Sherkat - DABS) & Ficha única; agrupa redes aisladas con un mismo marco & completa & \ref{ficha:G2-AF-1} \\
+\addlinespace[2pt]
+Bangladés & BD & Sistema Eléctrico Nacional Interconectado de Bangladés (National Grid) & Ficha única nacional & completa & \ref{ficha:G2-BD-1} \\
+\addlinespace[2pt]
+Bután & BT & \pendiente{ficha sin completar} & --- & pendiente & \ref{ficha:G2-BT-1} \\
+\addlinespace[2pt]
+India & IN & \pendiente{nombre del sistema vacío en la base} & Ficha única \pendiente{alcance vacío en la base} & parcial & \ref{ficha:G2-IN-1} \\
+\addlinespace[2pt]
+Maldivas & MV & \pendiente{ficha sin completar} & --- & pendiente & \ref{ficha:G2-MV-1} \\
+\addlinespace[2pt]
+Nepal & NP & \pendiente{ficha sin completar} & --- & pendiente & \ref{ficha:G2-NP-1} \\
+\addlinespace[2pt]
+Pakistán & PK & Sistema Nacional Interconectado (Red Nacional NGC / ISMO / CPPA-G — 11 XWDISCOs) & Subsistema 1 de 4 & completa & \ref{ficha:G2-PK-1} \\
+ &  & Sistema Eléctrico de K-Electric Limited (Concesión de Karachi y áreas adyacentes) & Subsistema 2 de 4 & completa & \ref{ficha:G2-PK-2} \\
+ &  & Sistema Eléctrico de Azad Jammu y Cachemira (AJK Electricity Department - AJKED / AJK PDO) & Subsistema 3 de 4 & completa & \ref{ficha:G2-PK-3} \\
+ &  & Sistemas Eléctricos Aislados de Gilgit-Baltistán (WPD GB y concesión PPP NPAK Energy en Hunza) & Subsistema 4 de 4 & completa & \ref{ficha:G2-PK-4} \\
+\addlinespace[2pt]
+Sri Lanka & LK & LKA-1 · Sistema interconectado nacional (red principal operada por el NSO) & Subsistema 1 de 2 & completa & \ref{ficha:G2-LK-1} \\
+ &  & LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu & Subsistema 2 de 2 & completa & \ref{ficha:G2-LK-2} \\
+\bottomrule
+\end{tabularx}
+\end{table}

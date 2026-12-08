@@ -2,7 +2,7 @@
   "metadata": {
     "fuente": "data/raw/Fichas_TI_EL7018_consolidado.xlsx",
     "sha256": "dcf1adc79bfe620722990748c2006a37f280188407e9c13e4d9865ce620dae1c",
-    "generado": "2026-12-08 12:43",
+    "generado": "2026-12-08 13:43",
     "fecha_corte": "2026-11",
     "script": "scripts/extract_excel.py",
     "zonas_fuente": "docs/reference/enunciado_TI_EL7018.pdf, p. 4",

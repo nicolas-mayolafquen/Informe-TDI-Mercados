@@ -1,6 +1,6 @@
 # Fichas del Grupo 2 — India y Asia Meridional
 
-> Generado por `scripts/extract_excel.py` desde `data/raw/Fichas_TI_EL7018_consolidado.xlsx` (SHA-256 `dcf1adc79bfe`) el 2026-12-08 12:43.
+> Generado por `scripts/extract_excel.py` desde `data/raw/Fichas_TI_EL7018_consolidado.xlsx` (SHA-256 `dcf1adc79bfe`) el 2026-12-08 13:43.
 > No editar a mano: los cambios se hacen en el Excel y se vuelve a ejecutar el script.
 > Fecha de corte de la clasificación: 2026-11.
 
@@ -408,7 +408,7 @@
 - <https://www.cercind.gov.in/2024/market_monitoring/Annual%20Report%202023-24.pdf>
 - <https://www.cercind.gov.in/2025/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20June%202025.pdf>
 - <https://cercind.gov.in/2025/market_monitoring/MMC%20Report_short%20term%20market_Oct%202025.pdf>
-- <https://ieefa.org/sites/default/files/2022-08/India>
+- <https://ieefa.org/sites/default/files/2022-08/India's%20Power%20Market%20Design%20Needs%20to%20Evolve.pdf>
 
 ### 5. Tipo de despacho — _Mercado mayorista_
 

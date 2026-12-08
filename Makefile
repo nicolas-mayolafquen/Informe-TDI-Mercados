@@ -1,28 +1,37 @@
 # Comandos reproducibles del proyecto EL7018 — Grupo 2 (India y Asia Meridional).
 # En Windows sin GNU make, usar `mingw32-make` (Strawberry Perl) con los mismos objetivos.
+#
+# Las reglas de datos dependen de archivos: `make tables` solo vuelve a extraer el Excel
+# si cambió el Excel o el script de extracción.
 
 PYTHON ?= python
 XLSX   := data/raw/Fichas_TI_EL7018_consolidado.xlsx
+JSON   := data/processed/grupo2_fichas.json
+TABLAS := report/generated/fichas_grupo2.tex
 
 .PHONY: all data tables figures report slides clean
 
-all: data tables figures report slides
+all: tables figures report slides
 
 ## 1. Excel maestro -> data/processed/ (JSON, MD y validacion_integridad.md)
-data:
+data: $(JSON)
+
+$(JSON): $(XLSX) scripts/extract_excel.py
 	$(PYTHON) scripts/extract_excel.py --xlsx $(XLSX)
 
 ## 2. Tablas LaTeX autogeneradas -> report/generated/
-tables: data
+tables: $(TABLAS)
+
+$(TABLAS): $(JSON) scripts/generate_latex_fichas.py
 	$(PYTHON) scripts/generate_latex_fichas.py
 
 ## 3. Figuras -> assets/figures/
-figures: data
+figures: $(JSON)
 	$(PYTHON) scripts/generate_figures.py
 
-## 4. Informe y presentación
-report:
-	cd report && latexmk -pdf -interaction=nonstopmode main.tex
+## 4. Informe y presentación (-g fuerza la pasada completa cuando aparecen tablas nuevas)
+report: tables
+	cd report && latexmk -g -pdf -interaction=nonstopmode main.tex
 
 slides:
 	cd presentation && latexmk -pdf -interaction=nonstopmode main_beamer.tex

@@ -116,6 +116,11 @@
 		\PackageWarningNoLine{EL7018}{Quedan \arabic{pendientes} marcas \string\pendiente\space en el informe}%
 	\fi}
 
+% Nivel de título de cada ficha en generated/fichas_grupo2.tex. Las fichas van en el
+% anexo (registro_correcciones.md, C7), donde cada una es una \subsection (A.1, A.2…).
+% Si volvieran al cuerpo, bajo §3.2, cambiar a \subsubsection.
+\newcommand{\nivelficha}{\subsection}
+
 % \inputgenerado{nombre}: incluye report/generated/<nombre>.tex, producido por
 % scripts/generate_latex_fichas.py. Cada archivo generado trae su propio
 % entorno, \caption y \label. Si aún no existe, deja una marca \pendiente.

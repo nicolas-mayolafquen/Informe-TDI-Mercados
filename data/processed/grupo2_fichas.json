@@ -2,7 +2,7 @@
   "metadata": {
     "fuente": "data/raw/Fichas_TI_EL7018_consolidado.xlsx",
     "sha256": "dcf1adc79bfe620722990748c2006a37f280188407e9c13e4d9865ce620dae1c",
-    "generado": "2026-12-08 12:43",
+    "generado": "2026-12-08 13:43",
     "fecha_corte": "2026-11",
     "script": "scripts/extract_excel.py",
     "grupo": 2,
@@ -1137,7 +1137,7 @@
             "https://www.cercind.gov.in/2024/market_monitoring/Annual%20Report%202023-24.pdf",
             "https://www.cercind.gov.in/2025/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20June%202025.pdf",
             "https://cercind.gov.in/2025/market_monitoring/MMC%20Report_short%20term%20market_Oct%202025.pdf",
-            "https://ieefa.org/sites/default/files/2022-08/India"
+            "https://ieefa.org/sites/default/files/2022-08/India's%20Power%20Market%20Design%20Needs%20to%20Evolve.pdf"
           ],
           "celdas": {
             "respuesta": "D77",

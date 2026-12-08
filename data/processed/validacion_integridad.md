@@ -2,7 +2,7 @@
 
 - **Archivo:** `data/raw/Fichas_TI_EL7018_consolidado.xlsx`
 - **SHA-256:** `dcf1adc79bfe620722990748c2006a37f280188407e9c13e4d9865ce620dae1c`
-- **Generado:** 2026-12-08 12:43 con `scripts/extract_excel.py` (openpyxl 3.1.5)
+- **Generado:** 2026-12-08 13:43 con `scripts/extract_excel.py` (openpyxl 3.1.5)
 - **Fecha de corte de la clasificación:** 2026-11
 
 ## 0. Resumen

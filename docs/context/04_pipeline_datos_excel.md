@@ -76,6 +76,21 @@ Cada archivo generado es autocontenido: incluye su entorno (`table` o `longtable
 
 Las fichas con `estado = "vacía"` no se tabulan como si tuvieran datos: se listan explícitamente como pendientes. Las fichas `parcial` se tabulan y los campos vacíos se muestran como tales, sin rellenarlos.
 
+**Implementado (08-12-2026).** Uso: `python scripts/generate_latex_fichas.py [--json RUTA] [--out DIR]` o `make tables`.
+
+- **Escapado.** Escapa los caracteres especiales de LaTeX y traduce a modo matemático los caracteres que pdflatex no compone (`≥`, `≤`, `→`…). Si aparece un carácter no previsto, el script se detiene y dice en qué celda está; se agrega a `_UNICODE`.
+- **Fuentes.** Se copian íntegras, con cada URL envuelta en `\url{}`. Las URLs se detectan con la misma regex de la extracción (`extract_excel._URL` y `recortar_url`).
+- **Marcas `\pendiente`.** Las celdas vacías, las respuestas fuera de lista, las fuentes sin URL y las fichas vacías se marcan con `\pendiente`, así que el log de LaTeX cuenta lo que falta en el Excel.
+- **Fichas.** Van en el Anexo A del informe (decisión del grupo, registro C7).
+  - Cada ficha se titula con `\nivelficha` (en `report/preamble.tex`: `\subsection` en el anexo; `\subsubsection` si volvieran a §3.2) y lleva `\label{ficha:<ficha_id>}`.
+  - El título es corto («Pakistán: K-Electric»); el nombre completo del sistema va en los metadatos.
+  - Cada ficha tiene un bloque de metadatos y un `longtable` de 3 columnas (ítem y respuesta | detalle | fuente), con una fila sombreada por dimensión.
+  - `longtable` no puede partir una fila, así que los ítems muy largos se reparten en filas consecutivas, sin perder texto. Las constantes `CAR_LINEA_*` y `MAX_LINEAS_*` regulan el reparto.
+  - `\Needspace` mantiene juntos el título, los metadatos y el inicio de la tabla.
+- **Etiquetas cortas.** Cuando un país tiene varias fichas, la etiqueta corta (p. ej., «Pakistán: K-Electric») sale de `ETIQUETAS_SUBSISTEMA`, que busca un texto dentro del nombre del sistema. Si una ficha nueva no calza, el script avisa y usa el `ficha_id`.
+- **Matriz.** Usa abreviaturas con leyenda, generada desde las listas del Excel. Las categorías mayoristas se numeran C1–C8 en el orden de la hoja «Categorías mayoristas».
+- **Delimitación** (tabla de unidades). Es «Subsistema $k$ de $n$» si el país tiene varias fichas. Si tiene una sola, se distingue entre «Ficha única nacional» y «agrupa redes aisladas con un mismo marco» según si el alcance menciona agrupación o fragmentación homogénea.
+
 ### C. `scripts/generate_figures.py`
 Debe leer `data/processed/grupo2_fichas.json` y `data/processed/global_grupos_resumen.json` y generar figuras limpias en PDF/PNG dentro de `assets/figures/` (sin títulos redundantes si van con `\caption` en LaTeX, tipografía sans-serif legible, paleta sobria):
 1. `fig_matriz_calor_grupo2.pdf`: matriz visual de las configuraciones institucionales de todos los subsistemas del Grupo 2.

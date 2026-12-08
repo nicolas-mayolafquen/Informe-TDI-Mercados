@@ -181,16 +181,23 @@ def limpiar(valor) -> str:
     return s.strip()
 
 
-_URL = re.compile(r"(?:https?://|www\.)[^\s<>\"'\[\]{}|]+", re.IGNORECASE)
+# El apóstrofo se admite dentro de la URL (p. ej., «India's%20Power…»); solo se recorta al final.
+_URL = re.compile(r"(?:https?://|www\.)[^\s<>\"\[\]{}|]+", re.IGNORECASE)
+
+
+def recortar_url(u: str) -> str:
+    """Quita la puntuación final que no es parte de la URL (incluye ')' sin pareja)."""
+    u = u.rstrip(".,;:»”’'")
+    while u.endswith(")") and u.count(")") > u.count("("):
+        u = u[:-1].rstrip(".,;:")
+    return u
 
 
 def extraer_urls(texto: str) -> list[str]:
     """URLs en orden de aparición, sin duplicados ni puntuación final colgante."""
     urls: list[str] = []
     for m in _URL.finditer(texto or ""):
-        u = m.group(0).rstrip(".,;:»”’")
-        while u.endswith(")") and u.count(")") > u.count("("):
-            u = u[:-1].rstrip(".,;:")
+        u = recortar_url(m.group(0))
         if u and u not in urls:
             urls.append(u)
     return urls

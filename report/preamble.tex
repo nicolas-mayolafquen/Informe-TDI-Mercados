@@ -1,0 +1,137 @@
+% ============================================================================
+% preamble.tex — Preámbulo del informe EL7018, Grupo 2 (India y Asia Meridional)
+%
+% Basado en Template-Informe v5.5.3 (Pablo Pizarro R., licencia MIT), en la
+% versión adaptada para EL7018 (docs/reference/plantillas/template_informe.zip).
+% Orden obligatorio: (1) datos de portada, (2) librería de la plantilla,
+% (3) ajustes del proyecto. La configuración visual de la plantilla está en
+% lib/config.tex.
+% ============================================================================
+
+% ---------------------------------------------------------------------------
+% (1) Datos del documento y portada
+% ---------------------------------------------------------------------------
+\def\titulodelinforme {Clasificación Taxonómica Mercados Eléctricos: India y Asia Meridional}
+\def\temaatratar {Trabajo de investigación · Grupo 2}
+\def\autordeldocumento {Grupo 2: J. M. Castro, P. Jara Araya y N. Mayolafquén S.}
+\def\nombredelcurso {Mercados Internacionales de la Energía}
+\def\codigodelcurso {EL7018-1}
+
+\def\nombreuniversidad {Universidad de Chile}
+\def\nombrefacultad {Facultad de Ciencias Físicas y Matemáticas}
+\def\departamentouniversidad {Departamento de Ingeniería Eléctrica}
+\def\imagendepartamento {departamentos/fcfm}
+\def\imagendepartamentoescala {0.2}
+\def\localizacionuniversidad {Santiago, Chile}
+
+\def\tablaintegrantes {
+\begin{tabular}{ll}
+	Integrantes:
+	& \begin{tabular}[t]{@{}l@{}}
+		José Manuel Castro \\
+		Patricio Jara Araya \\
+		Nicolás Mayolafquén S.
+	\end{tabular} \\
+	Profesor:
+	& \begin{tabular}[t]{@{}l@{}}
+		Rodrigo Palma B.
+	\end{tabular} \\
+	Auxiliar:
+	& \begin{tabular}[t]{@{}l@{}}
+		Dasla Pando F.
+	\end{tabular} \\
+	Ayudantes:
+	& \begin{tabular}[t]{@{}l@{}}
+		Felipe Campusano C. \\
+		Francisca Muñoz \\
+		Francisco Inostrosa \\
+		Javiera Jaime C.
+	\end{tabular} \\
+	& \\
+	\multicolumn{2}{l}{Fecha de corte de la información: \fechacorte} \\
+	\multicolumn{2}{l}{Fecha de entrega: \pendiente{fecha}} \\
+	\multicolumn{2}{l}{\localizacionuniversidad}
+\end{tabular}}
+
+% ---------------------------------------------------------------------------
+% (2) Librería de la plantilla (no modificar el orden)
+% ---------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{ragged2e}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\renewcommand{\arraystretch}{1.2}
+
+\input{lib/config}
+\input{lib/env/imports}
+\input{lib/cmd/all}
+\input{lib/style/all}
+\input{lib/cfg/init}
+
+% ---------------------------------------------------------------------------
+% (3) Ajustes del proyecto (docs/context/03_guia_beamer_y_estilo.md)
+% ---------------------------------------------------------------------------
+
+% Bibliografía con biblatex + biber. La plantilla declara \bibliographystyle{apa}
+% para BibTeX; con backend=biber esa línea no tiene efecto.
+\usepackage[backend=biber, style=ieee, sorting=none, urldate=long, maxbibnames=6]{biblatex}
+\addbibresource{references.bib}
+
+% URLs largas de las fichas: cortes de línea en cualquier carácter.
+\usepackage{xurl}
+% Páginas apaisadas para matrices anchas (Sección 4).
+\usepackage{pdflscape}
+
+% Figuras: logos de la plantilla (img/) y figuras generadas por
+% scripts/generate_figures.py (assets/figures/).
+\graphicspath{{./img/}{../assets/figures/}}
+
+% La plantilla fija \hfuzz=200pt, lo que oculta los cuadros sobrellenos.
+% Se restablece para que latexmk los informe (CLAUDE.md §4.4).
+\hfuzz=1pt
+\vfuzz=1pt
+
+% Paleta del proyecto (misma de la presentación).
+\definecolor{azulmarino}{HTML}{0B2545}
+\definecolor{pizarra}{HTML}{4A5568}
+\definecolor{burdeo}{HTML}{A61C3C}
+\definecolor{ambar}{HTML}{D97706}
+
+% Constantes del proyecto.
+\newcommand{\fechacorte}{noviembre de 2026}
+
+% \pendiente{texto}: marca visible de contenido por completar. Al compilar,
+% el log indica cuántas marcas quedan; el informe final debe tener cero.
+\newcounter{pendientes}
+\newcommand{\pendiente}[1]{%
+	\stepcounter{pendientes}%
+	{\color{ambar}\sffamily\small[\textbf{Pendiente:} #1]}}
+\AtEndDocument{%
+	\ifnum\value{pendientes}>0
+		\PackageWarningNoLine{EL7018}{Quedan \arabic{pendientes} marcas \string\pendiente\space en el informe}%
+	\fi}
+
+% \inputgenerado{nombre}: incluye report/generated/<nombre>.tex, producido por
+% scripts/generate_latex_fichas.py. Cada archivo generado trae su propio
+% entorno, \caption y \label. Si aún no existe, deja una marca \pendiente.
+\newcommand{\inputgenerado}[1]{%
+	\IfFileExists{generated/#1.tex}%
+		{\input{generated/#1}}%
+		{\par\noindent\pendiente{falta \nolinkurl{report/generated/#1.tex}; ejecutar \texttt{make tables}}\par}}
+
+% \figuragenerada[ancho]{archivo}{leyenda}{etiqueta}: figura desde
+% assets/figures/<archivo>.pdf. La leyenda debe indicar fuente y fecha de corte.
+\newcommand{\figuragenerada}[4][\linewidth]{%
+	\IfFileExists{../assets/figures/#2.pdf}%
+		{\begin{figure}[H]
+			\centering
+			\includegraphics[width=#1]{#2}
+			\caption{#3}
+			\label{#4}
+		\end{figure}}%
+		{\par\noindent\pendiente{falta la figura \nolinkurl{assets/figures/#2.pdf}; ejecutar \texttt{make figures}}\par}}

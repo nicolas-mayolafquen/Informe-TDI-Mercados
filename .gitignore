@@ -18,6 +18,7 @@
 *.vrb
 *.xdv
 *-blx.bib
+*-SAVE-ERROR
 _minted*/
 
 # PDFs compilados (se regeneran con make report / make slides)

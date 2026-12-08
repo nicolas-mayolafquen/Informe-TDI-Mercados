@@ -1,0 +1,46 @@
+% ============================================================================
+% Informe final — EL7018 Mercados Internacionales de la Energía (Primavera 2026)
+% Grupo 2: India y Asia Meridional (AF, BD, BT, IN, LK, MV, NP, PK)
+%
+% Compilar desde report/:  latexmk -pdf main.tex   (o `make report` en la raíz)
+% Este archivo solo contiene portada, índice, secciones y bibliografía
+% (docs/context/03 §1). El texto va en sections/; las tablas derivadas del
+% Excel, en generated/ (autogeneradas, no editar a mano).
+% ============================================================================
+\documentclass[letterpaper,11pt]{article}
+
+\input{preamble}
+
+\begin{document}
+
+% Portada y configuración de página de la plantilla. El logo de la portada
+% (estilo 6) entra 17 pt en el margen por diseño; solo ahí se tolera.
+\hfuzz=20pt
+\input{lib/page/portrait}
+\input{lib/cfg/page}
+\hfuzz=1pt
+
+% Resumen e índices
+\input{sections/00_resumen}
+\input{lib/page/index}
+\input{lib/cfg/final}
+
+% ------------------------------- Cuerpo ------------------------------------
+\input{sections/01_introduccion}
+\input{sections/02_analisis_taxonomia}
+\input{sections/03_caracterizacion_sistemas}
+\input{sections/04_analisis_regional}
+\input{sections/05_sintesis_global}
+
+% ----------------------------- Referencias ---------------------------------
+\clearpage
+\printbibliography[heading=bibintoc, title={Referencias}]
+
+% ------------------------------- Anexos ------------------------------------
+% Se activan cuando el grupo decida qué va en anexo (registro_correcciones.md, C7).
+%\begin{anexo}
+%	\section{Fichas completas de los sistemas del Grupo 2}\label{anx:fichas}
+%	\inputgenerado{fichas_grupo2}
+%\end{anexo}
+
+\end{document}

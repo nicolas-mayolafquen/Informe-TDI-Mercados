@@ -1,0 +1,96 @@
+% ============================================================================
+% theme_config.tex — Tema de la presentación EL7018, Grupo 2
+%
+% Base: CNU.sty de la plantilla (docs/reference/plantillas/template_presentacion.zip):
+% tema smoothbars + circles con pie de autor, institución, título y número.
+% Aquí se reemplaza su azul por la paleta de docs/context/03 §2 y se agregan
+% el logo de la FCFM en la portada y los componentes visuales del proyecto.
+% ============================================================================
+\usepackage{CNU}
+
+% ---------------------------------------------------------------------------
+% Paleta (la misma del informe)
+% ---------------------------------------------------------------------------
+\definecolor{azulmarino}{HTML}{0B2545}   % estructura, títulos
+\definecolor{pizarra}{HTML}{4A5568}      % texto secundario
+\definecolor{burdeo}{HTML}{A61C3C}       % acento FCFM, alertas
+\definecolor{ambar}{HTML}{D97706}        % fricciones y pendientes
+\definecolor{suave}{HTML}{E8ECF2}        % fondos
+
+% CNU.sty usa los colores «CNU» y «greywhite»; se redefinen con la paleta.
+\definecolor{CNU}{HTML}{0B2545}
+\definecolor{greywhite}{HTML}{E8ECF2}
+
+\setbeamercolor{alerted text}{fg=burdeo}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{block title alerted}{bg=burdeo, fg=white}
+\setbeamercolor{block body alerted}{bg=burdeo!7}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{title}{size=\Large, series=\bfseries}
+
+% Logos (assets/logos/) y figuras generadas por scripts/generate_figures.py (assets/figures/).
+\graphicspath{{../assets/figures/}{../assets/logos/}}
+
+% ---------------------------------------------------------------------------
+% Portada: la de CNU.sty con el logo de la FCFM arriba
+% ---------------------------------------------------------------------------
+\makeatletter
+\setbeamertemplate{title page}{%
+	\vbox{%
+		\includegraphics[height=1.25cm]{fcfm_escudo}\par
+		\vskip0.9em
+		\begin{beamercolorbox}[sep=9pt,center,rounded=true,shadow=true]{title}
+			\usebeamerfont{title}\inserttitle\par
+			\ifx\insertsubtitle\@empty\else
+				\vskip0.4em{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+			\fi
+		\end{beamercolorbox}
+		\vskip0.7em
+		\begin{beamercolorbox}[sep=3pt,center]{author}
+			\usebeamerfont{author}\insertauthor
+		\end{beamercolorbox}
+		\begin{beamercolorbox}[sep=3pt,center]{institute}
+			\usebeamerfont{institute}\insertinstitute
+		\end{beamercolorbox}
+		\begin{beamercolorbox}[sep=3pt,center]{date}
+			\usebeamerfont{date}\insertdate
+		\end{beamercolorbox}
+	}}
+\makeatother
+
+% ---------------------------------------------------------------------------
+% Componentes (regla anti-muro de texto, docs/context/03 §2)
+% ---------------------------------------------------------------------------
+
+% \mensaje{frase}: la idea que la lámina debe dejar, bajo el título.
+\newcommand{\mensaje}[1]{{\small\color{pizarra}#1}\par\vspace{3pt}}
+
+% \kpi{valor}{etiqueta}{color}{ancho}: indicador destacado (de la plantilla).
+\newcommand{\kpi}[4]{%
+	\begin{tikzpicture}
+		\node[fill=#3!8, draw=#3!60, line width=0.6pt, rounded corners=3pt,
+		      minimum width=#4, minimum height=1.2cm, align=center, inner sep=3pt]
+		{{\Large\bfseries\color{#3}#1}\\[1pt]{\scriptsize\color{pizarra}#2}};
+	\end{tikzpicture}}
+
+% \pendiente{texto}: contenido por completar; el log cuenta las marcas.
+\newcounter{pendientes}
+\newcommand{\pendiente}[1]{%
+	\stepcounter{pendientes}%
+	{\color{ambar}\footnotesize[\textbf{Pendiente:} #1]}}
+\AtEndDocument{%
+	\ifnum\value{pendientes}>0
+		\PackageWarningNoLine{EL7018}{Quedan \arabic{pendientes} marcas \string\pendiente\space en la presentación}%
+	\fi}
+
+% \figuraslide[alto]{archivo}: figura de assets/figures/<archivo>.pdf o, si aún
+% no existe, un recuadro del mismo tamaño que indica cómo generarla.
+\newcommand{\figuraslide}[2][0.68\textheight]{%
+	\IfFileExists{../assets/figures/#2.pdf}%
+		{\includegraphics[height=#1, width=\linewidth, keepaspectratio]{#2}}%
+		{\begin{tikzpicture}
+			\node[draw=pizarra!60, dashed, fill=suave, rounded corners=3pt,
+			      text width=0.9\linewidth, minimum height=#1, align=center,
+			      font=\footnotesize, text=pizarra]
+			{\textbf{Figura pendiente}\\[2pt]\nolinkurl{assets/figures/#2.pdf}\\[2pt](\texttt{make figures})};
+		\end{tikzpicture}}}

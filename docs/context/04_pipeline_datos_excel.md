@@ -72,6 +72,8 @@ Debe leer `data/processed/grupo2_fichas.json` y autogenerar:
 2. `report/generated/tabla_comparativa_regional.tex`: matriz compacta (filas = subsistemas, columnas = los 10 ítems cerrados) para la Sección 4.
 3. `report/generated/fichas_grupo2.tex`: fichas completas bien formateadas en `longtable` con escapado correcto de caracteres especiales LaTeX (`%`, `&`, `_`, `$`, `#`, `~`, URLs envueltas en `\url{...}`).
 
+Cada archivo generado es autocontenido: incluye su entorno (`table` o `longtable`), un `\caption` con fuente y fecha de corte, y un `\label` (`tab:unidades-analisis`, `tab:comparativa-regional`, `tab:ficha-<ficha_id>`). Las secciones los incluyen con `\inputgenerado{...}` (ver `03_guia_beamer_y_estilo.md` §3).
+
 Las fichas con `estado = "vacía"` no se tabulan como si tuvieran datos: se listan explícitamente como pendientes. Las fichas `parcial` se tabulan y los campos vacíos se muestran como tales, sin rellenarlos.
 
 ### C. `scripts/generate_figures.py`

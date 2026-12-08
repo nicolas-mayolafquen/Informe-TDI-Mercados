@@ -96,6 +96,9 @@
 \hfuzz=1pt
 \vfuzz=1pt
 
+% Listas compactas: la plantilla deja mucho aire entre viñetas.
+\setlist[itemize]{itemsep=1pt, parsep=0pt, topsep=4pt}
+
 % Paleta del proyecto (misma de la presentación).
 \definecolor{azulmarino}{HTML}{0B2545}
 \definecolor{pizarra}{HTML}{4A5568}
@@ -120,6 +123,11 @@
 % anexo (registro_correcciones.md, C7), donde cada una es una \subsection (A.1, A.2…).
 % Si volvieran al cuerpo, bajo §3.2, cambiar a \subsubsection.
 \newcommand{\nivelficha}{\subsection}
+
+% \fic{ficha_id}{ítems}: remite al ítem de la ficha (Anexo A) donde están las fuentes
+% primarias de una afirmación. \fic{G2-AF-1}{5} -> «(ficha A.1, ít. 5)»;
+% \fic{G2-AF-1}{} -> «(ficha A.1)». Traza: caso -> ítem -> fuente (docs/context/01 §1).
+\newcommand{\fic}[2]{(ficha~\ref{ficha:#1}\if\relax\detokenize{#2}\relax\else, ít.~#2\fi)}
 
 % \inputgenerado{nombre}: incluye report/generated/<nombre>.tex, producido por
 % scripts/generate_latex_fichas.py. Cada archivo generado trae su propio

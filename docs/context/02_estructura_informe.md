@@ -28,9 +28,17 @@ El informe debe cubrir rigurosamente las **5 secciones obligatorias** definidas 
 
 ## Sección 3: Caracterización de los sistemas eléctricos (`report/sections/03_caracterizacion_sistemas.tex`)
 **Objetivo:** Presentar de manera completa, trazable y auditada cada unidad de análisis.
+
+> **Instrucción del equipo docente (08-12-2026):** «No hay límite máximo de páginas en el informe, pero en caracterización de los sistemas se debe hablar de todos los países en forma de párrafo; ahí se supone que uno se puede extender más que en la ficha. Las fichas como tal se pueden anexar al informe al final».
+
 **Contenidos obligatorios:**
 - Explicitar brevemente los **criterios de clasificación** transversales adoptados por el Grupo 2 (criterio *de facto* a nov. 2026, regla `Configuración nodal = No aplica` cuando `Existencia del mercado = No`, criterio transfronterizo de mercado en `Integración regional`, regla de exclusión de microrredes rurales y generación cautiva detrás del medidor).
-- Incorporación íntegra de las **fichas de cada sistema o subsistema** con sus respuestas, fundamentos y fuentes (importadas desde `report/generated/fichas_grupo2.tex` para garantizar 100% fidelidad al Excel; si la extensión conviene, incluir versión resumida en cuerpo y fichas extensas o URLs completas en anexo si el profesor lo permite, o todas en cuerpo con `longtable` limpio).
+- **Caracterización por país en prosa (núcleo de la sección):**
+  - Un apartado por cada uno de los 8 países, con los subsistemas como subapartados (Pakistán: 4; Sri Lanka: 2).
+  - La redacción es más extensa y explicativa que la ficha: conecta *evidencia → mecanismo institucional → implicancia* y distingue hecho documentado de interpretación.
+  - Los valores de clasificación salen de `data/processed/grupo2_fichas.json`. Cada afirmación remite al ítem de la ficha con `\fic{<ficha_id>}{<ítems>}`, que se imprime «(ficha A.n, ítem k)»; ahí están sus fuentes primarias.
+  - Cada integrante redacta sus países: Nicolás (AF, BD, PK), José (IN, BT, NP), Patricio (LK, MV).
+- **Fichas íntegras en el Anexo A** (`report/generated/fichas_grupo2.tex`, 100 % fiel al Excel). En el cuerpo quedan la tabla de unidades de análisis y la remisión al anexo.
 - Síntesis explícita de **vacíos de información, incertidumbres y aspectos pendientes de verificar** (ej. islas menores con `Sin información`, estado final de procesos licitatorios/reformas con cierre posterior a nov. 2026, validaciones externas en India).
 - Subsección dedicada a **Correcciones surgidas de la revisión entre grupos** (alimentada desde `docs/peer_review/registro_correcciones.md`): tabla con `Sistema/Ítem | Observación recibida | Decisión y ajuste aplicado`.
 

@@ -1,10 +1,13 @@
 % ============================================================================
 % Sección 3 — Caracterización de los sistemas eléctricos
 % (docs/context/02_estructura_informe.md, Sección 3)
-% Objetivo: presentar de manera completa, trazable y auditada cada unidad de
-% análisis.
-% Insumos: data/processed/grupo2_fichas.json (vía report/generated/);
-% validacion_integridad.md; docs/peer_review/registro_correcciones.md.
+% Objetivo: presentar cada unidad de análisis en prosa (los 8 países), con más
+% desarrollo que la ficha. Las fichas íntegras van en el Anexo A.
+% Insumos: data/processed/grupo2_fichas.json; validacion_integridad.md;
+% docs/peer_review/registro_correcciones.md.
+% Reglas: toda cifra sale de la ficha y se cita con \fic{ficha_id}{ítems};
+% las interpretaciones del grupo se marcan («En nuestra lectura»).
+% Autoría: Nicolás (AF, BD, PK), José (IN, BT, NP), Patricio (LK, MV).
 % ============================================================================
 \section{Caracterización de los sistemas eléctricos}\label{sec:caracterizacion}
 
@@ -12,12 +15,203 @@
 
 \pendiente{Criterios transversales: clasificación \emph{de facto} a \fechacorte; Configuración nodal = «No aplica» cuando Existencia del mercado = «No»; criterio de mercado transfronterizo en Integración regional; exclusión de microrredes rurales y de generación cautiva detrás del medidor; «Sin información» con nota cuando falta evidencia.}
 
-\subsection{Fichas por sistema y subsistema}\label{ssec:fichas}
+\subsection{Caracterización por país}\label{ssec:paises}
 
-Las fichas completas de cada unidad de análisis, con sus respuestas, fundamentos y fuentes, se reproducen íntegras en el Anexo~\ref{anx:fichas}. La Tabla~\ref{tab:unidades-analisis} las enumera y la Tabla~\ref{tab:comparativa-regional} resume sus respuestas de lista cerrada.
+Esta subsección describe cada país y sus subsistemas. Las fichas completas, con las respuestas, los fundamentos y las fuentes primarias de cada ítem, se reproducen en el Anexo~\ref{anx:fichas}. La Tabla~\ref{tab:unidades-analisis} enumera las unidades de análisis y la Tabla~\ref{tab:comparativa-regional} resume sus respuestas de lista cerrada. Las referencias del tipo «(ficha A.1, ít.~5)» remiten al ítem de la ficha donde están las fuentes de cada afirmación. Las interpretaciones del grupo se señalan expresamente.
 
-\pendiente{Breve guía de lectura de las fichas: estructura (ítem y respuesta, detalle, fuente) y casos que conviene leer primero.}
+% ----------------------------------------------------------------------------
+\subsubsection{Afganistán}\label{sssec:pais-af}
 
+Afganistán se caracteriza en una sola ficha aunque su red no es sincrónica. Los cuatro subsistemas asincrónicos (NEPS, SEPS, Herat/WEPS y Noroeste), las islas provinciales aisladas y la provincia de Badajshán comparten un mismo marco institucional: el del Ministerio de Energía y Agua (MEW) y la empresa estatal Da Afghanistan Breshna Sherkat (DABS), con integración vertical, tarifas administrativas y sin mercado mayorista \fic{G2-AF-1}{}. Es, por tanto, un caso de la excepción por fragmentación homogénea. Badajshán volvió a DABS en febrero de 2026, cuando terminó la concesión privada de Badakhshan Energy, lo que eliminó la única razón para levantar una ficha separada. Quedan excluidas las microrredes rurales de hasta 1~MW, los sistemas solares domiciliarios (SHS) y la autogeneración diésel de respaldo.
+
+DABS, corporatizada en 2008, concentra la generación pública, las importaciones, la transmisión, el despacho desde el Centro Nacional de Despacho (NDC), la distribución y la comercialización. No hay separación de actividades de ningún tipo: ni de propiedad, ni legal, ni funcional \fic{G2-AF-1}{1}. La Ley N.º~19/2016 preveía una separación funcional que nunca se ejecutó, de modo que la clasificación sigue la operación vigente y no la norma. La única participación privada está en la generación: productores independientes de energía (IPP) y proyectos de tipo construir-operar-transferir (BOT) de más de 1~MW, que venden obligatoriamente a DABS mediante contratos de compraventa de energía (PPA). Por eso la propiedad se clasifica como mixta, con predominio público. De los cerca de 837~MW de generación doméstica estimados a 2026, entre 76 y 79\,\% es estatal y entre 20,9 y 24,2\,\% es privada, BOT o de asociación público-privada. La transmisión, el despacho, la distribución y la venta son íntegramente públicos \fic{G2-AF-1}{2}.
+
+No existe bolsa de energía, pool ni formación de precios marginales. DABS actúa como comprador único \emph{de facto} y combina generación propia, PPA con IPP y contratos anuales de importación \fic{G2-AF-1}{3}. La categoría asignada es «Empresa integrada con IPP» y no «Monopolio verticalmente integrado», porque DABS compra regularmente a IPP y BOT en operación. Son más de 175~MW, entre ellos Kajaki~II (100~MW, BOT) y Bayat Power-1 (40~MW a gas, renovado por diez años en 2026). Además, DABS tiene en ejecución una cartera de 845~MW con Azizi Energy, firmada en febrero de 2026 \fic{G2-AF-1}{4}. El rasgo que más condiciona al sistema es su dependencia externa: DABS importa entre el 75 y el 80\,\% del suministro de la red.
+
+El despacho es centralizado: DABS opera desde el NDC de Kabul, con SCADA en 16 nodos principales, y desde cuatro centros regionales \fic{G2-AF-1}{5}. No es, sin embargo, un despacho económico. No hay programación de unidades (\emph{unit commitment}) ni optimización por orden de mérito. Ante déficits crónicos (322,6~MW inmediatos en noviembre de 2025 y hasta unos 600~MW en las horas punta), se despacha toda la oferta disponible y el balance se logra con racionamiento (\emph{load shedding}). El país tampoco tiene un código de red vigente. Este caso muestra que la respuesta «Despacho centralizado» agrupa realidades muy distintas, fricción que se discute en la Sección~\ref{ssec:fricciones}.
+
+Los instrumentos de cobertura se limitan a contratos físicos \fic{G2-AF-1}{6}. Son PPA de 10 a 20 años en dólares con cláusulas \emph{take-or-pay} (por ejemplo, Kandahar Solar a USD~0,073/kWh) y contratos anuales de importación. No hay derivados financieros, mercado de capacidad ni servicios complementarios remunerados, y DABS asume el riesgo cambiario entre el dólar y el afgani. Sin mercado mayorista, la configuración nodal se registra como «No aplica». Los precios mayoristas se pactan por proyecto o por frontera, y al usuario final se le aplican tarifas administrativas por provincia con subsidios cruzados: la tarifa residencial va desde 2,50~AFN/kWh en Kabul hasta 28–42~AFN/kWh en las islas abastecidas con diésel, como Uruzgán \fic{G2-AF-1}{7}.
+
+Todos los usuarios de la red pública son cautivos de DABS. No hay acceso abierto, clientes libres, comercializadores ni agregadores \fic{G2-AF-1}{8–10}. La Ley N.º~19/2016 enunció el acceso no discriminatorio a la red, pero sin peajes ni reglamentos operativos. En la práctica, el 65,3\,\% de las empresas formales usa generadores propios de respaldo. La solarización descentralizada (más de 100.000 SHS y sistemas fotovoltaicos con baterías financiados por el PNUD) opera fuera de la red y sin inyección comercial.
+
+En integración regional se registra «No» \fic{G2-AF-1}{11}. Afganistán importa entre 620 y 800~MW (4,4–5,8~TWh al año y más de USD~280 millones anuales) desde Uzbekistán, Tayikistán, Turkmenistán e Irán. Lo hace mediante enlaces radiales asincrónicos y contratos bilaterales anuales, sin bolsa regional ni sincronización con los sistemas vecinos. A noviembre de 2026 no operan ni la línea CASA-1000 (reanudada en diciembre de 2024, con cierre previsto para fines de 2027), ni el marco de la Asociación del Asia Meridional para la Cooperación Regional (SAARC), ni los corredores de 500~kV.
+
+La trayectoria explica esta configuración \fic{G2-AF-1}{12}. Tras un colapso que dejó el acceso por debajo del 5\,\%, la reconstrucción financiada por donantes entre 2002 y 2020 incluyó varias etapas: la corporatización de DABS (2008), el Plan Maestro 2012–2032, la política de energías renovables (2015), la Ley N.º~19/2016 y los primeros IPP (2019–2020). En cambio, los reguladores previstos (AERA y ESRA) no llegaron a consolidarse. La llegada de la administración talibán en agosto de 2021 congeló la ayuda multilateral, pausó el código de red y reunificó el MEW. Desde 2022 el sistema avanza hacia la autosuficiencia mediante contratación privada bilateral: Kajaki~II (2022), la reanudación de CASA-1000 (2024), Naghlu Solar y el acuerdo de 500~kV con Uzbekistán (2025) y los contratos con Azizi Energy (2026). En nuestra lectura, un comprador único estatal, dependiente de importaciones y sin regulador, expande el sistema contrato a contrato y no mediante reglas de mercado.
+
+Las tendencias confirman esa dirección \fic{G2-AF-1}{13}:
+\begin{itemize}
+	\item \textbf{Tendencias:} firma acelerada de PPA (incluidos 515~MW a carbón en febrero de 2026), solarización descentralizada que llegó a más de 4,2 millones de personas entre 2021 y 2026, y recentralización en DABS.
+	\item \textbf{Barreras financieras:} importaciones por más de USD~280 millones al año y descalce entre dólar y afgani.
+	\item \textbf{Barreras técnicas:} pérdidas de transmisión y distribución de 24–35\,\%, y una red asincrónica con una brecha de 5~GW y cerca del 80\,\% sin servicio continuo.
+	\item \textbf{Barreras institucionales:} 850 proyectos inconclusos, y ni regulador ni código de red.
+	\item \textbf{Barreras climáticas:} sequías y sedimentación de embalses (40\,\% en Naghlu).
+	\item \textbf{Oportunidades:} un potencial renovable de más de 300~GW, los ingresos por el tránsito de CASA-1000 (USD~40–50 millones al año), la garantía del PNUD (noviembre de 2026) y las microrredes solares rurales, que según el Banco Mundial son la opción de mínimo costo para el 55–73\,\% de la población.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsubsection{Bangladés}\label{sssec:pais-bd}
+
+Bangladés se caracteriza como un único sistema \fic{G2-BD-1}{}. Comprende la red síncrona nacional de 400/230/132~kV, operada por Power Grid Bangladesh PLC, y seis distribuidoras territoriales, con 29.143~MW instalados al 31 de octubre de 2026. Incluye las islas conectadas por cable submarino, como Sandwip. Quedan fuera del núcleo mayorista, por su escala o por estar detrás del medidor, tres segmentos:
+\begin{itemize}
+	\item las redes insulares aisladas y las microrredes rurales (7~MW a fueloil pesado y 5,8~MWp solares privados, menos del 0,05\,\% de la red), junto con 6,04 millones de sistemas solares domiciliarios;
+	\item 2.800~MW de generación cautiva industrial;
+	\item el enclave de la empresa privada UPGDCL en las zonas francas de exportación de Dhaka y Chattogram (unos 160~MW históricos), regido por licencias nacionales.
+\end{itemize}
+
+La integración de actividades es una separación parcial \fic{G2-BD-1}{1}. Desde 1996 hay desintegración legal y corporativa, pero no separación de propiedad. El incumbente estatal, el Bangladesh Power Development Board (BPDB, creado en 1972), sigue presente en tres eslabones de la cadena:
+\begin{itemize}
+	\item opera 40 centrales (6.461~MW, el 22,2\,\% del parque);
+	\item actúa como comprador único mayorista (97.304~GWh en el año fiscal 2024-25);
+	\item controla el 58,50\,\% de la transmisora Power Grid, cuyo Centro Nacional de Despacho de Carga (NLDC) despacha el sistema, y retiene la distribución en cuatro zonas urbanas (14\,\%).
+\end{itemize}
+El 86\,\% restante de la distribución está a cargo de cinco entidades legalmente separadas que integran distribución y comercialización: el Rural Electrification Board (BREB) con sus 80 cooperativas, DPDC, DESCO, NESCO y WZPDCL. La propiedad es mixta \fic{G2-BD-1}{2}. En capacidad instalada, el 42,2\,\% es pública, el 35,8\,\% privada (IPP, pequeños IPP y 141~MW de centrales de alquiler), el 12,8\,\% de empresas conjuntas y el 9,2\,\% corresponde a importaciones. En la generación neta del año fiscal 2024-25 (101.187~GWh) esas proporciones son 34,6, 35,7, 13,5 y 16,2\,\%. La transmisora es 80,50\,\% estatal y el 19,50\,\% restante cotiza en la Bolsa de Dhaka.
+
+No opera una bolsa spot, un mercado diario o intradiario ni un pool competitivo. Las transacciones a granel son administrativas: el BPDB actúa como comprador único, con tarifas en bloque reguladas por la Comisión Reguladora de Energía de Bangladés (BERC) \fic{G2-BD-1}{3}. La política de plantas comerciales renovables, conocida como política Merchant (octubre de 2025), y los peajes de acceso abierto (septiembre de 2026) habilitan contratos bilaterales privados, no una bolsa. Además, aún no registran centrales en operación, así que por el criterio \emph{de facto} quedan como contexto.
+
+La categoría es «Separación de actividades con IPP o licitaciones»: el comprador único adquiere energía regularmente a IPP y a empresas conjuntas mediante PPA, sin competencia mayorista \fic{G2-BD-1}{4}. Desde que se derogó la Quick Enhancement Act de 2010 (Ley N.º~18/2026), las nuevas compras volvieron a hacerse por licitación competitiva. La ficha registra una fricción: la presencia del BPDB en generación, transmisión y distribución acerca el caso a «Empresa integrada con IPP». En nuestra lectura, la categoría depende de qué se pondere. Si pesa la separación legal, que ya existe, corresponde «Separación de actividades»; si pesa el control efectivo del incumbente, que persiste, corresponde «Empresa integrada». La ficha privilegia la separación legal, coherente con su respuesta en el ítem~1. Bangladés es, por eso, uno de los casos que muestran la asimetría entre integración de actividades y categoría mayorista discutida en la Sección~\ref{ssec:fricciones}.
+
+El NLDC hace la programación diaria y el despacho vinculante según el código de red de la BERC de 2023, vigente desde marzo de 2024, con orden de mérito económico \fic{G2-BD-1}{5}. En la práctica, la escasez de gas, que deja indisponible cerca del 19\,\% de la capacidad en punta, obliga a desviarse del orden de mérito hacia el fueloil o el diésel, o a racionar. En mayo de 2026 se activó el control automático de generación (AGC) en 12 centrales, ante la entrada de la central nuclear de Rooppur.
+
+La cobertura descansa en PPA físicos de 15 a 25 años con el BPDB \fic{G2-BD-1}{6}. En los contratos heredados, el Estado cubre cuatro riesgos del generador:
+\begin{itemize}
+	\item el volumen, con pagos fijos por capacidad;
+	\item el combustible, con traspaso de costos;
+	\item el tipo de cambio, con indexación al dólar;
+	\item el crédito, con garantías soberanas.
+\end{itemize}
+Ese diseño trasladó el riesgo al Estado: los pagos por capacidad ociosa suman USD~900–1.500 millones al año. La respuesta de 2025–2026 fue retirar las garantías soberanas de los nuevos PPA estándar, aplicar el principio «sin electricidad no hay pago» a las centrales de alquiler y eliminar los pagos por capacidad en la política Merchant. No hay derivados financieros, mercado de capacidad ni servicios complementarios remunerados: la regulación de frecuencia, el AGC, la reserva rodante y el arranque en negro son obligaciones técnicas del código de red.
+
+Sin mercado, la configuración nodal es «No aplica» \fic{G2-BD-1}{7}. Rige un esquema administrativo de estampa postal con tres componentes:
+\begin{itemize}
+	\item una tarifa minorista nacional única (promedio de Tk~10,40/kWh desde el 4 de junio de 2026);
+	\item un peaje de transmisión uniforme (Tk~0,3886/kWh);
+	\item tarifas en bloque diferenciadas por distribuidora (promedio de Tk~8,39/kWh), que responden a subsidios cruzados entre zonas rurales y urbanas, no a congestión.
+\end{itemize}
+
+Los clientes de la red son cautivos de su distribuidora \fic{G2-BD-1}{8}. Hay marcos de acceso abierto para grandes consumidores, en las directrices de 2008 y en la política Merchant de 2025. Sin embargo, no opera ninguna central comercial bajo esos marcos, por falta de contratos estándar y de bancabilidad, de modo que la apertura parcial existe en la norma pero no en la práctica. Tampoco hay comercializadores independientes ni agregadores: la legislación no contempla esas licencias, y la gestión de la demanda es administrativa, mediante tarifas horarias, escalonamiento industrial y desconexión por baja frecuencia \fic{G2-BD-1}{9–10}.
+
+En integración regional se registra «No» \fic{G2-BD-1}{11}. Bangladés no transa en bolsas regionales: compró 0~GWh en la bolsa india IEX, a diferencia de Nepal y Bután. Sus 2.696~MW de importación operan con tres contratos bilaterales y un acuerdo trilateral:
+\begin{itemize}
+	\item el enlace HVDC de Bheramara (1.000~MW desde India desde 2013);
+	\item la línea Tripura–Cumilla (160~MW);
+	\item la línea dedicada Godda–Bogura (1.496~MW), cuyo PPA con Adani Power está en arbitraje desde agosto de 2026;
+	\item el acuerdo trilateral entre Nepal, India y Bangladés, con 40~MW estacionales desde junio de 2025.
+\end{itemize}
+
+La evolución del sistema tiene tres etapas \fic{G2-BD-1}{12}:
+\begin{itemize}
+	\item \textbf{1972–2008:} del monopolio estatal del BPDB a la apertura a los IPP y la separación parcial de 1996, la salida a bolsa de la transmisora y de DESCO (2006) y la creación de la BERC.
+	\item \textbf{2010–2023:} la Quick Enhancement Act permitió adjudicaciones directas que llevaron la capacidad de 7.264 a 28.098~MW. Se alcanzó un acceso casi universal y comenzaron las importaciones desde India (2013), pero a costa de sobrecapacidad y de una crisis fiscal.
+	\item \textbf{2024–2026:} el gobierno interino y luego el electo en febrero de 2026 restituyeron la autonomía tarifaria de la BERC (Ley N.º~40/2026), derogaron aquella ley (Ley N.º~18/2026), aplicaron el código de red y alzas tarifarias, y adoptaron metas climáticas (20\,\% renovable al 2030, NDC~3.0 y política Merchant). La Unidad~1 de Rooppur se sincronizó el 17 de noviembre de 2026.
+\end{itemize}
+En nuestra lectura, un comprador único con contratos de capacidad garantizados resolvió la escasez de comienzos de siglo, pero trasladó al balance del Estado el riesgo de demanda y de combustible.
+
+Esa herencia explica el panorama actual \fic{G2-BD-1}{13}:
+\begin{itemize}
+	\item \textbf{Tendencias:} la solar en techos (meta de 5.500~MW dentro de 10.450~MW renovables nuevos para 2026–2030, desde 1.954~MW en noviembre de 2026), la carga base nuclear de Rooppur (2.400~MW) y el retorno a las licitaciones.
+	\item \textbf{Barreras económicas:} pérdidas netas del BPDB de BDT~170,21 mil millones en el año fiscal 2024-25, atrasos por BDT~437,75 mil millones, y un 41\,\% de la capacidad instalada ociosa en punta (margen de reserva de 69,4\,\%).
+	\item \textbf{Barreras técnicas:} un déficit de gas de unos 1.700 frente a 4.000~MMCFD demandados, y la integración de 2.400~MW nucleares poco flexibles.
+	\item \textbf{Barreras regulatorias y sociales:} la resistencia a las alzas tarifarias y la bancabilidad de los contratos sin garantía soberana.
+	\item \textbf{Barreras ambientales:} 5,4\,\% de renovables en la red, escasez de suelo no inundable y exposición a ciclones.
+	\item \textbf{Oportunidades:} la solar en techos con medición neta, el almacenamiento, la cooperación hidroeléctrica subregional entre Bangladés, Bután, India y Nepal (BBIN) y la futura participación en las bolsas indias.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsubsection{Bután}\label{sssec:pais-bt}
+
+\pendiente{José: caracterización de Bután en prosa, con más desarrollo que la ficha y citas \texttt{\textbackslash fic\{G2-BT-1\}\{ítems\}}. La ficha aún está vacía en el Excel.}
+
+% ----------------------------------------------------------------------------
+\subsubsection{India}\label{sssec:pais-in}
+
+\pendiente{José: caracterización de India en prosa (o por estado, si la ficha se separa) con citas \texttt{\textbackslash fic\{G2-IN-1\}\{ítems\}}.}
+
+% ----------------------------------------------------------------------------
+\subsubsection{Maldivas}\label{sssec:pais-mv}
+
+\pendiente{Patricio: caracterización de Maldivas en prosa con citas \texttt{\textbackslash fic\{G2-MV-1\}\{ítems\}}. La ficha aún está vacía en el Excel.}
+
+% ----------------------------------------------------------------------------
+\subsubsection{Nepal}\label{sssec:pais-np}
+
+\pendiente{José: caracterización de Nepal en prosa con citas \texttt{\textbackslash fic\{G2-NP-1\}\{ítems\}}. La ficha aún está vacía en el Excel.}
+
+% ----------------------------------------------------------------------------
+\subsubsection{Pakistán}\label{sssec:pais-pk}
+
+Pakistán es el único país del grupo que se divide en cuatro unidades de análisis, porque en él coexisten jurisdicciones con reglas, propiedad y mecanismos distintos (fichas~\ref{ficha:G2-PK-1} a~\ref{ficha:G2-PK-4}):
+\begin{itemize}
+	\item el Sistema Nacional Interconectado, regulado por la Autoridad Nacional Reguladora de Energía Eléctrica (NEPRA);
+	\item la empresa privada integrada K-Electric, en Karachi;
+	\item el sistema departamental de Azad Jammu y Cachemira (AJK), sincronizado con la red nacional pero fuera de NEPRA;
+	\item las redes aisladas de Gilgit-Baltistán (GB).
+\end{itemize}
+Las cuatro fichas comparten tres rasgos: no hay mercado mayorista operativo, el suministro minorista es cautivo y no hay participación en mercados regionales (ítems 3, 8 y~11). Difieren en la integración de actividades y en la categoría mayorista. Por la regla de delimitación, las grandes hidroeléctricas federales emplazadas en AJK y GB (Mangla, Neelum-Jhelum, Patrind, Karot y la futura Diamer Basha) se asignan a la red nacional, porque evacuan su energía a ella \fic{G2-PK-1}{}.
+
+\paragraph{Red Nacional.} El sistema abarca Punjab, Sindh (salvo el área de K-Electric), Khyber Pakhtunkhwa, Baluchistán e Islamabad, atendidos por las 11 distribuidoras estatales que antes formaban parte de la Autoridad de Desarrollo del Agua y la Energía (WAPDA), conocidas como XWDISCO. Incluye también la franja de Makrán y Gwadar, que depende físicamente de enlaces de 132~kV desde Irán pero se rige por NEPRA y por la tarifa uniforme \fic{G2-PK-1}{}.
+
+La integración de actividades es una separación parcial \fic{G2-PK-1}{1}. La generación (WAPDA hidro, las generadoras estatales GENCO, la nuclear de PAEC, las centrales estatales a gas natural licuado regasificado y los IPP), la transmisión, la operación y la distribución están separadas legal y funcionalmente. La escisión de la antigua transmisora NTDC, en noviembre de 2024, creó tres empresas:
+\begin{itemize}
+	\item la transmisora NGC;
+	\item el Operador Independiente del Sistema y del Mercado (ISMO), que recibió ambas licencias el 30 de abril de 2025;
+	\item EIDMC.
+\end{itemize}
+La agencia compradora central (CPPA-G) quedó restringida desde el 14 de octubre de 2025 a administrar los contratos heredados. Las distribuidoras, en cambio, integran distribución y suministro regulado, con separación solo contable y funcional.
+
+La propiedad es mixta \fic{G2-PK-1}{2}. Cerca del 59,7\,\% de la generación del año fiscal 2025 fue pública y el 40,3\,\% privada. La transmisión es de predominio público (NGC es 88\,\% federal), con dos transmisoras privadas. La distribución es estatal, y la privatización de IESCO, FESCO y GEPCO sigue en curso sin cerrarse.
+
+La Red Nacional es el caso más claro de distancia entre la norma y la operación \fic{G2-PK-1}{3–4}. En la norma, el mercado bilateral competitivo (CTBCM) ya tiene su andamiaje:
+\begin{itemize}
+	\item NEPRA declaró su fecha de inicio de operaciones comerciales el 22 de enero de 2026;
+	\item aprobó el código comercial del mercado en octubre de 2025;
+	\item notificó cargos uniformes de uso de red en octubre de 2026.
+\end{itemize}
+En la operación, a noviembre de 2026 no hay transacciones competitivas liquidadas. La primera subasta de transporte de energía para contratos entre privados (\emph{wheeling}), por 400~MW de un cupo de 800~MW, cierra el 20 de noviembre de 2026, con aprobación prevista para febrero de 2027. No existe bolsa spot, y casi toda la energía (126,7~TWh en el año fiscal 2025) se liquida con PPA heredados a través de CPPA-G. Por eso la existencia del mercado se registra como «No» y la categoría es «Separación de actividades con IPP o licitaciones». La ficha deja el CTBCM como fricción de transición: cuando opere, el comprador único dará paso a un esquema de contratos bilaterales con liquidación posterior de los desvíos en ISMO, sin bolsa voluntaria.
+
+ISMO programa las unidades y despacha en tiempo real por orden de mérito de costos variables auditados, a través del centro nacional de control (NPCC) y dos centros regionales. Aun así, NEPRA registró desvíos frecuentes de ese orden por la congestión entre el norte y el sur \fic{G2-PK-1}{5}.
+
+La cobertura descansa en PPA físicos de 20 a 30 años, con garantías soberanas y una tarifa en dos partes, por capacidad y por energía \fic{G2-PK-1}{6}. El pago fijo por capacidad representó el 61\,\% del costo de CPPA-G en el año fiscal 2025 (Rs~1.806,2 mil millones, o Rs~14,3/kWh). En 2024–2025 se terminaron contratos \emph{take-or-pay} por 2.829~MW, y entre 14 y 18 IPP renegociaron sus contratos hacia un esquema híbrido. No hay derivados, y las reservas operativas son de provisión regulada obligatoria. El CTBCM prevé certificados de capacidad firme y la obligación de agregar baterías por el 10\,\% de la potencia en las subastas de renovables variables.
+
+La configuración nodal es «No aplica». Rige un precio único nacional administrado, con un costo de servicio de Rs~33,38/kWh frente a una tarifa media de Rs~30,93/kWh; la diferencia se cubre con subsidios. El diseño normativo del CTBCM, en cambio, es uninodal \fic{G2-PK-1}{7}.
+
+Los cerca de 38,6 millones de clientes con demanda menor a 1~MW son cautivos de su distribuidora \fic{G2-PK-1}{8}. La enmienda de 2018 a la Ley NEPRA levantó la exclusividad de distribución y habilitó el acceso abierto para los grandes consumidores (1~MW o más). Sin embargo, fuera de la subasta piloto, ese acceso exige pagar un costo hundido (\emph{stranded cost}) de Rs~12,94–16,35/kWh, y solo hay casos históricos marginales de uso efectivo. Tampoco operan comercializadores (solo existen 11 licencias de suministrador de último recurso, ligadas a las distribuidoras) ni agregadores \fic{G2-PK-1}{9–10}.
+
+En integración regional se registra «No» \fic{G2-PK-1}{11}. Pakistán es el único miembro de SAARC que no ha ratificado el Acuerdo Marco de 2014, y sus intercambios se limitan a importaciones bilaterales desde Irán hacia Makrán (200~MW nominales). CASA-1000 sigue en obra, con puesta en servicio prevista para 2027–2028.
+
+La trayectoria explica el peso de los pagos fijos \fic{G2-PK-1}{12}. La Política Eléctrica de 1994 abrió el sector a IPP térmicos con pagos de capacidad garantizados. Después, las políticas de 2002, 2006 y 2015 impulsaron una ola de centrales a carbón y a gas con PPA dolarizados. El resultado fue sobrecapacidad y una deuda circular entre el Estado, las distribuidoras y los generadores. Desde 2024, bajo el programa del FMI, se retiraron o renegociaron contratos con IPP, se escindió la NTDC y se lanzó el CTBCM.
+
+La tendencia dominante es la solarización ciudadana \fic{G2-PK-1}{13}. En el año fiscal 2025 se estimaban unos 38~GW, de los cuales cerca de 31~GW estaban detrás del medidor o fuera de la red, y las ventas de la red cayeron un 11\,\% entre los años fiscales 2022 y 2025. En nuestra lectura, esa deserción reparte los pagos fijos entre menos usuarios y realimenta la deuda circular. Por eso el CTBCM, las baterías y la reforma de las distribuidoras aparecen como las oportunidades centrales del sistema.
+
+\paragraph{K-Electric.} K-Electric (KE) abastece el área metropolitana de Karachi y zonas vecinas de Sindh y Baluchistán. Se caracteriza aparte porque es la única empresa privada verticalmente integrada del país, con tarifas plurianuales propias y una transición específica para ceder su despacho \fic{G2-PK-2}{}.
+
+KE concentra en una sola persona jurídica la generación propia (2.397~MW), la transmisión, la distribución y el suministro regulado. NEPRA le otorgó licencias funcionales separadas (2024) y tarifas desagregadas para 2024–2030, lo que equivale a una separación contable, no legal ni de propiedad \fic{G2-PK-2}{1}. Su propiedad es mixta, con control privado: el 66,4\,\% pertenece al consorcio extranjero KES Power, el 24,36\,\% al Gobierno y cerca del 9,24\,\% cotiza en bolsa \fic{G2-PK-2}{2}.
+
+KE cubre su demanda (cerca de 17,9~TWh en el año fiscal 2025) con tres fuentes: su flota térmica, PPA con IPP dedicados (unos 264~MW, más 640~MW renovables licitados) y compras en bloque a la red nacional. No hay competencia mayorista, de modo que el caso encaja en «Empresa integrada con IPP» \fic{G2-PK-2}{3–4}.
+
+El despacho está en transición. KE operó su propio centro de despacho, con un orden de mérito separado del nacional. En mayo de 2025, decisión ratificada en mayo de 2026, NEPRA abolió ese despacho dual por conflicto de interés y ordenó integrar la flota de KE al orden de mérito único de ISMO en un plazo de dos años \fic{G2-PK-2}{5}.
+
+La cobertura combina las tarifas reguladas con traspaso del costo del combustible, los PPA con IPP, un acuerdo de compra en bloque con CPPA-G y un acuerdo de subsidio con el Gobierno, que mantiene la tarifa de Karachi igual a la tarifa uniforme nacional \fic{G2-PK-2}{6–7}. Los usuarios con demanda menor a 1~MW son cautivos de KE. No operan comercializadores, porque KE tiene prohibido obtener licencias competitivas, ni agregadores, y el sistema no tiene interconexiones internacionales \fic{G2-PK-2}{8–11}.
+
+La trayectoria va de la empresa estatal KESC (1913) a la privatización parcial de 2005 y, desde 2024, a una convergencia obligada con el CTBCM \fic{G2-PK-2}{12}. Las tendencias son un aumento de las compras a la red nacional (+20\,\% en el año fiscal 2025) y las primeras licitaciones renovables competitivas del país. Las barreras son la dependencia del subsidio (Rs~177 mil millones en el año fiscal 2025), una cobranza del 90,56\,\% y la baja utilización de su flota (34,6\,\%) \fic{G2-PK-2}{13}.
+
+\paragraph{Azad Jammu y Cachemira.} AJK, con unos 4,36 millones de habitantes y 804.961 consumidores, está sincronizado con la red nacional. Se caracteriza aparte porque opera como jurisdicción autónoma del Gobierno de AJK, fuera de NEPRA y del CTBCM \fic{G2-PK-3}{}. Su demanda punta, de unos 400~MW, se cubre con suministro en bloque de tres distribuidoras federales (IESCO, PESCO y GEPCO) y con unos 79~MW hidroeléctricos locales de la AJK Power Development Organization (AJK PDO).
+
+La organización separa la generación local (AJK PDO) de la red y la venta minorista, que están integradas en el AJK Electricity Department (AJKED), un departamento no corporatizado; por eso se registra «Separación parcial» \fic{G2-PK-3}{1}. Sin embargo, ambas entidades dependen del mismo departamento del Gobierno y abastecen en régimen de monopolio estatal, sin compras a IPP ni licitaciones. La categoría es, entonces, «Monopolio verticalmente integrado» \fic{G2-PK-3}{3–4}. Esta combinación es la asimetría entre integración y categoría que se discute en la Sección~\ref{ssec:fricciones}.
+
+Todo el subsistema es público; los IPP privados emplazados en AJK venden a la red nacional \fic{G2-PK-3}{2}. No hay contratos de mercado: el abastecimiento se liquida administrativamente con las distribuidoras federales, con atrasos observados por la Auditoría General de Pakistán (AGP), y se financia con transferencias presupuestarias \fic{G2-PK-3}{6}. El Gobierno de AJK fija un pliego tarifario propio para todo el territorio. Desde mayo de 2024, tras protestas por las tarifas y por las regalías hidroeléctricas, la tarifa doméstica bajó a Rs~3–6/kWh, frente a un costo nacional superior a Rs~33/kWh \fic{G2-PK-3}{7, 12–13}. Los consumidores son cautivos de AJKED, no hay comercializadores ni agregadores, y el subsistema no participa en mercados regionales \fic{G2-PK-3}{8–11}. En nuestra lectura, AJK combina un potencial hidroeléctrico identificado de 8.535,9~MW con una tarifa local que no cubre costos y un estatus institucional fuera del regulador nacional.
+
+\paragraph{Gilgit-Baltistán.} GB agrupa en una sola ficha las redes y microrredes de diez distritos, físicamente aisladas de la red nacional y fuera de NEPRA, porque comparten el monopolio departamental del Water and Power Department (WPD GB) \fic{G2-PK-4}{}. La excepción es la concesión público-privada de NPAK Energy en Hunza Central y Baja (noviembre de 2020, por 30 años), que también opera como empresa integrada.
+
+La integración es vertical: WPD GB reúne la generación (pequeñas hidroeléctricas y respaldo térmico), la transmisión, la distribución y la facturación, sin regulador propio y bajo leyes de 1910 y 1937 \fic{G2-PK-4}{1}. La propiedad se registra como mixta por la concesión de Hunza, aunque el parque es casi enteramente público (215,9~MW instalados, más del 90\,\% hidroeléctrico) \fic{G2-PK-4}{2}. El caso ilustra, por tanto, el umbral de materialidad de la categoría «Mixta». No hay mercado mayorista ni compras a IPP, de modo que la categoría es «Monopolio verticalmente integrado» \fic{G2-PK-4}{3–4}.
+
+El despacho es centralizado pero administrativo. No hay código de red ni orden de mérito, y cada red equilibra la caída estacional de los caudales glaciares con cortes rotativos. La oferta efectiva cubre el 47,3\,\% de la demanda en verano y el 20\,\% en invierno, con un déficit invernal de 361,76~MW y cortes de hasta 18–20 horas diarias \fic{G2-PK-4}{5, 7}. La operación y la inversión dependen de presupuestos públicos y de bonos verdes soberanos \fic{G2-PK-4}{6}. Los usuarios son cautivos, y las redes no se conectan ni entre sí ni con la red nacional: el proyecto de red regional aprobado en 2023 acumula 44 meses de retraso \fic{G2-PK-4}{8–11}. Las oportunidades están en el potencial hidroeléctrico, la hibridación solar con baterías ya ensayada en Hunza, la creación de un regulador territorial y la futura interconexión en sinergia con la central de Diamer Basha \fic{G2-PK-4}{13}.
+
+% ----------------------------------------------------------------------------
+\subsubsection{Sri Lanka}\label{sssec:pais-lk}
+
+\pendiente{Patricio: caracterización de Sri Lanka en prosa, con la red nacional y las islas de Jaffna como subsistemas (\texttt{\textbackslash paragraph}) y citas \texttt{\textbackslash fic\{G2-LK-1\}\{ítems\}} y \texttt{\textbackslash fic\{G2-LK-2\}\{ítems\}}.}
+
+% ----------------------------------------------------------------------------
 \subsection{Vacíos de información e incertidumbres}\label{ssec:vacios}
 
 \pendiente{Síntesis explícita de vacíos, incertidumbres y aspectos por verificar: ítems con «Sin información», procesos con cierre posterior a \fechacorte, validación externa de India, fichas no completadas a la fecha de extracción (ver \nolinkurl{data/processed/validacion_integridad.md}).}

@@ -13,19 +13,21 @@
 
 ## 2. Arquitectura y reglas de diseño para la presentación Beamer (`presentation/`)
 - **Formato:** Aspecto panorámico **16:9** (`\documentclass[aspectratio=169,10pt]{beamer}`), tema limpio y moderno (`metropolis` o `Madrid` sobrio personalizado con paleta institucional sobria: azul marino oscuro `#0B2545`, gris pizarra `#4A5568`, acento rojo/burdeo FCFM `#A61C3C` o ámbar `#D97706` para alertas/fricciones).
-- **Presupuesto objetivo de diapositivas:** **14 a 18 slides de contenido** (más portada y anexos de respaldo para preguntas).
+> **Instrucción del equipo docente (08-12-2026):** «Son 10–12 minutos para presentar + 5 de preguntas; literal presentar la ficha en una presentación de Canva o PPT. La ficha tiene que ser sin relleno y hay que ser riguroso con las fuentes de información». El grupo confirmó que Beamer (PDF) es un formato válido.
+
+- **Presupuesto de diapositivas:** **10 a 12 láminas de contenido** (≈ 1 por minuto), más portada, cierre y respaldo para preguntas.
+- **Sin relleno:** cada lámina presenta datos de la ficha. Nada de introducciones genéricas, frases de transición ni adjetivos sin respaldo.
+- **Rigor con las fuentes:** cada lámina de país muestra las fuentes que respaldan su clasificación. Se generan desde las URLs de la ficha, nunca se escriben a mano.
 - **Regla de densidad visual (anti-muro de texto):**
   - Máximo **3 a 5 viñetas cortas** por slide (≤12–15 palabras por viñeta).
-  - Prohibido pegar fichas textuales completas del Excel en una slide. Las fichas van sintetizadas en **matrices visuales, mapas de calor, diagramas de bloques o tablas comparativas**.
+  - Prohibido pegar fichas textuales completas del Excel en una slide. La ficha se presenta como **tabla compacta de las respuestas cerradas (generada por script)** más el rasgo que sustenta la clasificación.
   - Al menos el **50% de las slides de resultados y análisis** deben llevar un elemento visual (gráfico de `assets/figures/`, tabla comparativa compacta o esquema TikZ).
-- **Arco narrativo obligatorio (alineado 1:1 con el informe):**
-  1. **Portada:** Título, curso EL7018, integrantes Grupo 2, docentes, fecha.
-  2. **Objetivo, alcance y metodología (2–3 slides):** Pregunta de investigación, mapa/tabla de los 8 países y unidades de análisis (regla de subsistemas + excepción homogénea), protocolo de fuentes y corte nov. 2026.
-  3. **Análisis crítico de la taxonomía (2–3 slides):** Estructura de 7 dimensiones/13 ítems + principales fricciones observadas con ejemplos concretos (p. ej., `No aplica` nodal, `Zonal`, *de jure* vs. *de facto*, híbridos Single Buyer) y propuestas de ajuste.
-  4. **Caracterización de los sistemas del Grupo 2 (3–4 slides):** Matriz comparativa codificada por colores de todas las unidades de análisis + foco en casos ilustrativos contrastantes (India como polo multi-mecanismo, Pakistán con 4 subsistemas, Bangladés como Single Buyer en giro regulatorio, sistemas insulares/himalayos) + síntesis de vacíos/correcciones de revisión cruzada.
-  5. **Análisis regional (3–4 slides):** Patrones institucionales, asimetrías hidro-térmicas y de escala, barreras estructurales (financieras, técnicas, regulatorias) y oportunidades (solar distribuida, almacenamiento, integración CBET/BBIN).
-  6. **Síntesis global y conclusiones (2–3 slides):** Contraste del Grupo 2 frente a los demás grupos del curso (gráfico global), desafíos transversales de la taxonomía y conclusiones finales.
-  7. **Anexo / Backup slides (opcional, 2–3 slides):** Detalle de criterios de codificación, fuentes primarias clave o casos límite (AJK, Gilgit-Baltistán, Afganistán) para responder preguntas del equipo docente.
+- **Arco narrativo (centrado en las fichas):**
+  1. **Portada:** título, curso EL7018, integrantes del Grupo 2, docentes, fecha.
+  2. **Contexto (2 láminas):** alcance y método (8 países, 12 unidades de análisis, criterio *de facto* a nov. 2026, protocolo de fuentes) y cómo leer la ficha común (7 dimensiones, 13 ítems).
+  3. **Una lámina por país (8 láminas):** AF, BD, BT, IN, MV, NP, PK (sus 4 subsistemas en una tabla compacta) y LK (sus 2 subsistemas). Cada una con las respuestas cerradas, 2–3 rasgos que sustentan la clasificación y las fuentes. Presenta quien redactó la ficha.
+  4. **Síntesis (1 lámina):** matriz o mapa de calor regional y las fricciones taxonómicas principales.
+  5. **Cierre y respaldo:** lámina de preguntas; respaldo con criterios de codificación, casos límite (AJK, Gilgit-Baltistán, Afganistán) y fuentes completas.
 ---
 
 ## 3. Implementación en el repositorio (plantillas del curso)

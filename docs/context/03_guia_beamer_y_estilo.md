@@ -26,7 +26,7 @@
   1. **Portada:** título, curso EL7018, integrantes del Grupo 2, docentes, fecha.
   2. **Contexto (2 láminas):** alcance y método (8 países, 12 unidades de análisis, criterio *de facto* a nov. 2026, protocolo de fuentes) y cómo leer la ficha común (7 dimensiones, 13 ítems).
   3. **Una lámina por país (8 láminas):** AF, BD, BT, IN, MV, NP, PK (sus 4 subsistemas en una tabla compacta) y LK (sus 2 subsistemas). Cada una con las respuestas cerradas, 2–3 rasgos que sustentan la clasificación y las fuentes. Presenta quien redactó la ficha.
-  4. **Síntesis (1 lámina):** matriz o mapa de calor regional y las fricciones taxonómicas principales.
+  4. **Síntesis (2 láminas):** matriz de calor regional a todo el ancho (`fig_matriz_calor_grupo2_slide`) y una lámina con las fricciones taxonómicas principales.
   5. **Cierre y respaldo:** lámina de preguntas; respaldo con criterios de codificación, casos límite (AJK, Gilgit-Baltistán, Afganistán) y fuentes completas.
 ---
 
@@ -39,7 +39,7 @@
 - **Presentación:** `presentation/CNU.sty` (tema `smoothbars` + `circles` de la plantilla, original en `docs/reference/plantillas/template_presentacion.zip`).
   - `presentation/theme_config.tex` lo recolorea con la paleta de la §2, agrega el logo de la FCFM (`assets/logos/fcfm_escudo.pdf`) a la portada y define los componentes.
   - Clase `beamer` con `aspectratio=169,10pt,t`; el contenido va alineado arriba, bajo el `\mensaje`.
-  - Láminas: `slides/01_contexto.tex` (2), `slides/02_fichas_paises.tex` (8, una por país), `slides/03_sintesis_y_cierre.tex` (1 + cierre) y `slides/04_respaldo.tex` (después de `\appendix`).
+  - Láminas: `slides/01_contexto.tex` (2), `slides/02_fichas_paises.tex` (8, una por país), `slides/03_sintesis_y_cierre.tex` (2 + cierre) y `slides/04_respaldo.tex` (después de `\appendix`).
   - En cada lámina de país, la tabla de respuestas cerradas y la línea de fuentes son piezas generadas (`presentation/generated/ficha_slide_<ISO>.tex` y `fuentes_slide_<ISO>.tex`). Lo único que se escribe a mano es el título, el `\mensaje` y los rasgos, cada uno con su `\refit`.
 - **Macros comunes:**
 

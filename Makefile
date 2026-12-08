@@ -4,10 +4,12 @@
 # Las reglas de datos dependen de archivos: `make tables` solo vuelve a extraer el Excel
 # si cambió el Excel o el script de extracción.
 
-PYTHON ?= python
-XLSX   := data/raw/Fichas_TI_EL7018_consolidado.xlsx
-JSON   := data/processed/grupo2_fichas.json
-TABLAS := report/generated/fichas_grupo2.tex
+PYTHON  ?= python
+XLSX    := data/raw/Fichas_TI_EL7018_consolidado.xlsx
+JSON    := data/processed/grupo2_fichas.json
+GLOBAL  := data/processed/global_grupos_resumen.json
+TABLAS  := report/generated/fichas_grupo2.tex
+FIGURAS := assets/figures/fig_matriz_calor_grupo2.pdf
 
 .PHONY: all data tables figures report slides clean
 
@@ -25,15 +27,17 @@ tables: $(TABLAS)
 $(TABLAS): $(JSON) scripts/generate_latex_fichas.py
 	$(PYTHON) scripts/generate_latex_fichas.py
 
-## 3. Figuras -> assets/figures/
-figures: $(JSON)
+## 3. Figuras -> assets/figures/ (PDF y PNG)
+figures: $(FIGURAS)
+
+$(FIGURAS): $(JSON) $(GLOBAL) scripts/generate_figures.py scripts/generate_latex_fichas.py
 	$(PYTHON) scripts/generate_figures.py
 
 ## 4. Informe y presentación (-g fuerza la pasada completa cuando aparecen tablas nuevas)
-report: tables
+report: tables figures
 	cd report && latexmk -g -pdf -interaction=nonstopmode main.tex
 
-slides: tables
+slides: tables figures
 	cd presentation && latexmk -g -pdf -interaction=nonstopmode main_beamer.tex
 
 clean:

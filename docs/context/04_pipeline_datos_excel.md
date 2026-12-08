@@ -109,3 +109,15 @@ Debe leer `data/processed/grupo2_fichas.json` y `data/processed/global_grupos_re
 3. `fig_comparacion_global_categorias.pdf`: distribución comparada de categorías mayoristas (Grupo 2 vs. resto de grupos disponibles en el Excel consolidado) para la Sección 5.
 
 Igual que en B, las fichas vacías no entran en los conteos. Toda figura indica en su `\caption` cuántas fichas y grupos tienen datos a la fecha de extracción.
+
+**Implementado (08-12-2026).** Uso: `python scripts/generate_figures.py [--json-g2 RUTA] [--json-global RUTA] [--out DIR]` o `make figures`. Sigue la skill de visualización.
+
+- **Paleta:** documentada y validada con `validate_palette.py` sobre fondo blanco: rampa ordinal azul de 3 pasos (`#86b6ef`, `#2a78d6`, `#104281`) y serie categórica azul/naranja. El texto dentro de las celdas es blanco o casi negro, según APCA.
+- **Gráfico:** sin título interno (lo da el `\caption`); fuente sans (Arial, con alternativas Liberation Sans y DejaVu Sans) incrustada en el PDF; barras con extremo redondeado y base recta; 2 pt de separación entre celdas; leyenda con medición del texto, que salta de línea si no cabe.
+
+| Figura | Qué muestra |
+|---|---|
+| `fig_matriz_calor_grupo2` | Unidades × 10 ítems cerrados. El texto es la respuesta abreviada (las mismas abreviaturas de la matriz comparativa). El color es un **nivel ordinal descriptivo definido por el grupo** (`NIVEL` en el script): 0 integrado, público o sin mercado; 1 intermedio; 2 separado, privado o con mercado. En la categoría mayorista, C1 = 0, C2–C3 = 1 y C4–C8 = 2. «No aplica» y «Sin información» van en gris. No es una escala normativa (CLAUDE.md §3.5). |
+| `fig_matriz_calor_grupo2_slide` | La misma matriz dibujada a tamaño de lámina (13,8 × 5,7 cm), para que el texto de las celdas se lea al proyectar. |
+| `fig_distribucion_categorias_regional` | Dos paneles con escala común (unidades con ficha): categoría mayorista y apertura minorista. |
+| `fig_comparacion_global_categorias` | Participación porcentual por categoría mayorista: Grupo 2 frente al resto de los grupos con fichas, con el tamaño de muestra en la leyenda. |

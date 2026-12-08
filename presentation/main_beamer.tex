@@ -4,8 +4,8 @@
 % Grupo 2: India y Asia Meridional
 %
 % Compilar desde presentation/:  latexmk -pdf main_beamer.tex  (o `make slides`)
-% Arco narrativo alineado 1:1 con el informe (docs/context/03 §2):
-% 14 a 18 láminas de contenido, más portada, cierre y respaldo.
+% 10–12 min + 5 de preguntas, centrada en las fichas (docs/context/03 §2):
+% 11 láminas de contenido, más portada, cierre y respaldo.
 % ============================================================================
 \documentclass[aspectratio=169,10pt,t]{beamer}  % t: contenido alineado arriba, bajo el \mensaje
 \usepackage[spanish,provide=*]{babel}
@@ -35,13 +35,11 @@
 	\titlepage
 \end{frame}
 
-\input{slides/01_intro_y_alcance}
-\input{slides/02_taxonomia_y_fricciones}
-\input{slides/03_resultados_regionales}
-\input{slides/04_analisis_regional}
-\input{slides/05_sintesis_global_y_cierre}
+\input{slides/01_contexto}          % 2 láminas
+\input{slides/02_fichas_paises}     % 8 láminas, una por país
+\input{slides/03_sintesis_y_cierre} % 1 lámina + cierre
 
 \appendix
-\input{slides/06_respaldo}
+\input{slides/04_respaldo}
 
 \end{document}

@@ -76,7 +76,18 @@ Cada archivo generado es autocontenido: incluye su entorno (`table` o `longtable
 
 Las fichas con `estado = "vacía"` no se tabulan como si tuvieran datos: se listan explícitamente como pendientes. Las fichas `parcial` se tabulan y los campos vacíos se muestran como tales, sin rellenarlos.
 
-**Implementado (08-12-2026).** Uso: `python scripts/generate_latex_fichas.py [--json RUTA] [--out DIR]` o `make tables`.
+**Implementado (08-12-2026).** Uso: `python scripts/generate_latex_fichas.py [--json RUTA] [--out DIR] [--out-slides DIR]` o `make tables`.
+
+**Piezas para la presentación** (en `presentation/generated/`):
+
+| Archivo | Contenido |
+|---|---|
+| `alcance_slide.tex` | Países, unidades de análisis y estado de cada ficha. |
+| `ficha_slide_<ISO>.tex` | Respuestas cerradas del país, con una columna por subsistema. |
+| `fuentes_slide_<ISO>.tex` | Número de URL distintas y dominios más citados. |
+| `fuentes_respaldo_slide.tex` | Fuentes por ficha, para la lámina de respaldo. |
+
+En las láminas, las opciones de lista se abrevian (`ITEM_SLIDE`, `ITEM_SLIDE_CORTO`, `VALOR_SLIDE`), sin reinterpretarlas; el valor completo está en el Anexo A. Los dominios se informan tal cual, sin clasificarlos por tipo de fuente.
 
 - **Escapado.** Escapa los caracteres especiales de LaTeX y traduce a modo matemático los caracteres que pdflatex no compone (`≥`, `≤`, `→`…). Si aparece un carácter no previsto, el script se detiene y dice en qué celda está; se agrega a `_UNICODE`.
 - **Fuentes.** Se copian íntegras, con cada URL envuelta en `\url{}`. Las URLs se detectan con la misma regex de la extracción (`extract_excel._URL` y `recortar_url`).

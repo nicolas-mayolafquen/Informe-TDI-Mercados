@@ -39,6 +39,8 @@
 - **Presentación:** `presentation/CNU.sty` (tema `smoothbars` + `circles` de la plantilla, original en `docs/reference/plantillas/template_presentacion.zip`).
   - `presentation/theme_config.tex` lo recolorea con la paleta de la §2, agrega el logo de la FCFM (`assets/logos/fcfm_escudo.pdf`) a la portada y define los componentes.
   - Clase `beamer` con `aspectratio=169,10pt,t`; el contenido va alineado arriba, bajo el `\mensaje`.
+  - Láminas: `slides/01_contexto.tex` (2), `slides/02_fichas_paises.tex` (8, una por país), `slides/03_sintesis_y_cierre.tex` (1 + cierre) y `slides/04_respaldo.tex` (después de `\appendix`).
+  - En cada lámina de país, la tabla de respuestas cerradas y la línea de fuentes son piezas generadas (`presentation/generated/ficha_slide_<ISO>.tex` y `fuentes_slide_<ISO>.tex`). Lo único que se escribe a mano es el título, el `\mensaje` y los rasgos, cada uno con su `\refit`.
 - **Macros comunes:**
 
 | Macro | Dónde | Uso |
@@ -46,7 +48,11 @@
 | `\pendiente{texto}` | informe y presentación | Marca visible (ámbar) de contenido por completar. Al compilar, el log informa cuántas quedan; la versión entregada debe tener cero. |
 | `\inputgenerado{nombre}` | informe | Incluye `report/generated/<nombre>.tex`. Si aún no existe, deja un `\pendiente`. |
 | `\figuragenerada[ancho]{archivo}{leyenda}{etiqueta}` | informe | Figura desde `assets/figures/<archivo>.pdf` con `\caption` y `\label`. Si no existe, deja un `\pendiente`. |
+| `\fic{ficha_id}{ítems}` | informe | Cita «(ficha A.n, ít. k)», que remite al ítem de la ficha del Anexo A con sus fuentes primarias. |
 | `\figuraslide[alto]{archivo}` | presentación | Figura de `assets/figures/`; si no existe, muestra un recuadro del mismo tamaño. |
+| `\inputslide{nombre}` | presentación | Incluye `presentation/generated/<nombre>.tex`. Si no existe, deja un `\pendiente`. |
+| `\refit{ítems}` | presentación | «(ít. k)» en gris tras cada viñeta: el ítem de la ficha que la respalda. |
+| `\responsable{nombre}` + `\fuentesficha{fuentes_slide_<ISO>}` | presentación | Pie de la lámina de país: quién levantó la ficha, cuántas URL cita y los dominios más citados. |
 | `\mensaje{frase}` | presentación | La idea que la lámina debe dejar, bajo el título. |
 | `\kpi{valor}{etiqueta}{color}{ancho}` | presentación | Indicador destacado (de la plantilla). |
 | `\fechacorte` | informe | «noviembre de 2026». |

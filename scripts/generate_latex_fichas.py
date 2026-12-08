@@ -3,13 +3,19 @@
 
 Contrato: docs/context/04_pipeline_datos_excel.md, sección 2.B.
 
-Salidas (en --out, por defecto report/generated/; no editar a mano):
+Salidas del informe (en --out, por defecto report/generated/; no editar a mano):
   tabla_unidades_analisis.tex     resumen de unidades de análisis (Sección 1)
   tabla_comparativa_regional.tex  matriz de los 10 ítems cerrados (Sección 4)
-  fichas_grupo2.tex               fichas completas en longtable (Sección 3)
+  fichas_grupo2.tex               fichas completas en longtable (Anexo A)
+
+Salidas de la presentación (en --out-slides, por defecto presentation/generated/):
+  alcance_slide.tex               países, unidades de análisis y estado de cada ficha
+  ficha_slide_<ISO>.tex           respuestas cerradas del país (una columna por subsistema)
+  fuentes_slide_<ISO>.tex         URL distintas y dominios más citados en las fichas del país
+  fuentes_respaldo_slide.tex      fuentes por ficha (lámina de respaldo)
 
 Uso:
-  python scripts/generate_latex_fichas.py [--json RUTA] [--out DIR]
+  python scripts/generate_latex_fichas.py [--json RUTA] [--out DIR] [--out-slides DIR]
 
 Reglas:
 - Los textos se copian íntegros desde el JSON (que a su vez viene del Excel). Solo se
@@ -27,6 +33,7 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_excel import _URL, norm, recortar_url  # noqa: E402  (misma detección de URLs que la extracción)
@@ -34,6 +41,7 @@ from extract_excel import _URL, norm, recortar_url  # noqa: E402  (misma detecci
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_JSON = ROOT / "data" / "processed" / "grupo2_fichas.json"
 DEFAULT_OUT = ROOT / "report" / "generated"
+DEFAULT_OUT_SLIDES = ROOT / "presentation" / "generated"
 CITA_BASE = r"\cite{el7018_base_fichas}"
 
 CERRADOS = [
@@ -445,6 +453,171 @@ def fichas_tex(meta: dict, fichas: list[dict], etiquetas: dict) -> str:
 
 
 # ---------------------------------------------------------------------------------------
+# 4. Piezas para la presentación (presentation/generated/)
+# ---------------------------------------------------------------------------------------
+
+# Rótulos y valores abreviados para láminas. Son abreviaturas de las opciones de la lista
+# cerrada, no reinterpretaciones: el valor completo está en la ficha (Anexo A).
+ITEM_SLIDE = {
+    "integracion_actividades": "Integración de actividades",
+    "estructura_propiedad": "Propiedad",
+    "existencia_mercado": "Mercado mayorista",
+    "categoria_mayorista": "Categoría mayorista",
+    "tipo_despacho": "Despacho",
+    "configuracion_nodal": "Configuración nodal",
+    "apertura_minorista": "Apertura minorista",
+    "comercializadores": "Comercializadores",
+    "agregadores": "Agregadores",
+    "integracion_regional": "Integración regional",
+}
+# Rótulos más cortos para las tablas con varios subsistemas (columnas angostas).
+ITEM_SLIDE_CORTO = {
+    "integracion_actividades": "Integración",
+    "estructura_propiedad": "Propiedad",
+    "existencia_mercado": "Mercado mayorista",
+    "categoria_mayorista": "Categoría",
+    "tipo_despacho": "Despacho",
+    "configuracion_nodal": "Nodal",
+    "apertura_minorista": "Minorista",
+    "comercializadores": "Comercializ.",
+    "agregadores": "Agregadores",
+    "integracion_regional": "Integr. regional",
+}
+VALOR_SLIDE = {
+    "Monopolio verticalmente integrado": "Monopolio vertical\\-mente integrado",
+    "Empresa integrada con IPP": "Empresa integrada con IPP",
+    "Separación de actividades con IPP o licitaciones": "Separación con IPP o licitaciones",
+    "Pool obligatorio basado en costos auditados": "Pool obligatorio por costos",
+    "Pool obligatorio basado en ofertas": "Pool obligatorio por ofertas",
+    "Pool voluntario por ofertas con contratos bilaterales físicos": "Pool voluntario y bilaterales",
+    "Contratos bilaterales físicos con bolsa de energía": "Bilaterales con bolsa",
+    "Múltiples mecanismos mayoristas": "Múltiples mecanismos",
+    "Despacho centralizado": "Centralizado",
+    "Coexistencia de ambos": "Coexistencia",
+    "Suministro cautivo": "Cautivo",
+    "Apertura parcial": "Parcial",
+    "Apertura plena": "Plena",
+    "Separación de actividades": "Separación de activi\\-dades",
+}
+_SLD = {"gov", "org", "com", "edu", "ac", "co", "net", "nic", "gob", "govt"}
+
+
+def dominio(url: str) -> str:
+    """Dominio registrable (p. ej., documents1.worldbank.org -> worldbank.org; pucsl.gov.lk)."""
+    host = (urlparse(url if "://" in url else "http://" + url).hostname or "").lower()
+    partes = host.split(".")
+    if len(partes) >= 3 and len(partes[-1]) == 2 and partes[-2] in _SLD:
+        return ".".join(partes[-3:])
+    return ".".join(partes[-2:])
+
+
+def valor_slide(it: dict | None) -> str:
+    valor = (it or {}).get("respuesta")
+    if not valor:
+        return pendiente("vacía")
+    if it.get("respuesta_valida") is False:
+        return pendiente("fuera de lista")
+    return VALOR_SLIDE.get(valor, tex(valor))
+
+
+def ficha_slide(meta: dict, fichas_pais: list[dict], etiquetas: dict) -> str:
+    iso = fichas_pais[0]["iso"]
+    L = encabezado(meta, f"Respuestas cerradas de {fichas_pais[0]['pais']} ({iso}) para la presentación.")
+    con_datos = [f for f in fichas_pais if f["estado"] != "vacía"]
+    if not con_datos:
+        L.append(pendiente("ficha sin completar en el Excel a la fecha de extracción"))
+        return "\n".join(L) + "\n"
+    n = len(fichas_pais)
+    rotulo_item = ITEM_SLIDE
+    if n == 1:
+        spec = r"@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.7cm}@{}"
+        cabecera = r"\textbf{Ítem} & \textbf{Respuesta} \\"
+    else:
+        rotulo_item = ITEM_SLIDE_CORTO
+        ancho = {2: 2.3, 3: 1.75, 4: 1.5}.get(n, 1.3)
+        spec = (r"@{}>{\raggedright\arraybackslash}p{1.95cm}*{" + str(n) + r"}{>{\centering\arraybackslash}p{"
+                + f"{ancho}cm" + r"}}@{}")
+        rotulos = []
+        for f in fichas_pais:
+            e = etiquetas[f["ficha_id"]] or f["ficha_id"]
+            rotulos.append(r"\textbf{" + tex(e[0].upper() + e[1:]) + "}")
+        cabecera = r"\textbf{Ítem} & " + " & ".join(rotulos) + r" \\"
+    L += [r"{\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}",
+          r"\begin{tabular}{" + spec + "}", r"\toprule", cabecera, r"\midrule"]
+    for k in CERRADOS:
+        celdas = []
+        for f in fichas_pais:
+            if f["estado"] == "vacía":
+                celdas.append(pendiente("vacía"))
+                continue
+            it = next((i for i in f["items"] if i["clave"] == k), None)
+            celdas.append(valor_slide(it))
+        L.append(rotulo_item[k] + " & " + " & ".join(celdas) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}}", ""]
+    return "\n".join(L)
+
+
+def fuentes_slide(meta: dict, fichas_pais: list[dict]) -> str:
+    # Sin línea en blanco tras el encabezado: el texto continúa el párrafo de \fuentesficha.
+    L = encabezado(meta, f"Fuentes de las fichas de {fichas_pais[0]['pais']} para la presentación.")[:-1]
+    urls = {u for f in fichas_pais for it in f["items"] for u in it["fuentes"]}
+    if not urls:
+        return "\n".join(L) + "\n"
+    c = Counter(dominio(u) for u in urls)
+    top = c.most_common(6)
+    texto = (rf"\textbf{{Fuentes:}} {len(urls)} URL distintas en {len(c)} dominios. Más citados: "
+             + ", ".join(f"{tex(d)} ({k})" for d, k in top))
+    if len(c) > len(top):
+        texto += f"; y {len(c) - len(top)} dominios más"
+    texto += ". Detalle por ítem en el Anexo~A del informe."
+    L.append(texto)
+    return "\n".join(L) + "\n"
+
+
+def alcance_slide(meta: dict, por_pais: dict, etiquetas: dict) -> str:
+    L = encabezado(meta, "Países, unidades de análisis y estado de las fichas para la presentación.")
+    L += [r"{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}",
+          r"\begin{tabular}{@{}l c >{\raggedright\arraybackslash}p{3.5cm} l@{}}",
+          r"\toprule",
+          r"\textbf{País} & \textbf{ISO} & \textbf{Unidades de análisis} & \textbf{Ficha} \\",
+          r"\midrule"]
+    plural = {"completa": "completas", "parcial": "parciales", "vacía": "vacías"}
+    for iso, fs in por_pais.items():
+        if len(fs) == 1:
+            unidades = "1"
+        else:
+            unidades = f"{len(fs)}: " + ", ".join(tex(etiquetas[f['ficha_id']] or f['ficha_id']) for f in fs)
+        estados = Counter(f["estado"] for f in fs)
+        if estados["vacía"] == len(fs):
+            estado = pendiente("vacía")
+        else:
+            estado = ", ".join(e if len(fs) == 1 else f"{n} {plural[e] if n > 1 else e}" for e, n in estados.items())
+        L.append(f"{tex(fs[0]['pais'])} & {iso} & {unidades} & {estado} \\\\")
+    total = sum(len(fs) for fs in por_pais.values())
+    L += [r"\midrule", rf"\textbf{{Total}} & & \textbf{{{total} unidades}} & \\", r"\bottomrule", r"\end{tabular}}", ""]
+    return "\n".join(L)
+
+
+def fuentes_respaldo_slide(meta: dict, fichas: list[dict], etiquetas: dict) -> str:
+    L = encabezado(meta, "Fuentes por ficha (lámina de respaldo).")
+    L += [r"{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}",
+          r"\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{8.2cm}@{}}",
+          r"\toprule",
+          r"\textbf{Ficha} & \textbf{URL} & \textbf{Dominios más citados} \\",
+          r"\midrule"]
+    for f in fichas:
+        urls = {u for it in f["items"] for u in it["fuentes"]}
+        if not urls:
+            L.append(f"{tex(nombre_corto(f, etiquetas[f['ficha_id']]))} & --- & {pendiente('ficha sin completar')} \\\\")
+            continue
+        c = Counter(dominio(u) for u in urls)
+        top = ", ".join(f"{tex(d)} ({k})" for d, k in c.most_common(4))
+        L.append(f"{tex(nombre_corto(f, etiquetas[f['ficha_id']]))} & {len(urls)} & {top} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}}", ""]
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------------------
 
@@ -453,6 +626,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path, default=DEFAULT_JSON)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--out-slides", type=Path, default=DEFAULT_OUT_SLIDES)
     args = ap.parse_args(argv)
 
     if not args.json.exists():
@@ -469,25 +643,36 @@ def main(argv=None) -> int:
     etiquetas = {f["ficha_id"]: etiqueta_corta(f, len(por_pais[f["iso"]]), avisos) for f in fichas}
 
     args.out.mkdir(parents=True, exist_ok=True)
+    args.out_slides.mkdir(parents=True, exist_ok=True)
     try:
         salidas = {
             "tabla_unidades_analisis.tex": tabla_unidades(meta, fichas, por_pais),
             "tabla_comparativa_regional.tex": tabla_comparativa(meta, definicion, fichas, etiquetas),
             "fichas_grupo2.tex": fichas_tex(meta, fichas, etiquetas),
         }
+        laminas = {
+            "alcance_slide.tex": alcance_slide(meta, por_pais, etiquetas),
+            "fuentes_respaldo_slide.tex": fuentes_respaldo_slide(meta, fichas, etiquetas),
+        }
+        for iso, fs in por_pais.items():
+            laminas[f"ficha_slide_{iso}.tex"] = ficha_slide(meta, fs, etiquetas)
+            laminas[f"fuentes_slide_{iso}.tex"] = fuentes_slide(meta, fs)
     except CaracterNoAdmitido as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
     for nombre, contenido in salidas.items():
         (args.out / nombre).write_text(contenido, encoding="utf-8", newline="\n")
+    for nombre, contenido in laminas.items():
+        (args.out_slides / nombre).write_text(contenido, encoding="utf-8", newline="\n")
 
     estados = Counter(f["estado"] for f in fichas)
     n_pend = sum(c.count(r"\pendiente{") for c in salidas.values())
+    n_pend_l = sum(c.count(r"\pendiente{") for c in laminas.values())
     print(f"Fichas: {len(fichas)} ({estados['completa']} completas, {estados['parcial']} parciales, {estados['vacía']} vacías)")
-    print(f"Marcas \\pendiente generadas: {n_pend}")
+    print(f"Marcas \\pendiente generadas: {n_pend} en el informe, {n_pend_l} en la presentación")
     for a in avisos:
         print(f"AVISO: {a}")
-    print(f"Salidas en {args.out}")
+    print(f"Salidas en {args.out} y {args.out_slides}")
     return 0
 
 

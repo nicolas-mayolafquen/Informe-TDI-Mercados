@@ -33,8 +33,8 @@ figures: $(JSON)
 report: tables
 	cd report && latexmk -g -pdf -interaction=nonstopmode main.tex
 
-slides:
-	cd presentation && latexmk -pdf -interaction=nonstopmode main_beamer.tex
+slides: tables
+	cd presentation && latexmk -g -pdf -interaction=nonstopmode main_beamer.tex
 
 clean:
 	cd report && latexmk -c main.tex

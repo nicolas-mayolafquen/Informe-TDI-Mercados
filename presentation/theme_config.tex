@@ -83,6 +83,25 @@
 		\PackageWarningNoLine{EL7018}{Quedan \arabic{pendientes} marcas \string\pendiente\space en la presentación}%
 	\fi}
 
+% \inputslide{nombre}: pieza generada por scripts/generate_latex_fichas.py en
+% presentation/generated/<nombre>.tex (tablas de la ficha, fuentes). No editar a mano.
+\newcommand{\inputslide}[1]{%
+	\IfFileExists{generated/#1.tex}%
+		{\input{generated/#1}}%
+		{\pendiente{falta \nolinkurl{presentation/generated/#1.tex}; ejecutar \texttt{make tables}}}}
+
+% \refit{ítems}: ítem de la ficha que respalda una viñeta (rigor con las fuentes).
+\newcommand{\refit}[1]{{\scriptsize\color{pizarra}(ít.~#1)}}
+
+% \responsable{nombre}: quién levantó la ficha y la presenta; se imprime al pie,
+% junto a las fuentes (\fuentesficha).
+\newcommand{\autorficha}{}
+\newcommand{\responsable}[1]{\renewcommand{\autorficha}{#1}}
+
+% \fuentesficha{nombre}: pie con el autor de la ficha y la línea de fuentes generada.
+\newcommand{\fuentesficha}[1]{\vfill{\scriptsize\color{pizarra}%
+	\ifx\autorficha\empty\else\textbf{Ficha:} \autorficha. \fi\inputslide{#1}}\par}
+
 % \figuraslide[alto]{archivo}: figura de assets/figures/<archivo>.pdf o, si aún
 % no existe, un recuadro del mismo tamaño que indica cómo generarla.
 \newcommand{\figuraslide}[2][0.68\textheight]{%

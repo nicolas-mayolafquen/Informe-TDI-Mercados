@@ -1,0 +1,70 @@
+% ============================================================================
+% Respaldo — láminas para preguntas (después de \appendix; no cuentan en la
+% numeración principal).
+% ============================================================================
+\section*{Respaldo}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Respaldo · Criterios de codificación del Grupo 2}
+	\begin{itemize}\small
+		\item Se clasifica la operación vigente a noviembre de 2026; las reformas aprobadas pero no operativas van como contexto.
+		\item Sin mercado mayorista operativo, la configuración nodal se registra como «No aplica».
+		\item Integración regional «Sí» solo con participación en un mercado o bolsa supranacional, no por contratos bilaterales.
+		\item Se excluyen las microrredes rurales, los sistemas solares domiciliarios y la generación detrás del medidor; cada ficha declara su umbral.
+		\item Sin evidencia suficiente: «Sin información», con nota.
+	\end{itemize}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Respaldo · Método: del barrido de fuentes a la base común}
+	\centering
+	\vspace{10pt}
+	\begin{tikzpicture}[
+			paso/.style={draw=azulmarino, line width=0.7pt, rounded corners=3pt, fill=white,
+			             text width=2.75cm, minimum height=1.45cm, align=center, font=\footnotesize},
+			num/.style={fill=azulmarino, text=white, circle, inner sep=1.5pt, font=\scriptsize\bfseries},
+			flecha/.style={-{Stealth[length=5pt]}, line width=1pt, color=pizarra}]
+		\node[paso] (p1) at (0,0)     {Barrido de\\fuentes primarias};
+		\node[paso] (p2) at (3.55,0)  {Codificación en la\\ficha común\\(13 ítems)};
+		\node[paso] (p3) at (7.1,0)   {Auditoría\\\emph{de facto} frente a\\\emph{de jure}};
+		\node[paso] (p4) at (10.65,0) {Validación automática\\y revisión cruzada\\entre grupos};
+		\foreach \i in {1,...,4} {\node[num] at (p\i.north west) {\i};}
+		\draw[flecha] (p1) -- (p2);
+		\draw[flecha] (p2) -- (p3);
+		\draw[flecha] (p3) -- (p4);
+	\end{tikzpicture}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Respaldo · Fuentes por ficha}
+	\mensaje{Cada respuesta remite a sus fuentes en la ficha; el detalle por ítem está en el Anexo~A del informe.}
+	\centering
+	\inputslide{fuentes_respaldo_slide}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+\begin{frame}{Respaldo · Casos límite de Afganistán y Pakistán}
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.31\textwidth}
+			\begin{block}{Afganistán}
+				\footnotesize
+				Cuatro redes asincrónicas e islas provinciales en una ficha: mismo marco (DABS, MEW).
+				Badajshán volvió a DABS en febrero de 2026. {\scriptsize\color{pizarra}(alcance de la ficha)}
+			\end{block}
+		\end{column}
+		\begin{column}{0.31\textwidth}
+			\begin{block}{AJK}
+				\footnotesize
+				Generación (AJK PDO) separada de la red (AJKED), pero bajo un mismo departamento y sin IPP:
+				separación parcial con monopolio integrado. \refit{1, 4}
+			\end{block}
+		\end{column}
+		\begin{column}{0.31\textwidth}
+			\begin{block}{Gilgit-Baltistán}
+				\footnotesize
+				Propiedad «Mixta» solo por la concesión de Hunza; el parque es casi enteramente público
+				(215,9~MW). \refit{2}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}

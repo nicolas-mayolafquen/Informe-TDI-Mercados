@@ -1,0 +1,71 @@
+el7018-mercados-asia-meridional/
+├── CLAUDE.md                                   # Contexto maestro (leído automáticamente por Claude Code)
+├── README.md                                   # Guía rápida de compilación (Python + LaTeX)
+├── Makefile                                    # Comandos reproducibles: make data, make report, make slides
+├── .gitignore                                  # Ignora auxiliares LaTeX (*.aux, *.log, *.out, *.nav, *.snm)
+│
+├── docs/
+│   ├── context/                                # Instrucciones modulares para el agente
+│   │   ├── 01_metodologia_y_taxonomia.md       # Reglas, 13 ítems, categorías cerradas y fricciones detectadas
+│   │   ├── 02_estructura_informe.md            # Blueprint de las 5 secciones del informe y sus insumos
+│   │   ├── 03_guia_beamer_y_estilo.md          # Criterios editoriales LaTeX/Beamer y convenciones visuales
+│   │   └── 04_pipeline_datos_excel.md          # Esquema del Excel maestro y contratos de scripts Python
+│   ├── reference/                              # Documentos oficiales del curso (solo lectura)
+│   │   ├── enunciado_TI_EL7018.pdf
+│   │   └── minuta_reunion_docente.md
+│   └── peer_review/                            # Registro de revisión cruzada entre grupos
+│   	├── Taller_TI				# Actividad en clases para retroalimentar trabajos
+│       └── registro_correcciones.md            # Insumo directo para Sección 3 (observaciones y cambios)
+│
+├── data/
+│   ├── raw/                                    # Fuentes primarias inmutables
+│   │   ├── Fichas_TI_EL7018_consolidado.xlsx   # Excel maestro con Grupo 1..14, base y categorías
+│   │   └── reportes_paises/                    # PDFs de Deep Research / auditorías por país
+│   │       ├── 01_pakistan.pdf
+│   │       ├── 02_afganistan.pdf
+│   │       ├── 03_bangladesh.pdf
+│   │       ├── 04_india.pdf
+│   │       ├── 05_butan.pdf
+│   │       ├── 06_nepal.pdf
+│   │       ├── 07_sri_lanka.pdf
+│   │       └── 08_maldivas.pdf
+│   └── processed/                              # Generado por scripts/ (lo que Claude Code lee rápido)
+│       ├── grupo2_fichas.json                  # Todas las fichas del Grupo 2 estructuradas
+│       ├── grupo2_fichas.md                    # Versión legible para lectura rápida del agente
+│       ├── global_grupos_resumen.json          # Consolidado de Grupo 1..14 para Sección 5
+│       └── validacion_integridad.md            # Reporte automático de celdas vacías o valores fuera de lista
+│
+├── scripts/
+│   ├── extract_excel.py                        # Parsea Excel -> JSON/MD + auditoría de listas cerradas
+│   ├── generate_latex_fichas.py                # Autogenera tablas LaTeX de las fichas (Sección 3)
+│   └── generate_figures.py                     # Genera gráficos comparativos regionales y globales (.pdf/.png)
+│
+├── assets/
+│   ├── logos/                                  # Logos FCFM
+│   └── figures/                                # Figuras generadas por Python y mapas
+│
+├── report/                                     # Informe principal en LaTeX
+│   ├── main.tex
+│   ├── preamble.tex
+│   ├── references.bib                          # Referencias académicas y fuentes primarias (BibLaTeX)
+│   ├── sections/
+│   │   ├── 00_resumen.tex
+│   │   ├── 01_introduccion.tex
+│   │   ├── 02_analisis_taxonomia.tex
+│   │   ├── 03_caracterizacion_sistemas.tex
+│   │   ├── 04_analisis_regional.tex
+│   │   └── 05_sintesis_global.tex
+│   └── generated/                              # Tablas .tex autogeneradas (no editar a mano)
+│       ├── tabla_unidades_analisis.tex
+│       ├── fichas_grupo2.tex
+│       └── tabla_comparativa_regional.tex
+│
+└── presentation/                               # Presentación en LaTeX Beamer
+    ├── main_beamer.tex
+    ├── theme_config.tex                        # Paleta, tipografía y pie de página UChile/DIE
+    └── slides/
+        ├── 01_intro_y_alcance.tex
+        ├── 02_taxonomia_y_fricciones.tex
+        ├── 03_resultados_regionales.tex
+        ├── 04_analisis_regional.tex
+        └── 05_sintesis_global_y_cierre.tex

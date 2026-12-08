@@ -1,0 +1,42 @@
+# --- LaTeX: auxiliares de compilación ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+*-blx.bib
+_minted*/
+
+# PDFs compilados (se regeneran con make report / make slides)
+report/main.pdf
+presentation/main_beamer.pdf
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Office: archivos de bloqueo temporales ---
+~$*
+.~lock.*
+
+# --- Sistema operativo / editores ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

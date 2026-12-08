@@ -1,0 +1,83 @@
+# Pipeline de Datos: Extracción del Excel Maestro y Generación Automática
+
+## 1. Estructura verificada del Excel maestro (`data/raw/Fichas_TI_EL7018_consolidado.xlsx`)
+Verificada con `scripts/extract_excel.py` el 08-12-2026. Si el curso cambia la plantilla, vuelve a revisar esta sección contra la §1 de `data/processed/validacion_integridad.md`.
+
+- **Hojas presentes:** `Ficha por sistema (base)`, `Categorías mayoristas`, `Grupo 1` a `Grupo 14` y una hoja vacía `Hoja 15` (entre `Grupo 6` y `Grupo 7`), que se ignora. Todas las hojas están **visibles**.
+- `Ficha por sistema (base)`: plantilla oficial.
+  - Rótulos de metadatos en A4 (`País`), C4 (`Nombre del sistema o subsistema`), A5 (`Código país (Ej: Chile = CH)`) y C5 (`Alcance geográfico`); los valores van en la celda a la derecha de cada rótulo (B4, D4, B5, D5).
+  - Cabecera de la tabla en la fila 7: `Dimensión | Ítem | Preguntas orientadoras | Respuesta | Detalle o fundamento | Fuente o enlace` (columnas A–F).
+  - Los 13 ítems ocupan las filas 8 a 20. La columna A (Dimensión) usa celdas combinadas.
+  - Las listas cerradas son validaciones de datos en D8–D18: listas literales para 9 ítems y, para `Categoría mayorista` (D11), el rango con nombre `CategoriasMayoristas`.
+- `Categorías mayoristas`: hoja **visible** (no oculta). Encabezado en la fila 4 (`Categoría | Criterio orientador`); las 9 categorías están en **A5:A13**, con su criterio en B5:B13. El rango con nombre `CategoriasMayoristas` apunta a `$A$5:$A$13`.
+- `Grupo 2`: un bloque por país cada **22 filas**, con el título del bloque en la fila base (2, 24, 46, 68, 90, 112, 134, 156 → Afganistán, Bangladés, Bután, India, Maldivas, Nepal, Pakistán, Sri Lanka). Dentro de cada bloque:
+  - Fila base + 0: título del bloque (col A).
+  - Fila base + 2: `País` (rótulo A, valor B) | `Nombre del sistema o subsistema` (rótulo C, valor D).
+  - Fila base + 3: `Código país` (rótulo A, valor B) | `Alcance geográfico` (rótulo C, valor D).
+  - Fila base + 5: cabecera `Dimensión | Ítem | …`.
+  - Filas base + 6 a base + 18: los 13 ítems (A = Dimensión, B = Ítem, C = Pregunta, D = Respuesta, E = Detalle, F = Fuente).
+  - **Subsistemas del mismo país lado a lado:** Pakistán tiene 4 fichas en las columnas A–F, H–M, O–T y V–AA (Red Nacional, K-Electric, AJK, Gilgit-Baltistán); Sri Lanka tiene 2 fichas en A–F y H–M (LKA-1 red nacional, LKA-2 islas de Jaffna). Cada ficha adicional se desplaza 7 columnas.
+- `Grupo 1` a `Grupo 14` (otros grupos): disposición heterogénea. Casos observados:
+  - Fichas lado a lado en `Grupo 6`, `Grupo 7` y `Grupo 10` (en `Grupo 10`, hasta 6 fichas en una fila y cabeceras desalineadas entre columnas, p. ej. A6 y H7).
+  - Primer bloque de `Grupo 1` sin rótulo `País` (el valor está en B1, a la izquierda del rótulo del sistema).
+  - `Grupo 14` empieza en la columna B.
+  - `Grupo 4` tiene muchos bloques de plantilla vacíos.
+  - Espaciado vertical distinto de 22 filas en varias hojas.
+
+**Regla de lectura:** el parser no asume saltos fijos. Ancla cada ficha en su celda `Dimensión` con `Ítem` a la derecha, mapea las columnas por el rótulo de la cabecera y busca los metadatos por rótulo en las 8 filas superiores. Los ítems se emparejan por el texto del rótulo con los 13 de la hoja base.
+
+## 2. Contrato de los scripts en `scripts/`
+
+### A. `scripts/extract_excel.py` (implementado)
+Uso: `python scripts/extract_excel.py [--xlsx RUTA] [--out DIR] [--strict]`. Con `--strict` termina con código 1 si hay hallazgos ERROR en el Grupo 2. En Windows usar `python` (el `python3` del sistema es el acceso directo de Microsoft Store).
+
+1. Lee el Excel con `openpyxl` (`data_only=True`) y registra su SHA-256 en todas las salidas.
+2. Extrae la definición de los 13 ítems (dimensión, ítem, pregunta, tipo cerrado/abierto) y las listas válidas desde las validaciones de datos de `Ficha por sistema (base)` y el rango `CategoriasMayoristas`. Contrasta esas listas con las de `01_metodologia_y_taxonomia.md` §3.
+3. Parsea todas las fichas de `Grupo 2` y guarda:
+   - `data/processed/grupo2_fichas.json`:
+     - `metadata`: fuente, SHA-256, fecha de generación, fecha de corte y criterios de las categorías mayoristas.
+     - `items_definicion`: definición de los 13 ítems.
+     - `fichas[]`: una entrada por ficha, con estos campos:
+       - `ficha_id` (`G2-<ISO>-<n>`, p. ej., `G2-PK-3`), `pais`, `pais_excel`, `iso` (alfa-2 canónico), `iso_excel` (tal como está escrito), `sistema`, `alcance_geografico`, `celda_ancla`, `titulo_bloque`.
+       - `estado` (`completa` | `parcial` | `vacía`), `n_fuentes_unicas`.
+       - `items[]`, cada uno con `n`, `clave`, `dimension`, `item`, `tipo`, `respuesta`, `respuesta_valida`, `detalle`, `fuente_texto`, `fuentes[]` (URLs extraídas) y `celdas{respuesta, detalle, fuente}`.
+     - **Las fichas vacías se incluyen**, marcadas con `estado = "vacía"`, para que la brecha sea explícita.
+   - `data/processed/grupo2_fichas.md`: las mismas fichas en texto legible, con índice.
+4. Parsea las fichas de `Grupo 1` a `Grupo 14` (omite los bloques vacíos) y guarda `data/processed/global_grupos_resumen.json`. Contenido:
+   - `grupos[]`, uno por grupo:
+     - zona según `docs/reference/enunciado_TI_EL7018.pdf` (p. 4) y una etiqueta corta editorial.
+     - número de bloques, fichas completas, parciales y vacías.
+     - países con ficha y países sin ficha frente a los asignados, y cobertura.
+     - formato de los códigos de país (alfa-2 o alfa-3).
+     - conteos por ítem cerrado y respuestas fuera de lista.
+   - `fichas[]`: respuestas cerradas normalizadas de cada ficha.
+   - `conteos_globales`, `conteos_resto_grupos` y `conteos_grupo2`.
+   - `cruce_existencia_x_nodal_por_grupo`.
+   - `sistemas_repetidos_entre_paises`.
+5. Genera `data/processed/validacion_integridad.md` con severidades ERROR, ADVERTENCIA e INFO:
+   - Estructura del libro y diferencias con este documento.
+   - Listas cerradas leídas del Excel.
+   - Inventario de fichas del Grupo 2 (fichas o metadatos vacíos, países sin ficha).
+   - Respuestas cerradas fuera de lista (comparación exacta).
+   - Celdas vacías en `Respuesta`, `Detalle o fundamento` o `Fuente o enlace`.
+   - Códigos ISO alfa-2 (formato y correspondencia con el país).
+   - Coherencia contractual: `Existencia del mercado == "No"` y `Configuración nodal != "No aplica"`.
+   - Observaciones de coherencia informativas (asimetrías integración/categoría, «Multinodal» zonal, etc.).
+   - Otras anomalías: fuentes sin URL, detalles duplicados dentro de una ficha, celdas sueltas fuera de bloque, nombres de país no canónicos.
+   - Resumen de la base global.
+
+### B. `scripts/generate_latex_fichas.py`
+Debe leer `data/processed/grupo2_fichas.json` y autogenerar:
+1. `report/generated/tabla_unidades_analisis.tex`: tabla resumen para la Sección 1.
+2. `report/generated/tabla_comparativa_regional.tex`: matriz compacta (filas = subsistemas, columnas = los 10 ítems cerrados) para la Sección 4.
+3. `report/generated/fichas_grupo2.tex`: fichas completas bien formateadas en `longtable` con escapado correcto de caracteres especiales LaTeX (`%`, `&`, `_`, `$`, `#`, `~`, URLs envueltas en `\url{...}`).
+
+Las fichas con `estado = "vacía"` no se tabulan como si tuvieran datos: se listan explícitamente como pendientes. Las fichas `parcial` se tabulan y los campos vacíos se muestran como tales, sin rellenarlos.
+
+### C. `scripts/generate_figures.py`
+Debe leer `data/processed/grupo2_fichas.json` y `data/processed/global_grupos_resumen.json` y generar figuras limpias en PDF/PNG dentro de `assets/figures/` (sin títulos redundantes si van con `\caption` en LaTeX, tipografía sans-serif legible, paleta sobria):
+1. `fig_matriz_calor_grupo2.pdf`: matriz visual de las configuraciones institucionales de todos los subsistemas del Grupo 2.
+2. `fig_distribucion_categorias_regional.pdf`: distribución de categorías mayoristas y apertura minorista en Asia Meridional.
+3. `fig_comparacion_global_categorias.pdf`: distribución comparada de categorías mayoristas (Grupo 2 vs. resto de grupos disponibles en el Excel consolidado) para la Sección 5.
+
+Igual que en B, las fichas vacías no entran en los conteos. Toda figura indica en su `\caption` cuántas fichas y grupos tienen datos a la fecha de extracción.

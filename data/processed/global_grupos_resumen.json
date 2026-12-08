@@ -1,0 +1,3263 @@
+{
+  "metadata": {
+    "fuente": "data/raw/Fichas_TI_EL7018_consolidado.xlsx",
+    "sha256": "dcf1adc79bfe620722990748c2006a37f280188407e9c13e4d9865ce620dae1c",
+    "generado": "2026-12-08 12:43",
+    "fecha_corte": "2026-11",
+    "script": "scripts/extract_excel.py",
+    "zonas_fuente": "docs/reference/enunciado_TI_EL7018.pdf, p. 4",
+    "nota": "Se omiten los bloques vacíos. 'etiqueta' es un rótulo corto editorial; 'zona' reproduce el enunciado.",
+    "items_cerrados": [
+      "integracion_actividades",
+      "estructura_propiedad",
+      "existencia_mercado",
+      "categoria_mayorista",
+      "tipo_despacho",
+      "configuracion_nodal",
+      "apertura_minorista",
+      "comercializadores",
+      "agregadores",
+      "integracion_regional"
+    ],
+    "opciones": {
+      "integracion_actividades": [
+        "Integración vertical",
+        "Separación parcial",
+        "Separación de actividades",
+        "Sin información"
+      ],
+      "estructura_propiedad": [
+        "Pública",
+        "Privada",
+        "Mixta",
+        "Sin información"
+      ],
+      "existencia_mercado": [
+        "Sí",
+        "No",
+        "Sin información"
+      ],
+      "categoria_mayorista": [
+        "Monopolio verticalmente integrado",
+        "Empresa integrada con IPP",
+        "Separación de actividades con IPP o licitaciones",
+        "Pool obligatorio basado en costos auditados",
+        "Pool obligatorio basado en ofertas",
+        "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "Contratos bilaterales físicos con bolsa de energía",
+        "Múltiples mecanismos mayoristas",
+        "Sin información"
+      ],
+      "tipo_despacho": [
+        "Despacho centralizado",
+        "Autodespacho",
+        "Coexistencia de ambos",
+        "Sin información",
+        "No aplica"
+      ],
+      "configuracion_nodal": [
+        "Uninodal",
+        "Multinodal",
+        "Sin información",
+        "No aplica"
+      ],
+      "apertura_minorista": [
+        "Suministro cautivo",
+        "Apertura parcial",
+        "Apertura plena",
+        "Sin información"
+      ],
+      "comercializadores": [
+        "Sí",
+        "No",
+        "Sin información"
+      ],
+      "agregadores": [
+        "Sí",
+        "No",
+        "Sin información"
+      ],
+      "integracion_regional": [
+        "Sí",
+        "No",
+        "Sin información"
+      ]
+    }
+  },
+  "grupos": [
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "zona": "China y Asia oriental",
+      "etiqueta": "Asia oriental",
+      "bloques_detectados": 10,
+      "fichas_completas": 10,
+      "fichas_parciales": 0,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 10,
+      "paises_asignados": 3,
+      "paises_con_ficha": [
+        "China",
+        "Corea del Norte",
+        "Corea del Sur"
+      ],
+      "paises_sin_ficha": [],
+      "cobertura_paises": 1.0,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 10
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 8,
+          "Integración vertical": 2
+        },
+        "estructura_propiedad": {
+          "Mixta": 8,
+          "Pública": 1,
+          "Privada": 1
+        },
+        "existencia_mercado": {
+          "Sí": 8,
+          "No": 2
+        },
+        "categoria_mayorista": {
+          "Pool obligatorio basado en ofertas": 3,
+          "Múltiples mecanismos mayoristas": 2,
+          "Monopolio verticalmente integrado": 2,
+          "Pool obligatorio basado en costos auditados": 1,
+          "Pool voluntario por ofertas con contratos bilaterales físicos": 1,
+          "Empresa integrada con IPP": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 9,
+          "Coexistencia de ambos": 1
+        },
+        "configuracion_nodal": {
+          "No aplica": 4,
+          "Uninodal": 2,
+          "Multinodal": 2,
+          "Sin información": 2
+        },
+        "apertura_minorista": {
+          "Suministro cautivo": 5,
+          "Apertura parcial": 5
+        },
+        "comercializadores": {
+          "Sí": 5,
+          "No": 4,
+          "Sin información": 1
+        },
+        "agregadores": {
+          "Sin información": 7,
+          "Sí": 3
+        },
+        "integracion_regional": {
+          "Sí": 5,
+          "No": 4,
+          "Sin información": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "zona": "India y Asia meridional",
+      "etiqueta": "Asia meridional",
+      "bloques_detectados": 12,
+      "fichas_completas": 8,
+      "fichas_parciales": 1,
+      "bloques_vacios": 3,
+      "fichas_con_contenido": 9,
+      "paises_asignados": 8,
+      "paises_con_ficha": [
+        "Afganistán",
+        "Bangladés",
+        "India",
+        "Pakistán",
+        "Sri Lanka"
+      ],
+      "paises_sin_ficha": [
+        "Bután",
+        "Maldivas",
+        "Nepal"
+      ],
+      "cobertura_paises": 0.625,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 9
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Integración vertical": 3,
+          "Separación parcial": 3,
+          "Separación de actividades": 3
+        },
+        "estructura_propiedad": {
+          "Mixta": 7,
+          "Pública": 2
+        },
+        "existencia_mercado": {
+          "No": 8,
+          "Sí": 1
+        },
+        "categoria_mayorista": {
+          "Separación de actividades con IPP o licitaciones": 4,
+          "Empresa integrada con IPP": 2,
+          "Monopolio verticalmente integrado": 2,
+          "Múltiples mecanismos mayoristas": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 8,
+          "Coexistencia de ambos": 1
+        },
+        "configuracion_nodal": {
+          "No aplica": 6,
+          "Uninodal": 2,
+          "Multinodal": 1
+        },
+        "apertura_minorista": {
+          "Suministro cautivo": 8,
+          "Apertura parcial": 1
+        },
+        "comercializadores": {
+          "No": 8,
+          "Sí": 1
+        },
+        "agregadores": {
+          "No": 9
+        },
+        "integracion_regional": {
+          "No": 9
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 3,
+      "hoja": "Grupo 3",
+      "zona": "Sudeste Asiático y países vinculados al eje China–ASEAN",
+      "etiqueta": "Sudeste asiático",
+      "bloques_detectados": 2,
+      "fichas_completas": 1,
+      "fichas_parciales": 1,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 2,
+      "paises_asignados": 11,
+      "paises_con_ficha": [
+        "Brunéi",
+        "Filipinas"
+      ],
+      "paises_sin_ficha": [
+        "Camboya",
+        "Indonesia",
+        "Laos",
+        "Malasia",
+        "Myanmar",
+        "Singapur",
+        "Tailandia",
+        "Timor-Leste",
+        "Vietnam"
+      ],
+      "cobertura_paises": 0.182,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 2
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 1,
+          "Integración vertical": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 2
+        },
+        "existencia_mercado": {
+          "Sí": 1,
+          "No": 1
+        },
+        "categoria_mayorista": {
+          "Pool voluntario por ofertas con contratos bilaterales físicos": 1,
+          "Monopolio verticalmente integrado": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 2
+        },
+        "configuracion_nodal": {
+          "Multinodal": 1,
+          "No aplica": 1
+        },
+        "apertura_minorista": {
+          "Apertura parcial": 1,
+          "Suministro cautivo": 1
+        },
+        "comercializadores": {
+          "Sí": 1,
+          "No": 1
+        },
+        "agregadores": {
+          "Sí": 1,
+          "No": 1
+        },
+        "integracion_regional": {
+          "No": 2
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 4,
+      "hoja": "Grupo 4",
+      "zona": "Asia central, Cáucaso y Medio Oriente",
+      "etiqueta": "Asia central y Medio Oriente",
+      "bloques_detectados": 24,
+      "fichas_completas": 1,
+      "fichas_parciales": 2,
+      "bloques_vacios": 21,
+      "fichas_con_contenido": 3,
+      "paises_asignados": 24,
+      "paises_con_ficha": [
+        "Arabia Saudita",
+        "Israel"
+      ],
+      "paises_sin_ficha": [
+        "Armenia",
+        "Azerbaiyán",
+        "Baréin",
+        "Chipre",
+        "Emiratos Árabes Unidos",
+        "Georgia",
+        "Irak",
+        "Irán",
+        "Jordania",
+        "Kazajistán",
+        "Kirguistán",
+        "Kuwait",
+        "Líbano",
+        "Omán",
+        "Palestina",
+        "Catar",
+        "Siria",
+        "Tayikistán",
+        "Turquía",
+        "Turkmenistán",
+        "Uzbekistán",
+        "Yemen"
+      ],
+      "cobertura_paises": 0.083,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 1,
+        "vacío": 2
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 2,
+          "Separación de actividades": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 3
+        },
+        "existencia_mercado": {
+          "Sí": 2,
+          "No": 1
+        },
+        "categoria_mayorista": {
+          "Separación de actividades con IPP o licitaciones": 1,
+          "Pool voluntario por ofertas con contratos bilaterales físicos": 1,
+          "Contratos bilaterales físicos con bolsa de energía": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 1,
+          "(vacío)": 1,
+          "Autodespacho": 1
+        },
+        "configuracion_nodal": {
+          "No aplica": 1,
+          "(vacío)": 1,
+          "Uninodal": 1
+        },
+        "apertura_minorista": {
+          "Suministro cautivo": 1,
+          "(vacío)": 1,
+          "Apertura parcial": 1
+        },
+        "comercializadores": {
+          "No": 1,
+          "(vacío)": 1,
+          "Sí": 1
+        },
+        "agregadores": {
+          "No": 1,
+          "(vacío)": 1,
+          "Sí": 1
+        },
+        "integracion_regional": {
+          "Sí": 1,
+          "(vacío)": 1,
+          "No": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "zona": "Australia y Nueva Zelanda, Japón y Mongolia",
+      "etiqueta": "Oceanía, Japón y Mongolia",
+      "bloques_detectados": 6,
+      "fichas_completas": 6,
+      "fichas_parciales": 0,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 6,
+      "paises_asignados": 4,
+      "paises_con_ficha": [
+        "Australia",
+        "Japón",
+        "Mongolia",
+        "Nueva Zelanda"
+      ],
+      "paises_sin_ficha": [],
+      "cobertura_paises": 1.0,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-3": 2,
+        "alfa-2": 4
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 3,
+          "Separación de actividades": 2,
+          "Integración vertical": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 6
+        },
+        "existencia_mercado": {
+          "Sí": 4,
+          "No": 1,
+          "(fuera de lista)": 1
+        },
+        "categoria_mayorista": {
+          "Pool obligatorio basado en ofertas": 1,
+          "Pool voluntario por ofertas con contratos bilaterales físicos": 1,
+          "Contratos bilaterales físicos con bolsa de energía": 1,
+          "Empresa integrada con IPP": 1,
+          "Múltiples mecanismos mayoristas": 1,
+          "(fuera de lista)": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 5,
+          "Autodespacho": 1
+        },
+        "configuracion_nodal": {
+          "Multinodal": 3,
+          "No aplica": 2,
+          "Uninodal": 1
+        },
+        "apertura_minorista": {
+          "Apertura plena": 4,
+          "Apertura parcial": 1,
+          "Suministro cautivo": 1
+        },
+        "comercializadores": {
+          "Sí": 5,
+          "No": 1
+        },
+        "agregadores": {
+          "Sí": 4,
+          "Sin información": 2
+        },
+        "integracion_regional": {
+          "No": 4,
+          "Sí": 2
+        }
+      },
+      "respuestas_fuera_de_lista": [
+        {
+          "celda": "D89",
+          "item": "existencia_mercado",
+          "valor": "Sí, como arreglo mayorista regulado"
+        },
+        {
+          "celda": "D110",
+          "item": "categoria_mayorista",
+          "valor": "Mercado de energía de corto plazo con contratos financieros complementarios"
+        }
+      ]
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "zona": "Fiyi, Islas Marshall, Islas Salomón, Kiribati, Micronesia, Nauru, Palaos, Papúa Nueva Guinea, Samoa, Tonga, Tuvalu y Vanuatu",
+      "etiqueta": "Pacífico insular",
+      "bloques_detectados": 9,
+      "fichas_completas": 9,
+      "fichas_parciales": 0,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 9,
+      "paises_asignados": 12,
+      "paises_con_ficha": [
+        "Fiyi",
+        "Islas Marshall",
+        "Kiribati",
+        "Micronesia",
+        "Nauru",
+        "Palaos",
+        "Papúa Nueva Guinea"
+      ],
+      "paises_sin_ficha": [
+        "Islas Salomón",
+        "Samoa",
+        "Tonga",
+        "Tuvalu",
+        "Vanuatu"
+      ],
+      "cobertura_paises": 0.583,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 6,
+        "alfa-3": 3
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Integración vertical": 9
+        },
+        "estructura_propiedad": {
+          "Pública": 5,
+          "Mixta": 4
+        },
+        "existencia_mercado": {
+          "No": 9
+        },
+        "categoria_mayorista": {
+          "Monopolio verticalmente integrado": 5,
+          "Empresa integrada con IPP": 4
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 9
+        },
+        "configuracion_nodal": {
+          "No aplica": 8,
+          "Uninodal": 1
+        },
+        "apertura_minorista": {
+          "Suministro cautivo": 9
+        },
+        "comercializadores": {
+          "No": 9
+        },
+        "agregadores": {
+          "No": 9
+        },
+        "integracion_regional": {
+          "No": 9
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "zona": "Europa occidental, nórdica y atlántica",
+      "etiqueta": "Europa occidental y nórdica",
+      "bloques_detectados": 6,
+      "fichas_completas": 4,
+      "fichas_parciales": 2,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 6,
+      "paises_asignados": 16,
+      "paises_con_ficha": [
+        "Alemania",
+        "Finlandia",
+        "Luxemburgo",
+        "Noruega",
+        "Países Bajos",
+        "Reino Unido"
+      ],
+      "paises_sin_ficha": [
+        "Austria",
+        "Bélgica",
+        "Dinamarca",
+        "Francia",
+        "Irlanda",
+        "Islandia",
+        "Liechtenstein",
+        "Mónaco",
+        "Suecia",
+        "Suiza"
+      ],
+      "cobertura_paises": 0.375,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 6
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación de actividades": 5,
+          "Separación parcial": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 5,
+          "(vacío)": 1
+        },
+        "existencia_mercado": {
+          "Sí": 5,
+          "(vacío)": 1
+        },
+        "categoria_mayorista": {
+          "Contratos bilaterales físicos con bolsa de energía": 5,
+          "Separación de actividades con IPP o licitaciones": 1
+        },
+        "tipo_despacho": {
+          "Autodespacho": 5,
+          "(vacío)": 1
+        },
+        "configuracion_nodal": {
+          "Uninodal": 4,
+          "(vacío)": 1,
+          "Multinodal": 1
+        },
+        "apertura_minorista": {
+          "Apertura plena": 5,
+          "(vacío)": 1
+        },
+        "comercializadores": {
+          "Sí": 4,
+          "(vacío)": 2
+        },
+        "agregadores": {
+          "Sí": 3,
+          "(vacío)": 2,
+          "Sin información": 1
+        },
+        "integracion_regional": {
+          "Sí": 5,
+          "No": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "zona": "Europa meridional y mediterránea",
+      "etiqueta": "Europa meridional",
+      "bloques_detectados": 8,
+      "fichas_completas": 5,
+      "fichas_parciales": 1,
+      "bloques_vacios": 2,
+      "fichas_con_contenido": 6,
+      "paises_asignados": 8,
+      "paises_con_ficha": [
+        "Andorra",
+        "Ciudad del Vaticano",
+        "España",
+        "Italia",
+        "Portugal",
+        "San Marino"
+      ],
+      "paises_sin_ficha": [
+        "Grecia",
+        "Malta"
+      ],
+      "cobertura_paises": 0.75,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 6
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación de actividades": 3,
+          "Separación parcial": 2,
+          "Integración vertical": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 4,
+          "Privada": 1,
+          "Pública": 1
+        },
+        "existencia_mercado": {
+          "Sí": 3,
+          "No": 3
+        },
+        "categoria_mayorista": {
+          "Pool voluntario por ofertas con contratos bilaterales físicos": 2,
+          "Sin información": 2,
+          "Contratos bilaterales físicos con bolsa de energía": 1,
+          "Empresa integrada con IPP": 1
+        },
+        "tipo_despacho": {
+          "Autodespacho": 2,
+          "Sin información": 2,
+          "Coexistencia de ambos": 1,
+          "Despacho centralizado": 1
+        },
+        "configuracion_nodal": {
+          "Uninodal": 3,
+          "No aplica": 2,
+          "Multinodal": 1
+        },
+        "apertura_minorista": {
+          "Apertura plena": 3,
+          "Suministro cautivo": 3
+        },
+        "comercializadores": {
+          "Sí": 4,
+          "No": 2
+        },
+        "agregadores": {
+          "Sí": 3,
+          "Sin información": 2,
+          "No": 1
+        },
+        "integracion_regional": {
+          "Sí": 3,
+          "No": 2,
+          "Sin información": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "zona": "Europa central, oriental y balcánica",
+      "etiqueta": "Europa central y oriental",
+      "bloques_detectados": 16,
+      "fichas_completas": 15,
+      "fichas_parciales": 1,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 16,
+      "paises_asignados": 20,
+      "paises_con_ficha": [
+        "Albania",
+        "Bosnia y Herzegovina",
+        "Bulgaria",
+        "Chequia",
+        "Croacia",
+        "Eslovaquia",
+        "Eslovenia",
+        "Estonia",
+        "Hungría",
+        "Letonia",
+        "Lituania",
+        "Macedonia del Norte",
+        "Montenegro",
+        "Polonia",
+        "Rumania",
+        "Serbia"
+      ],
+      "paises_sin_ficha": [
+        "Belarús",
+        "Moldavia",
+        "Rusia",
+        "Ucrania"
+      ],
+      "cobertura_paises": 0.8,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 15,
+        "alfa-3": 1
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación de actividades": 14,
+          "Separación parcial": 2
+        },
+        "estructura_propiedad": {
+          "Mixta": 16
+        },
+        "existencia_mercado": {
+          "Sí": 16
+        },
+        "categoria_mayorista": {
+          "Contratos bilaterales físicos con bolsa de energía": 10,
+          "Múltiples mecanismos mayoristas": 5,
+          "Empresa integrada con IPP": 1
+        },
+        "tipo_despacho": {
+          "Autodespacho": 15,
+          "Coexistencia de ambos": 1
+        },
+        "configuracion_nodal": {
+          "Uninodal": 16
+        },
+        "apertura_minorista": {
+          "Apertura plena": 8,
+          "Apertura parcial": 8
+        },
+        "comercializadores": {
+          "Sí": 16
+        },
+        "agregadores": {
+          "Sí": 9,
+          "No": 5,
+          "Sin información": 1,
+          "(vacío)": 1
+        },
+        "integracion_regional": {
+          "Sí": 16
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "zona": "África del Norte, Sahel y Cuerno de África",
+      "etiqueta": "África del Norte y Sahel",
+      "bloques_detectados": 9,
+      "fichas_completas": 4,
+      "fichas_parciales": 5,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 9,
+      "paises_asignados": 16,
+      "paises_con_ficha": [
+        "Argelia",
+        "Egipto",
+        "Etiopía",
+        "Libia",
+        "Malí",
+        "Mauritania",
+        "Sudán",
+        "Sudán del Sur",
+        "Yibuti"
+      ],
+      "paises_sin_ficha": [
+        "Burkina Faso",
+        "Chad",
+        "Eritrea",
+        "Marruecos",
+        "Níger",
+        "Somalia",
+        "Túnez"
+      ],
+      "cobertura_paises": 0.562,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-3": 2,
+        "alfa-2": 5,
+        "vacío": 2
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 6,
+          "Integración vertical": 3
+        },
+        "estructura_propiedad": {
+          "Pública": 7,
+          "Mixta": 2
+        },
+        "existencia_mercado": {
+          "No": 9
+        },
+        "categoria_mayorista": {
+          "Empresa integrada con IPP": 5,
+          "Separación de actividades con IPP o licitaciones": 3,
+          "Monopolio verticalmente integrado": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 9
+        },
+        "configuracion_nodal": {
+          "Uninodal": 9
+        },
+        "apertura_minorista": {
+          "Apertura parcial": 5,
+          "Suministro cautivo": 4
+        },
+        "comercializadores": {
+          "No": 9
+        },
+        "agregadores": {
+          "No": 6,
+          "Sin información": 3
+        },
+        "integracion_regional": {
+          "Sí": 9
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 11,
+      "hoja": "Grupo 11",
+      "zona": "África occidental y central",
+      "etiqueta": "África occidental y central",
+      "bloques_detectados": 5,
+      "fichas_completas": 4,
+      "fichas_parciales": 0,
+      "bloques_vacios": 1,
+      "fichas_con_contenido": 4,
+      "paises_asignados": 20,
+      "paises_con_ficha": [
+        "Cabo Verde",
+        "Costa de Marfil",
+        "Ghana",
+        "Nigeria"
+      ],
+      "paises_sin_ficha": [
+        "Angola",
+        "Benín",
+        "Camerún",
+        "Gabón",
+        "Gambia",
+        "Guinea",
+        "Guinea-Bisáu",
+        "Guinea Ecuatorial",
+        "Liberia",
+        "República Centroafricana",
+        "República del Congo",
+        "República Democrática del Congo",
+        "Santo Tomé y Príncipe",
+        "Senegal",
+        "Sierra Leona",
+        "Togo"
+      ],
+      "cobertura_paises": 0.2,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 4
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación de actividades": 2,
+          "Separación parcial": 2
+        },
+        "estructura_propiedad": {
+          "Mixta": 4
+        },
+        "existencia_mercado": {
+          "Sí": 2,
+          "No": 2
+        },
+        "categoria_mayorista": {
+          "Separación de actividades con IPP o licitaciones": 3,
+          "Múltiples mecanismos mayoristas": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 4
+        },
+        "configuracion_nodal": {
+          "Uninodal": 2,
+          "Sin información": 1,
+          "No aplica": 1
+        },
+        "apertura_minorista": {
+          "Apertura parcial": 2,
+          "Suministro cautivo": 2
+        },
+        "comercializadores": {
+          "Sí": 2,
+          "No": 2
+        },
+        "agregadores": {
+          "No": 3,
+          "Sin información": 1
+        },
+        "integracion_regional": {
+          "Sí": 3,
+          "No": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 12,
+      "hoja": "Grupo 12",
+      "zona": "África oriental, austral e insular",
+      "etiqueta": "África oriental y austral",
+      "bloques_detectados": 1,
+      "fichas_completas": 0,
+      "fichas_parciales": 1,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 1,
+      "paises_asignados": 18,
+      "paises_con_ficha": [
+        "Botsuana"
+      ],
+      "paises_sin_ficha": [
+        "Burundi",
+        "Comoras",
+        "Esuatini",
+        "Kenia",
+        "Lesoto",
+        "Madagascar",
+        "Malaui",
+        "Mauricio",
+        "Mozambique",
+        "Namibia",
+        "Ruanda",
+        "Seychelles",
+        "Sudáfrica",
+        "Tanzania",
+        "Uganda",
+        "Zambia",
+        "Zimbabue"
+      ],
+      "cobertura_paises": 0.056,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 1
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 1
+        },
+        "existencia_mercado": {
+          "No": 1
+        },
+        "categoria_mayorista": {
+          "Monopolio verticalmente integrado": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 1
+        },
+        "configuracion_nodal": {
+          "No aplica": 1
+        },
+        "apertura_minorista": {
+          "Suministro cautivo": 1
+        },
+        "comercializadores": {
+          "No": 1
+        },
+        "agregadores": {
+          "No": 1
+        },
+        "integracion_regional": {
+          "Sí": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 13,
+      "hoja": "Grupo 13",
+      "zona": "América del Norte, Centroamérica y el Caribe",
+      "etiqueta": "Norteamérica y Caribe",
+      "bloques_detectados": 1,
+      "fichas_completas": 1,
+      "fichas_parciales": 0,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 1,
+      "paises_asignados": 23,
+      "paises_con_ficha": [
+        "Costa Rica"
+      ],
+      "paises_sin_ficha": [
+        "Antigua y Barbuda",
+        "Bahamas",
+        "Barbados",
+        "Belice",
+        "Canadá",
+        "Cuba",
+        "Dominica",
+        "El Salvador",
+        "Estados Unidos",
+        "Granada",
+        "Guatemala",
+        "Haití",
+        "Honduras",
+        "Jamaica",
+        "México",
+        "Nicaragua",
+        "Panamá",
+        "República Dominicana",
+        "San Cristóbal y Nieves",
+        "San Vicente y las Granadinas",
+        "Santa Lucía",
+        "Trinidad y Tobago"
+      ],
+      "cobertura_paises": 0.043,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 1
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Integración vertical": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 1
+        },
+        "existencia_mercado": {
+          "No": 1
+        },
+        "categoria_mayorista": {
+          "Empresa integrada con IPP": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 1
+        },
+        "configuracion_nodal": {
+          "No aplica": 1
+        },
+        "apertura_minorista": {
+          "Suministro cautivo": 1
+        },
+        "comercializadores": {
+          "No": 1
+        },
+        "agregadores": {
+          "Sin información": 1
+        },
+        "integracion_regional": {
+          "Sí": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    },
+    {
+      "grupo": 14,
+      "hoja": "Grupo 14",
+      "zona": "América del Sur",
+      "etiqueta": "América del Sur",
+      "bloques_detectados": 1,
+      "fichas_completas": 1,
+      "fichas_parciales": 0,
+      "bloques_vacios": 0,
+      "fichas_con_contenido": 1,
+      "paises_asignados": 12,
+      "paises_con_ficha": [
+        "Argentina"
+      ],
+      "paises_sin_ficha": [
+        "Bolivia",
+        "Brasil",
+        "Chile",
+        "Colombia",
+        "Ecuador",
+        "Guyana",
+        "Paraguay",
+        "Perú",
+        "Surinam",
+        "Uruguay",
+        "Venezuela"
+      ],
+      "cobertura_paises": 0.083,
+      "paises_no_reconocidos_en_zona": [],
+      "formato_codigo_pais": {
+        "alfa-2": 1
+      },
+      "conteos": {
+        "integracion_actividades": {
+          "Separación parcial": 1
+        },
+        "estructura_propiedad": {
+          "Mixta": 1
+        },
+        "existencia_mercado": {
+          "Sí": 1
+        },
+        "categoria_mayorista": {
+          "Pool obligatorio basado en costos auditados": 1
+        },
+        "tipo_despacho": {
+          "Despacho centralizado": 1
+        },
+        "configuracion_nodal": {
+          "Multinodal": 1
+        },
+        "apertura_minorista": {
+          "Apertura parcial": 1
+        },
+        "comercializadores": {
+          "No": 1
+        },
+        "agregadores": {
+          "No": 1
+        },
+        "integracion_regional": {
+          "No": 1
+        }
+      },
+      "respuestas_fuera_de_lista": []
+    }
+  ],
+  "fichas": [
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A4",
+      "pais": "Corea del Sur",
+      "pais_excel": "Corea del Sur",
+      "codigo_excel": "KR",
+      "sistema": "Korea Electricity Market",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool obligatorio basado en costos auditados",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sí",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A23",
+      "pais": "Corea del Sur",
+      "pais_excel": "Corea del Sur",
+      "codigo_excel": "KR",
+      "sistema": "Jeju Power System",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sí",
+        "integracion_regional": "Sin información"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A42",
+      "pais": "Corea del Norte",
+      "pais_excel": "Corea del Norte",
+      "codigo_excel": "KP",
+      "sistema": "North Korea Power System",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "Sin información",
+        "agregadores": "Sin información",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A60",
+      "pais": "China",
+      "pais_excel": "China",
+      "codigo_excel": "CN",
+      "sistema": "China – Sur (área China Southern Power Grid)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool obligatorio basado en ofertas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A80",
+      "pais": "China",
+      "pais_excel": "China",
+      "codigo_excel": "CN",
+      "sistema": "China – provincias State Grid con spot en operación oficial",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool obligatorio basado en ofertas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A100",
+      "pais": "China",
+      "pais_excel": "China",
+      "codigo_excel": "CN",
+      "sistema": "China – Fujian",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "tipo_despacho": "Coexistencia de ambos",
+        "configuracion_nodal": "Sin información",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A120",
+      "pais": "China",
+      "pais_excel": "China",
+      "codigo_excel": "CN",
+      "sistema": "China – provincias State Grid sin spot oficial",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A140",
+      "pais": "China",
+      "pais_excel": "China",
+      "codigo_excel": "CN",
+      "sistema": "China – Mongolia Interior Occidental (red Mengxi)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool obligatorio basado en ofertas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Sin información",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A160",
+      "pais": "China",
+      "pais_excel": "China (RAE de Hong Kong)",
+      "codigo_excel": "HK",
+      "sistema": "Hong Kong – sistemas de CLP Power y HK Electric",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Privada",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 1,
+      "hoja": "Grupo 1",
+      "celda_ancla": "A180",
+      "pais": "China",
+      "pais_excel": "China (RAE de Macao)",
+      "codigo_excel": "MO",
+      "sistema": "Macao – sistema de CEM",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "A7",
+      "pais": "Afganistán",
+      "pais_excel": "Afganistán",
+      "codigo_excel": "AF",
+      "sistema": "Sistema Eléctrico Nacional de Afganistán (operado por Da Afghanistan Breshna Sherkat - DABS)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "A29",
+      "pais": "Bangladés",
+      "pais_excel": "Bangladés",
+      "codigo_excel": "BD",
+      "sistema": "Sistema Eléctrico Nacional Interconectado de Bangladés (National Grid)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "A73",
+      "pais": "India",
+      "pais_excel": "India",
+      "codigo_excel": "IN",
+      "sistema": null,
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Coexistencia de ambos",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "A139",
+      "pais": "Pakistán",
+      "pais_excel": "Pakistán",
+      "codigo_excel": "PK",
+      "sistema": "Sistema Nacional Interconectado (Red Nacional NGC / ISMO / CPPA-G — 11 XWDISCOs)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "H139",
+      "pais": "Pakistán",
+      "pais_excel": "Pakistán",
+      "codigo_excel": "PK",
+      "sistema": "Sistema Eléctrico de K-Electric Limited (Concesión de Karachi y áreas adyacentes)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "O139",
+      "pais": "Pakistán",
+      "pais_excel": "Pakistán",
+      "codigo_excel": "PK",
+      "sistema": "Sistema Eléctrico de Azad Jammu y Cachemira (AJK Electricity Department - AJKED / AJK PDO)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "V139",
+      "pais": "Pakistán",
+      "pais_excel": "Pakistán",
+      "codigo_excel": "PK",
+      "sistema": "Sistemas Eléctricos Aislados de Gilgit-Baltistán (WPD GB y concesión PPP NPAK Energy en Hunza)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "A161",
+      "pais": "Sri Lanka",
+      "pais_excel": "SRI LANKA",
+      "codigo_excel": "LK",
+      "sistema": "LKA-1 · Sistema interconectado nacional (red principal operada por el NSO)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 2,
+      "hoja": "Grupo 2",
+      "celda_ancla": "H161",
+      "pais": "Sri Lanka",
+      "pais_excel": "SRI LANKA",
+      "codigo_excel": "LK",
+      "sistema": "LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 3,
+      "hoja": "Grupo 3",
+      "celda_ancla": "A7",
+      "pais": "Filipinas",
+      "pais_excel": "Filipinas",
+      "codigo_excel": "PH",
+      "sistema": "Philippine Power Grid",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 3,
+      "hoja": "Grupo 3",
+      "celda_ancla": "A28",
+      "pais": "Brunéi",
+      "pais_excel": "Brunei",
+      "codigo_excel": "BN",
+      "sistema": "Sistema eléctrico nacional de Brunéi: red principal DES-BPC + subsistema aislado de Temburong",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 4,
+      "hoja": "Grupo 4",
+      "celda_ancla": "A7",
+      "pais": "Arabia Saudita",
+      "pais_excel": "Arabia Saudita",
+      "codigo_excel": "SA",
+      "sistema": "Sistema Eléctrico Nacional de Arabia Saudita (National Grid SA)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 4,
+      "hoja": "Grupo 4",
+      "celda_ancla": "A187",
+      "pais": "Israel",
+      "pais_excel": "Israel",
+      "codigo_excel": null,
+      "sistema": "NOGA",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "tipo_despacho": null,
+        "configuracion_nodal": null,
+        "apertura_minorista": null,
+        "comercializadores": null,
+        "agregadores": null,
+        "integracion_regional": null
+      }
+    },
+    {
+      "grupo": 4,
+      "hoja": "Grupo 4",
+      "celda_ancla": "A407",
+      "pais": null,
+      "pais_excel": null,
+      "codigo_excel": null,
+      "sistema": null,
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "celda_ancla": "A7",
+      "pais": "Australia",
+      "pais_excel": "Australia",
+      "codigo_excel": "AUS",
+      "sistema": "National Electricity Market (NEM)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool obligatorio basado en ofertas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "celda_ancla": "A26",
+      "pais": "Australia",
+      "pais_excel": "Australia",
+      "codigo_excel": "AUS",
+      "sistema": "Wholesale Electricity Market (WEM)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "celda_ancla": "A46",
+      "pais": "Japón",
+      "pais_excel": "Japón",
+      "codigo_excel": "JP",
+      "sistema": "Sistema mayorista interconectado - 9 áreas JEPX",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "celda_ancla": "A66",
+      "pais": "Japón",
+      "pais_excel": "Japón",
+      "codigo_excel": "JP",
+      "sistema": "Área eléctrica de Okinawa - 11 sistemas aislados (ficha agregada)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "celda_ancla": "A86",
+      "pais": "Mongolia",
+      "pais_excel": "Mongolia",
+      "codigo_excel": "MN",
+      "sistema": "Sistema Central de Energía (CES) y corredor Sur interconectado/importador",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": null,
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 5,
+      "hoja": "Grupo 5",
+      "celda_ancla": "A106",
+      "pais": "Nueva Zelanda",
+      "pais_excel": "Nueva Zelanda",
+      "codigo_excel": "NZ",
+      "sistema": "New Zealand Electricity Market (NZEM)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": null,
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A7",
+      "pais": "Fiyi",
+      "pais_excel": "Fiyi",
+      "codigo_excel": "FJ",
+      "sistema": "Sistema de Energy Fiji Limited (EFL)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A26",
+      "pais": "Palaos",
+      "pais_excel": "Palaos (República de Palaos)",
+      "codigo_excel": "PW",
+      "sistema": "Sistema Eléctrico de Palaos (PPUC - Red Koror-Babeldaob y sistemas aislados)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A45",
+      "pais": "Papúa Nueva Guinea",
+      "pais_excel": "Papua Nueva Guinea",
+      "codigo_excel": "PNG",
+      "sistema": "Port Moresby Grid",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "I45",
+      "pais": "Papúa Nueva Guinea",
+      "pais_excel": "Papua Nueva Guinea",
+      "codigo_excel": "PNG",
+      "sistema": "Ramu Grid",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "Q45",
+      "pais": "Papúa Nueva Guinea",
+      "pais_excel": "Papua Nueva Guinea",
+      "codigo_excel": "PNG",
+      "sistema": "Gazelle Grid",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A65",
+      "pais": "Micronesia",
+      "pais_excel": "Micronesia (Estados Federados de Micronesia)",
+      "codigo_excel": "FM",
+      "sistema": "Sistemas Eléctricos Estatales de los Estados Federados de Micronesia: PUC (Pohnpei Utilities Corporation, empresa eléctrica estatal de Pohnpei), CPUC (Chuuk Public Utility Corporation, empresa eléctrica estatal de Chuuk), YSPSC (Yap State Public Service Corporation, empresa eléctrica estatal de Yap) y KUA (Kosrae Utilities Authority, autoridad eléctrica estatal de Kosrae)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A86",
+      "pais": "Islas Marshall",
+      "pais_excel": "Islas Marshall (República de las Islas Marshall)",
+      "codigo_excel": "MH",
+      "sistema": "Sistemas Eléctricos de las Islas Marshall: MEC (Marshalls Energy Company, empresa eléctrica estatal principal) y KAJUR (Kwajalein Atoll Joint Utility Resources, empresa estatal de servicios públicos del atolón de Kwajalein)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A106",
+      "pais": "Kiribati",
+      "pais_excel": "Kiribati (República de Kiribati)",
+      "codigo_excel": "KI",
+      "sistema": "Sistema Eléctrico de Tarawa Sur — PUB (Public Utilities Board, junta estatal de servicios públicos de Kiribati) y sistemas aislados de Kiritimati e islas exteriores",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 6,
+      "hoja": "Grupo 6",
+      "celda_ancla": "A125",
+      "pais": "Nauru",
+      "pais_excel": "Nauru (República de Nauru)",
+      "codigo_excel": "NR",
+      "sistema": "Sistema Eléctrico de Nauru — NUC (Nauru Utilities Corporation, empresa eléctrica estatal de Nauru)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "celda_ancla": "A7",
+      "pais": "Países Bajos",
+      "pais_excel": "Paises bajos",
+      "codigo_excel": "NL",
+      "sistema": "Nederlandse Elektriciteisnet",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "celda_ancla": "H7",
+      "pais": "Alemania",
+      "pais_excel": "Alemania",
+      "codigo_excel": "DE",
+      "sistema": "Sistema Eléctrico de Alemania (Zona de oferta única Germano-Luxemburguesa) / Deutsch-Luxemburgische Stromgebotszone",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": null,
+        "existencia_mercado": null,
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": null,
+        "configuracion_nodal": null,
+        "apertura_minorista": null,
+        "comercializadores": null,
+        "agregadores": null,
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "celda_ancla": "A33",
+      "pais": "Luxemburgo",
+      "pais_excel": "Luxemburgo",
+      "codigo_excel": "LU",
+      "sistema": "Red pública luxemburguesa (Creos), integrada a la zona de ofertas Alemania–Luxemburgo (DE-LU)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "celda_ancla": "H33",
+      "pais": "Reino Unido",
+      "pais_excel": "Reino Unido",
+      "codigo_excel": "GB",
+      "sistema": "National Electricity Transmission System (NETS)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "celda_ancla": "A57",
+      "pais": "Finlandia",
+      "pais_excel": "Finlandia",
+      "codigo_excel": "FI",
+      "sistema": "Sistema eléctrico de finlandia\ncontinental (zona de ofertas FI),\noperado por Fingrid.",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 7,
+      "hoja": "Grupo 7",
+      "celda_ancla": "H57",
+      "pais": "Noruega",
+      "pais_excel": "Noruega",
+      "codigo_excel": "NO",
+      "sistema": "Norwegian Power System (det norske kraftsystemet)",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": null,
+        "agregadores": null,
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "celda_ancla": "A7",
+      "pais": "España",
+      "pais_excel": "España",
+      "codigo_excel": "ES",
+      "sistema": "Sistema Eléctrico Español",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "celda_ancla": "A29",
+      "pais": "Portugal",
+      "pais_excel": "Portugal",
+      "codigo_excel": "PO",
+      "sistema": "Sistema electrico nacional",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Privada",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "celda_ancla": "A51",
+      "pais": "Italia",
+      "pais_excel": "Italia",
+      "codigo_excel": "IT",
+      "sistema": "Sistema eléctrico interconectado nacional (Terna/GME)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Coexistencia de ambos",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "celda_ancla": "A71",
+      "pais": "Andorra",
+      "pais_excel": "Andorra",
+      "codigo_excel": "AD",
+      "sistema": "Sistema Eléctrico de Andorra",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "celda_ancla": "A91",
+      "pais": "Ciudad del Vaticano",
+      "pais_excel": "Ciudad del Vaticano",
+      "codigo_excel": "VA",
+      "sistema": "Red eléctrica institucional de Ciudad del Vaticano",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Sin información",
+        "tipo_despacho": "Sin información",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 8,
+      "hoja": "Grupo 8",
+      "celda_ancla": "A151",
+      "pais": "San Marino",
+      "pais_excel": "San Marino",
+      "codigo_excel": "SM",
+      "sistema": "Sistema eléctrico de San Marino (AASS)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Sin información",
+        "tipo_despacho": "Sin información",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sin información"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A6",
+      "pais": "Eslovenia",
+      "pais_excel": "Eslovenia",
+      "codigo_excel": "SI",
+      "sistema": "Sistema eléctrico de Eslovenia",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A24",
+      "pais": "Albania",
+      "pais_excel": "Albania",
+      "codigo_excel": "AL",
+      "sistema": "Sistema eléctrico nacional de Albania (Sistemi Elektroenergjetik Shqiptar)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A42",
+      "pais": "Bosnia y Herzegovina",
+      "pais_excel": "Bosnia y Herzegovina",
+      "codigo_excel": "BIH",
+      "sistema": "Sistema eléctrico de Bosnia y Herzegovina (Elektroenergetski sistem BiH, EES BiH)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A60",
+      "pais": "Bulgaria",
+      "pais_excel": "Bulgaria",
+      "codigo_excel": "BG",
+      "sistema": "Sistema eléctrico de Bulgaria, o Електроенергийна система, EES",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A78",
+      "pais": "Croacia",
+      "pais_excel": "Croacia",
+      "codigo_excel": "HR",
+      "sistema": "Sistema eléctrico de Croacia (Elektroenergetski sustav Republike Hrvatske, EES RH)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A96",
+      "pais": "Macedonia del Norte",
+      "pais_excel": "Macedonia del Norte",
+      "codigo_excel": "MK",
+      "sistema": "Sistema eléctrico de Macedonia del Norte (Електроенергетски систем)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A114",
+      "pais": "Montenegro",
+      "pais_excel": "Montenegro",
+      "codigo_excel": "ME",
+      "sistema": "Sistema eléctrico de Montenegro (Elektroenergetski sistem Crne Gore)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A132",
+      "pais": "Serbia",
+      "pais_excel": "Serbia",
+      "codigo_excel": "RS",
+      "sistema": "Sistema eléctrico de Serbia (Elektroenergetski sistem Srbije)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A150",
+      "pais": "Rumania",
+      "pais_excel": "Rumania",
+      "codigo_excel": "RO",
+      "sistema": "Sistema Eléctrico Nacional (Sistemul Electroenergetic Național, SEN)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A168",
+      "pais": "Estonia",
+      "pais_excel": "Estonia",
+      "codigo_excel": "EE",
+      "sistema": "Sistema eléctrico de Estonia (Eesti elektrisüsteem)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A186",
+      "pais": "Letonia",
+      "pais_excel": "Letonia",
+      "codigo_excel": "LV",
+      "sistema": "Sistema Eléctrico de Letonia",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A204",
+      "pais": "Lituania",
+      "pais_excel": "Lituania",
+      "codigo_excel": "LT",
+      "sistema": "Sistema Eléctrico de Lituania",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": null,
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A222",
+      "pais": "Chequia",
+      "pais_excel": "Chequia",
+      "codigo_excel": "CZ",
+      "sistema": "Sistema eléctrico de Chequia",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A240",
+      "pais": "Eslovaquia",
+      "pais_excel": "Eslovaquia",
+      "codigo_excel": "SK",
+      "sistema": "Sistema eléctrico de Eslovaquia",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A258",
+      "pais": "Hungría",
+      "pais_excel": "Hungria",
+      "codigo_excel": "HU",
+      "sistema": "Sistema eléctrico de Hungría",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
+        "tipo_despacho": "Autodespacho",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 9,
+      "hoja": "Grupo 9",
+      "celda_ancla": "A276",
+      "pais": "Polonia",
+      "pais_excel": "Polonia",
+      "codigo_excel": "PL",
+      "sistema": "Sistema eléctrico de Polonia",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Coexistencia de ambos",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura plena",
+        "comercializadores": "Sí",
+        "agregadores": "Sí",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "A6",
+      "pais": "Egipto",
+      "pais_excel": "Egipto",
+      "codigo_excel": "EGY",
+      "sistema": "Sistema Eléctrico Nacional Unificado",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "H6",
+      "pais": "Malí",
+      "pais_excel": "Mali",
+      "codigo_excel": "MLI",
+      "sistema": null,
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "A26",
+      "pais": "Argelia",
+      "pais_excel": "Argelia",
+      "codigo_excel": "DZ",
+      "sistema": "Réseau Interconnecté du Nord (RIN) — Sistema Eléctrico Nacional Interconectado",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "A46",
+      "pais": "Etiopía",
+      "pais_excel": "Etiopía",
+      "codigo_excel": "ET",
+      "sistema": "Red Nacional Interconectada (Interconnected System, ICS)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "H46",
+      "pais": "Libia",
+      "pais_excel": "Libia",
+      "codigo_excel": "LY",
+      "sistema": "Red eléctrica nacional de GECOL",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "O46",
+      "pais": "Mauritania",
+      "pais_excel": "Mauritania",
+      "codigo_excel": "MR",
+      "sistema": "Red eléctrica nacional de SOMELEC",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "V46",
+      "pais": "Sudán",
+      "pais_excel": "Sudán",
+      "codigo_excel": "SD",
+      "sistema": "Red Nacional Interconectada de Sudán",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "AC46",
+      "pais": "Sudán del Sur",
+      "pais_excel": "Sudán del Sur",
+      "codigo_excel": null,
+      "sistema": null,
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 10,
+      "hoja": "Grupo 10",
+      "celda_ancla": "AJ46",
+      "pais": "Yibuti",
+      "pais_excel": "Yibuti",
+      "codigo_excel": null,
+      "sistema": null,
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Pública",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 11,
+      "hoja": "Grupo 11",
+      "celda_ancla": "A7",
+      "pais": "Nigeria",
+      "pais_excel": "Nigeria",
+      "codigo_excel": "NG",
+      "sistema": "Nigerian Electricity Supply Industry (NESI): Red Nacional, mercado federal operado por NISO",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Sin información",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 11,
+      "hoja": "Grupo 11",
+      "celda_ancla": "A28",
+      "pais": "Ghana",
+      "pais_excel": "Ghana",
+      "codigo_excel": "GH",
+      "sistema": "National Interconnected\nTransmission System (NITS)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación de actividades",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 11,
+      "hoja": "Grupo 11",
+      "celda_ancla": "A46",
+      "pais": "Costa de Marfil",
+      "pais_excel": "Côte d'Ivoire",
+      "codigo_excel": "CI",
+      "sistema": "Sistema eléctrico nacional interconectado de Côte d'Ivoire (concesión de servicio público a CIE; activos y planificación a cargo de CI-Energies)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Uninodal",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 11,
+      "hoja": "Grupo 11",
+      "celda_ancla": "A84",
+      "pais": "Cabo Verde",
+      "pais_excel": "Cabo Verde",
+      "codigo_excel": "CV",
+      "sistema": "Sistema Eléctrico Público (SEP) de Cabo Verde (9 redes insulares aisladas)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    },
+    {
+      "grupo": 12,
+      "hoja": "Grupo 12",
+      "celda_ancla": "A7",
+      "pais": "Botsuana",
+      "pais_excel": "Botsuana",
+      "codigo_excel": "BW",
+      "sistema": "Red de energía nacional",
+      "estado": "parcial",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 13,
+      "hoja": "Grupo 13",
+      "celda_ancla": "A7",
+      "pais": "Costa Rica",
+      "pais_excel": "Costa Rica",
+      "codigo_excel": "CR",
+      "sistema": "Sistema Eléctrico Nacional, SEN",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Integración vertical",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "No",
+        "categoria_mayorista": "Empresa integrada con IPP",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "No aplica",
+        "apertura_minorista": "Suministro cautivo",
+        "comercializadores": "No",
+        "agregadores": "Sin información",
+        "integracion_regional": "Sí"
+      }
+    },
+    {
+      "grupo": 14,
+      "hoja": "Grupo 14",
+      "celda_ancla": "B15",
+      "pais": "Argentina",
+      "pais_excel": "Argentina",
+      "codigo_excel": "AR",
+      "sistema": "Sistema Argentino De Interconexión (SADI)",
+      "estado": "completa",
+      "respuestas": {
+        "integracion_actividades": "Separación parcial",
+        "estructura_propiedad": "Mixta",
+        "existencia_mercado": "Sí",
+        "categoria_mayorista": "Pool obligatorio basado en costos auditados",
+        "tipo_despacho": "Despacho centralizado",
+        "configuracion_nodal": "Multinodal",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "No",
+        "agregadores": "No",
+        "integracion_regional": "No"
+      }
+    }
+  ],
+  "conteos_globales": {
+    "integracion_actividades": {
+      "Separación parcial": 32,
+      "Separación de actividades": 30,
+      "Integración vertical": 21
+    },
+    "estructura_propiedad": {
+      "Mixta": 64,
+      "Pública": 16,
+      "Privada": 2,
+      "(vacío o fuera de lista)": 1
+    },
+    "existencia_mercado": {
+      "Sí": 43,
+      "No": 38,
+      "(vacío o fuera de lista)": 2
+    },
+    "categoria_mayorista": {
+      "Contratos bilaterales físicos con bolsa de energía": 18,
+      "Empresa integrada con IPP": 16,
+      "Monopolio verticalmente integrado": 12,
+      "Separación de actividades con IPP o licitaciones": 12,
+      "Múltiples mecanismos mayoristas": 10,
+      "Pool voluntario por ofertas con contratos bilaterales físicos": 6,
+      "Pool obligatorio basado en ofertas": 4,
+      "Pool obligatorio basado en costos auditados": 2,
+      "Sin información": 2,
+      "(vacío o fuera de lista)": 1
+    },
+    "tipo_despacho": {
+      "Despacho centralizado": 51,
+      "Autodespacho": 24,
+      "Coexistencia de ambos": 4,
+      "(vacío o fuera de lista)": 2,
+      "Sin información": 2
+    },
+    "configuracion_nodal": {
+      "Uninodal": 41,
+      "No aplica": 27,
+      "Multinodal": 10,
+      "Sin información": 3,
+      "(vacío o fuera de lista)": 2
+    },
+    "apertura_minorista": {
+      "Suministro cautivo": 36,
+      "Apertura parcial": 25,
+      "Apertura plena": 20,
+      "(vacío o fuera de lista)": 2
+    },
+    "comercializadores": {
+      "No": 40,
+      "Sí": 39,
+      "(vacío o fuera de lista)": 3,
+      "Sin información": 1
+    },
+    "agregadores": {
+      "No": 37,
+      "Sí": 24,
+      "Sin información": 18,
+      "(vacío o fuera de lista)": 4
+    },
+    "integracion_regional": {
+      "Sí": 46,
+      "No": 34,
+      "Sin información": 2,
+      "(vacío o fuera de lista)": 1
+    }
+  },
+  "conteos_resto_grupos": {
+    "integracion_actividades": {
+      "Separación parcial": 29,
+      "Separación de actividades": 27,
+      "Integración vertical": 18
+    },
+    "estructura_propiedad": {
+      "Mixta": 57,
+      "Pública": 14,
+      "Privada": 2,
+      "(vacío o fuera de lista)": 1
+    },
+    "existencia_mercado": {
+      "Sí": 42,
+      "No": 30,
+      "(vacío o fuera de lista)": 2
+    },
+    "categoria_mayorista": {
+      "Contratos bilaterales físicos con bolsa de energía": 18,
+      "Empresa integrada con IPP": 14,
+      "Monopolio verticalmente integrado": 10,
+      "Múltiples mecanismos mayoristas": 9,
+      "Separación de actividades con IPP o licitaciones": 8,
+      "Pool voluntario por ofertas con contratos bilaterales físicos": 6,
+      "Pool obligatorio basado en ofertas": 4,
+      "Pool obligatorio basado en costos auditados": 2,
+      "Sin información": 2,
+      "(vacío o fuera de lista)": 1
+    },
+    "tipo_despacho": {
+      "Despacho centralizado": 43,
+      "Autodespacho": 24,
+      "Coexistencia de ambos": 3,
+      "(vacío o fuera de lista)": 2,
+      "Sin información": 2
+    },
+    "configuracion_nodal": {
+      "Uninodal": 39,
+      "No aplica": 21,
+      "Multinodal": 9,
+      "Sin información": 3,
+      "(vacío o fuera de lista)": 2
+    },
+    "apertura_minorista": {
+      "Suministro cautivo": 28,
+      "Apertura parcial": 24,
+      "Apertura plena": 20,
+      "(vacío o fuera de lista)": 2
+    },
+    "comercializadores": {
+      "Sí": 38,
+      "No": 32,
+      "(vacío o fuera de lista)": 3,
+      "Sin información": 1
+    },
+    "agregadores": {
+      "No": 28,
+      "Sí": 24,
+      "Sin información": 18,
+      "(vacío o fuera de lista)": 4
+    },
+    "integracion_regional": {
+      "Sí": 46,
+      "No": 25,
+      "Sin información": 2,
+      "(vacío o fuera de lista)": 1
+    }
+  },
+  "conteos_grupo2": {
+    "integracion_actividades": {
+      "Integración vertical": 3,
+      "Separación parcial": 3,
+      "Separación de actividades": 3
+    },
+    "estructura_propiedad": {
+      "Mixta": 7,
+      "Pública": 2
+    },
+    "existencia_mercado": {
+      "No": 8,
+      "Sí": 1
+    },
+    "categoria_mayorista": {
+      "Separación de actividades con IPP o licitaciones": 4,
+      "Empresa integrada con IPP": 2,
+      "Monopolio verticalmente integrado": 2,
+      "Múltiples mecanismos mayoristas": 1
+    },
+    "tipo_despacho": {
+      "Despacho centralizado": 8,
+      "Coexistencia de ambos": 1
+    },
+    "configuracion_nodal": {
+      "No aplica": 6,
+      "Uninodal": 2,
+      "Multinodal": 1
+    },
+    "apertura_minorista": {
+      "Suministro cautivo": 8,
+      "Apertura parcial": 1
+    },
+    "comercializadores": {
+      "No": 8,
+      "Sí": 1
+    },
+    "agregadores": {
+      "No": 9
+    },
+    "integracion_regional": {
+      "No": 9
+    }
+  },
+  "cruce_existencia_x_nodal_por_grupo": {
+    "1": {
+      "Sí × Uninodal": 2,
+      "Sí × No aplica": 2,
+      "Sí × Multinodal": 2,
+      "Sí × Sin información": 2,
+      "No × No aplica": 2
+    },
+    "2": {
+      "No × No aplica": 6,
+      "No × Uninodal": 2,
+      "Sí × Multinodal": 1
+    },
+    "3": {
+      "Sí × Multinodal": 1,
+      "No × No aplica": 1
+    },
+    "4": {
+      "No × No aplica": 1,
+      "Sí × None": 1,
+      "Sí × Uninodal": 1
+    },
+    "5": {
+      "Sí × Multinodal": 3,
+      "Sí × Uninodal": 1,
+      "No × No aplica": 1,
+      "None × No aplica": 1
+    },
+    "6": {
+      "No × No aplica": 8,
+      "No × Uninodal": 1
+    },
+    "7": {
+      "Sí × Uninodal": 4,
+      "None × None": 1,
+      "Sí × Multinodal": 1
+    },
+    "8": {
+      "Sí × Uninodal": 2,
+      "No × No aplica": 2,
+      "Sí × Multinodal": 1,
+      "No × Uninodal": 1
+    },
+    "9": {
+      "Sí × Uninodal": 16
+    },
+    "10": {
+      "No × Uninodal": 9
+    },
+    "11": {
+      "Sí × Sin información": 1,
+      "Sí × Uninodal": 1,
+      "No × Uninodal": 1,
+      "No × No aplica": 1
+    },
+    "12": {
+      "No × No aplica": 1
+    },
+    "13": {
+      "No × No aplica": 1
+    },
+    "14": {
+      "Sí × Multinodal": 1
+    }
+  },
+  "sistemas_repetidos_entre_paises": [],
+  "hojas_no_grupo": [
+    {
+      "hoja": "Hoja 15",
+      "celdas_con_contenido": 0
+    }
+  ]
+}

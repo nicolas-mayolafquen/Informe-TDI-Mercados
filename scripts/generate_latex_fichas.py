@@ -511,6 +511,11 @@ def dominio(url: str) -> str:
     return ".".join(partes[-2:])
 
 
+def mas_citados(c: Counter, n: int) -> list[tuple[str, int]]:
+    """Los n dominios más citados; los empates se ordenan alfabéticamente (salida reproducible)."""
+    return sorted(c.items(), key=lambda x: (-x[1], x[0]))[:n]
+
+
 def valor_slide(it: dict | None) -> str:
     valor = (it or {}).get("respuesta")
     if not valor:
@@ -564,7 +569,7 @@ def fuentes_slide(meta: dict, fichas_pais: list[dict]) -> str:
     if not urls:
         return "\n".join(L) + "\n"
     c = Counter(dominio(u) for u in urls)
-    top = c.most_common(6)
+    top = mas_citados(c, 6)
     texto = (rf"\textbf{{Fuentes:}} {len(urls)} URL distintas en {len(c)} dominios. Más citados: "
              + ", ".join(f"{tex(d)} ({k})" for d, k in top))
     if len(c) > len(top):
@@ -611,10 +616,60 @@ def fuentes_respaldo_slide(meta: dict, fichas: list[dict], etiquetas: dict) -> s
             L.append(f"{tex(nombre_corto(f, etiquetas[f['ficha_id']]))} & --- & {pendiente('ficha sin completar')} \\\\")
             continue
         c = Counter(dominio(u) for u in urls)
-        top = ", ".join(f"{tex(d)} ({k})" for d, k in c.most_common(4))
+        top = ", ".join(f"{tex(d)} ({k})" for d, k in mas_citados(c, 4))
         L.append(f"{tex(nombre_corto(f, etiquetas[f['ficha_id']]))} & {len(urls)} & {top} \\\\")
     L += [r"\bottomrule", r"\end{tabular}}", ""]
     return "\n".join(L)
+
+
+# ---------------------------------------------------------------------------------------
+# 5. Cifras de la base para la prosa (report/generated/cifras_base.tex)
+# ---------------------------------------------------------------------------------------
+
+
+def lista_es(elementos: list[str]) -> str:
+    elementos = [str(e) for e in elementos]
+    if len(elementos) <= 1:
+        return "".join(elementos)
+    return ", ".join(elementos[:-1]) + " y " + elementos[-1]
+
+
+def cifras_base(meta: dict, fichas_g2: list[dict], glob: dict) -> str:
+    """Macros con las cifras que la prosa cita (Secciones 2 y 5), para que no se escriban a mano."""
+    fichas = glob["fichas"]
+    resto = [f for f in fichas if f["grupo"] != 2]
+    r = lambda f, k: f["respuestas"].get(k)  # noqa: E731
+    sin_mercado = [f for f in fichas if r(f, "existencia_mercado") == "No"]
+    integradas = {"Monopolio verticalmente integrado", "Empresa integrada con IPP"}
+    asimetria = [f for f in fichas if r(f, "integracion_actividades") in {"Separación parcial", "Separación de actividades"}
+                 and r(f, "categoria_mayorista") in integradas]
+    regional_sin = Counter(f["grupo"] for f in sin_mercado if r(f, "integracion_regional") == "Sí")
+    top_grupo, top_n = (sorted(regional_sin.items(), key=lambda x: (-x[1], x[0]))[0] if regional_sin else ("---", 0))
+    alfa3 = {g["grupo"]: g["formato_codigo_pais"].get("alfa-3", 0) for g in glob["grupos"]}
+    grupos_alfa3 = sorted(g for g, n in alfa3.items() if n)
+    cifras = {
+        "nUnidadesGdos": sum(1 for f in fichas_g2 if f["estado"] != "vacía"),
+        "nUnidadesGdosTotal": len(fichas_g2),
+        "nFichasCurso": len(fichas),
+        "nFichasResto": len(resto),
+        "nGruposResto": sum(1 for g in glob["grupos"] if g["grupo"] != 2 and g["fichas_con_contenido"] > 0),
+        "nSinMercado": len(sin_mercado),
+        "nSinMercadoNoAplica": sum(1 for f in sin_mercado if r(f, "configuracion_nodal") == "No aplica"),
+        "nSinMercadoUninodal": sum(1 for f in sin_mercado if r(f, "configuracion_nodal") == "Uninodal"),
+        "nConMercadoNoAplica": sum(1 for f in fichas if r(f, "existencia_mercado") == "Sí"
+                                   and r(f, "configuracion_nodal") == "No aplica"),
+        "nAsimetriaIntegCat": len(asimetria),
+        "nRegionalSinMercado": sum(regional_sin.values()),
+        "grupoRegionalSinMercado": top_grupo,
+        "nRegionalSinMercadoTop": top_n,
+        "nFichasAlfaTres": sum(alfa3.values()),
+        "gruposAlfaTres": lista_es(grupos_alfa3),
+        "fechaExtraccion": fecha_extraccion(meta),
+    }
+    L = encabezado(meta, "Cifras de la base común citadas en la prosa del informe (Secciones 2 y 5).")
+    for nombre, valor in cifras.items():
+        L.append(rf"\newcommand{{\{nombre}}}{{{valor}}}")
+    return "\n".join(L) + "\n"
 
 
 # ---------------------------------------------------------------------------------------
@@ -627,12 +682,15 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=DEFAULT_JSON)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--out-slides", type=Path, default=DEFAULT_OUT_SLIDES)
+    ap.add_argument("--json-global", type=Path, default=ROOT / "data" / "processed" / "global_grupos_resumen.json")
     args = ap.parse_args(argv)
 
-    if not args.json.exists():
-        print(f"No existe {args.json}. Ejecuta antes: python scripts/extract_excel.py", file=sys.stderr)
-        return 2
+    for ruta in (args.json, args.json_global):
+        if not ruta.exists():
+            print(f"No existe {ruta}. Ejecuta antes: python scripts/extract_excel.py", file=sys.stderr)
+            return 2
     datos = json.loads(args.json.read_text(encoding="utf-8"))
+    glob = json.loads(args.json_global.read_text(encoding="utf-8"))
     meta, fichas = datos["metadata"], datos["fichas"]
     definicion = {d["clave"]: d for d in datos["items_definicion"]}
 
@@ -649,6 +707,7 @@ def main(argv=None) -> int:
             "tabla_unidades_analisis.tex": tabla_unidades(meta, fichas, por_pais),
             "tabla_comparativa_regional.tex": tabla_comparativa(meta, definicion, fichas, etiquetas),
             "fichas_grupo2.tex": fichas_tex(meta, fichas, etiquetas),
+            "cifras_base.tex": cifras_base(meta, fichas, glob),
         }
         laminas = {
             "alcance_slide.tex": alcance_slide(meta, por_pais, etiquetas),

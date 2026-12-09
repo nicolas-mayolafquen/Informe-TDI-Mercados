@@ -108,6 +108,12 @@
 % Constantes del proyecto.
 \newcommand{\fechacorte}{noviembre de 2026}
 
+% Cifras de la base común que cita la prosa (\nSinMercado, \nFichasResto, …), generadas
+% por scripts/generate_latex_fichas.py. Nunca se escriben a mano: se actualizan con
+% `make tables` cuando cambia el Excel.
+\IfFileExists{generated/cifras_base.tex}{\input{generated/cifras_base}}%
+	{\PackageError{EL7018}{Falta report/generated/cifras_base.tex}{Ejecuta make tables.}}
+
 % \pendiente{texto}: marca visible de contenido por completar. Al compilar,
 % el log indica cuántas marcas quedan; el informe final debe tener cero.
 \newcounter{pendientes}

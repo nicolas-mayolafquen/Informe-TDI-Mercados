@@ -169,7 +169,8 @@ def partir(texto: str, ancho: int = 30) -> str:
 
 
 def guardar(fig, out: Path, nombre: str) -> None:
-    fig.savefig(out / f"{nombre}.pdf")
+    # Sin fecha de creación en los metadatos: el PDF solo cambia si cambian los datos.
+    fig.savefig(out / f"{nombre}.pdf", metadata={"CreationDate": None})
     fig.savefig(out / f"{nombre}.png", dpi=300)
     plt.close(fig)
 

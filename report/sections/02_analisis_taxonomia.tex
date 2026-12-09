@@ -3,35 +3,202 @@
 % (docs/context/02_estructura_informe.md, Sección 2)
 % Objetivo: evaluar críticamente la taxonomía común a partir de su aplicación
 % empírica en Asia Meridional.
-% Insumos: docs/context/01 §3–4 (estructura y fricciones);
-% validacion_integridad.md §7–8 (coherencia); docs/peer_review/registro_correcciones.md §4.
+% Insumos: docs/context/01 §3–4; data/processed/*.json (cifras vía
+% report/generated/cifras_base.tex, nunca a mano); registro_correcciones.md §4.
+% Reglas: los casos del Grupo 2 se citan con \fic; las interpretaciones y las
+% propuestas son del grupo y se marcan como tales.
 % ============================================================================
 \section{Análisis de la taxonomía inicialmente propuesta}\label{sec:taxonomia}
 
+Esta sección evalúa la taxonomía común a partir de su aplicación en Asia Meridional. La evidencia son las \nUnidadesGdos{} unidades de análisis del Grupo~2 que tienen ficha a la fecha de extracción (\fechaExtraccion), de un total de \nUnidadesGdosTotal{}. Como contraste se usan las \nFichasResto{} fichas de otros \nGruposResto{} grupos disponibles en la base común~\cite{el7018_base_fichas}. La base aún está incompleta, de modo que las cifras describen las fichas disponibles y no el universo de países. Los juicios sobre la taxonomía son interpretaciones del grupo y se presentan como tales.
+
+% ----------------------------------------------------------------------------
 \subsection{Estructura de la taxonomía aplicada}\label{ssec:estructura-taxonomia}
 
-\pendiente{Siete dimensiones, trece ítems (diez de respuesta cerrada y tres abiertos) y nueve categorías mayoristas; relación con la matriz mínima del enunciado y con la literatura de referencia (IEA, Hogan, Kirschen).}
+El enunciado del trabajo define una matriz mínima de siete ámbitos que todo levantamiento debía cubrir, y advierte que esos ámbitos son un punto de partida y no una taxonomía cerrada~\cite{el7018_enunciado}. El curso los tradujo en una ficha común de siete dimensiones y trece ítems. Diez ítems son de respuesta cerrada, con listas de opciones validadas en la planilla, y tres son abiertos: instrumentos de cobertura, evolución del sistema, y tendencias, barreras y oportunidades. El ítem central, la categoría mayorista, ofrece nueve opciones: las ocho del mapa de partida aplicado a América en el enunciado, desde el monopolio verticalmente integrado hasta los múltiples mecanismos mayoristas, más «Sin información».
 
-\subsection{Evaluación de dimensiones y categorías}\label{ssec:evaluacion-taxonomia}
+\pendiente{Relación con la literatura, con citas verificadas: mapa base de la IEA (2017), modelos de mercado de Hogan, Kirschen y Strbac, y bases del Banco Mundial sobre IPP.}
 
-\pendiente{Pertinencia, exhaustividad, claridad y reproducibilidad de cada dimensión, con evidencia del Grupo 2.}
-
-\subsection{Ambigüedades y fricciones observadas}\label{ssec:fricciones}
-
-\pendiente{Análisis estructurado, con casos concretos del Grupo 2 y contraste con otros grupos, de las fricciones de docs/context/01 §4: pérdida de granularidad (suficiencia y servicios complementarios); dicotomía Uninodal/Multinodal sin categoría zonal y casos sin mercado; asimetrías entre integración de actividades y categoría mayorista; despacho administrativo sin optimización económica; umbral de materialidad en propiedad mixta; alcance de la integración regional; brecha \emph{de jure} frente a \emph{de facto}; umbral de escala de subsistemas; estandarización de códigos ISO.}
-
-\subsection{Propuestas de ajuste taxonómico}\label{ssec:propuestas}
+La Tabla~\ref{tab:matriz-vs-ficha} contrasta la matriz mínima con la ficha. La ficha cubre cinco de los siete ámbitos con al menos un ítem cerrado y agrega una dimensión de análisis abierta. El ámbito de suficiencia y servicios complementarios queda sin ítem propio.
 
 \begin{table}[H]
 	\centering
-	\caption{Propuestas concretas de ajuste a la taxonomía común.}
-	\label{tab:propuestas-ajuste}
+	\caption{Ámbitos de la matriz mínima del enunciado~\cite{el7018_enunciado} y su cobertura en la ficha común. Los números son los de los ítems de la ficha.}
+	\label{tab:matriz-vs-ficha}
 	\footnotesize
-	\begin{tabularx}{\linewidth}{@{}p{2.6cm}XXX@{}}
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
 		\toprule
-		Dimensión / ítem & Problema observado & Caso(s) de evidencia & Ajuste o regla de codificación propuesta \\
+		Ámbito de la matriz mínima & Ítems de la ficha común & Aspectos sin ítem propio \\
 		\midrule
-		\pendiente{ítem} & \pendiente{problema} & \pendiente{casos} & \pendiente{ajuste} \\
+		1. Estructura institucional y organización del sector & 1. Integración de actividades; 2. Estructura de propiedad & Funciones de regulador, operador del sistema y operador de mercado; alcance de la jurisdicción (solo descrito en el alcance geográfico) \\
+		\addlinespace
+		2. Organización del mercado de energía & 3. Existencia del mercado; 4. Categoría mayorista; 5. Tipo de despacho; 6. Instrumentos de cobertura (abierto) & Horizontes de mercado (diario, intradiario, tiempo real) y reglas de formación y liquidación de precios, salvo lo que implica la categoría \\
+		\addlinespace
+		3. Señales locacionales y congestión & 7. Configuración nodal & Opción zonal; gestión de congestiones y pérdidas \\
+		\addlinespace
+		4. Suficiencia y servicios complementarios & Ninguno (solo de forma indirecta en el ítem~6) & Mecanismos de capacidad, reservas, balance y responsabilidad por desvíos \\
+		\addlinespace
+		5. Mercado minorista y recursos distribuidos & 8. Existencia y apertura; 9. Comercializadores; 10. Agregadores & Respuesta de la demanda, generación distribuida, prosumidores y almacenamiento \\
+		\addlinespace
+		6. Integración e interconexiones & 11. Participación en mercados & Comercio bilateral transfronterizo y reglas de acceso a las interconexiones \\
+		\addlinespace
+		7. Contexto y trayectoria & 12. Evolución del sistema (abierto); 13. Tendencias, barreras y oportunidades (abierto, dimensión nueva) & --- \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Evaluación de dimensiones y categorías}\label{ssec:evaluacion-taxonomia}
+
+\paragraph{Pertinencia.} Las categorías mayoristas de menor competencia distinguen bien los arreglos de la región. Separan tres tipos de unidades:
+\begin{itemize}
+	\item la empresa integrada que compra a IPP: Afganistán y K-Electric \fic{G2-AF-1}{4}, \fic{G2-PK-2}{4};
+	\item el comprador único con actividades separadas: Bangladés, la Red Nacional de Pakistán y Sri Lanka \fic{G2-BD-1}{4}, \fic{G2-PK-1}{4}, \fic{G2-LK-1}{4};
+	\item los monopolios departamentales sin IPP: AJK y Gilgit-Baltistán \fic{G2-PK-3}{4}, \fic{G2-PK-4}{4}.
+\end{itemize}
+En cambio, varios ítems cerrados no distinguen entre las unidades con ficha. Agregadores e integración regional tienen la misma respuesta («No») en todas ellas. Existencia del mercado, tipo de despacho, apertura minorista y comercializadores solo varían por India (Figura~\ref{fig:matriz-calor}). En nuestra lectura, la mitad de los ítems cerrados describe rasgos propios de mercados liberalizados. En una región dominada por compradores únicos, la diferencia entre sistemas queda entonces en tres ítems (integración de actividades, propiedad y categoría) y, sobre todo, en el texto de los ítems abiertos. Las fichas pendientes de Bután y Nepal podrían cambiar parte de este resultado, porque ambos países transan en la bolsa india (Sección~\ref{sssec:fric-regional}).
+
+\paragraph{Exhaustividad.} La omisión más visible es la del ámbito de suficiencia y servicios complementarios (Tabla~\ref{tab:matriz-vs-ficha}). En la región, los mecanismos de suficiencia existen aunque no haya mercado:
+\begin{itemize}
+	\item en la Red Nacional de Pakistán, el pago fijo por capacidad de los PPA representa el 61\,\% del costo de compra, el mercado bilateral en implementación prevé certificados de capacidad firme y las reservas operativas son obligaciones reguladas \fic{G2-PK-1}{6};
+	\item en Bangladés, la regulación de frecuencia, la reserva rodante y el arranque en negro son obligaciones técnicas del código de red \fic{G2-BD-1}{6};
+	\item en Afganistán, la frecuencia la proveen las redes vecinas \fic{G2-AF-1}{6}.
+\end{itemize}
+Esa información queda en el texto libre del ítem~6 y no se puede comparar entre fichas.
+
+Tampoco hay un ítem para la institucionalidad regulatoria, que la matriz mínima sí pedía. Gilgit-Baltistán no tiene regulador propio \fic{G2-PK-4}{1}, los reguladores previstos en Afganistán no llegaron a consolidarse \fic{G2-AF-1}{12} y AJK opera fuera de NEPRA \fic{G2-PK-3}{}. En el otro extremo, la Red Nacional de Pakistán separó en 2025 su operador del sistema y del mercado \fic{G2-PK-1}{1}. Son diferencias institucionales relevantes que la ficha solo registra de forma indirecta.
+
+\paragraph{Claridad.} Cuatro opciones admiten lecturas distintas ante los mismos hechos y se analizan en la Sección~\ref{ssec:fricciones}:
+\begin{itemize}
+	\item la configuración nodal cuando no hay mercado;
+	\item un «Despacho centralizado» que no sigue un orden de mérito;
+	\item el umbral para considerar mixta una propiedad;
+	\item el significado de «participar» en un mercado regional.
+\end{itemize}
+A ellas se suma la relación entre la integración de actividades y la categoría mayorista, que las listas tratan como independientes.
+
+\paragraph{Reproducibilidad.} La base común permite medir el efecto de esas ambigüedades~\cite{el7018_base_fichas}:
+\begin{itemize}
+	\item de las \nSinMercado{} fichas del curso sin mercado mayorista, \nSinMercadoNoAplica{} codifican la configuración nodal como «No aplica» y \nSinMercadoUninodal{} como «Uninodal»; además, \nConMercadoNoAplica{} fichas con mercado registran «No aplica»;
+	\item en integración regional, \nRegionalSinMercado{} fichas declaran participar en un mercado regional sin tener mercado mayorista doméstico (\nRegionalSinMercadoTop{} de ellas en el Grupo~\grupoRegionalSinMercado). El Grupo~2, en cambio, registra «No» para importaciones bilaterales de gran escala \fic{G2-AF-1}{11}, \fic{G2-BD-1}{11};
+	\item \nAsimetriaIntegCat{} fichas combinan separación de actividades con una categoría integrada;
+	\item \nFichasAlfaTres{} fichas de los grupos \gruposAlfaTres{} usan códigos de país de tres letras en lugar de los dos de ISO~3166-1 alfa-2.
+\end{itemize}
+No todas estas diferencias son errores: algunas reflejan criterios distintos pero razonables, que la ficha no fija. En nuestra lectura, la reproducibilidad depende más de reglas de codificación explícitas que de agregar opciones.
+
+% ----------------------------------------------------------------------------
+\Needspace{10\baselineskip}
+\subsection{Ambigüedades y fricciones observadas}\label{ssec:fricciones}
+
+\subsubsection{Configuración nodal: sistemas sin mercado y ausencia de la categoría zonal}\label{sssec:fric-nodal}
+
+Cuando no existe mercado mayorista, ninguna de las dos opciones sustantivas describe bien el sistema. El Grupo~2 adoptó «No aplica» y describe en el fundamento la tarifa administrativa uniforme, que funciona como una estampa postal. Así lo hacen Afganistán, Bangladés y las cuatro fichas de Pakistán \fic{G2-AF-1}{7}, \fic{G2-BD-1}{7}, \fic{G2-PK-1}{7}. Las dos fichas de Sri Lanka, en cambio, registran «Uninodal», con el argumento de que el sistema tiene una sola referencia económica \fic{G2-LK-1}{7}. En la revisión entre grupos se observó que ese fundamento mezcla la tarifa en bloque a las distribuidoras con la tarifa al cliente final (Sección~\ref{ssec:correcciones}). La misma divergencia aparece en todo el curso: entre las fichas sin mercado, \nSinMercadoUninodal{} registran «Uninodal» y \nSinMercadoNoAplica{} registran «No aplica».
+
+El caso opuesto es India, que sí tiene mercado y registra «Multinodal» en un sentido zonal. Las bolsas despejan un precio único nacional y, si la red interregional se congestiona, separan el mercado en áreas con precios distintos \fic{G2-IN-1}{7}. En las mesas de revisión entre grupos se discutieron diseños análogos con conclusiones opuestas. Para Japón se concluyó que una categoría zonal describe mejor sus nueve áreas. Portugal, que separa su precio del español solo ante congestión, se consideró uninodal. Que el mismo mecanismo reciba respuestas opuestas indica que la dicotomía uninodal/multinodal no basta.
+
+\subsubsection{Integración de actividades frente a categoría mayorista}\label{sssec:fric-integracion}
+
+Las listas tratan la integración de actividades y la categoría mayorista como ítems independientes, pero la categoría ya supone un grado de integración. La ficha de AJK muestra el choque. La generación local está separada orgánicamente de la red y de la venta, lo que da una separación parcial. Sin embargo, ambas entidades dependen del mismo departamento del gobierno y abastecen en monopolio, sin IPP, así que la categoría que mejor describe el arreglo es «Monopolio verticalmente integrado» \fic{G2-PK-3}{1, 4}. Bangladés presenta la tensión inversa. La transmisión y la mayor parte de la distribución están separadas legalmente, pero el incumbente estatal sigue generando, actúa como comprador único y controla la transmisora, lo que acerca el caso a «Empresa integrada con IPP» \fic{G2-BD-1}{1, 4}. En el curso, \nAsimetriaIntegCat{} fichas combinan separación de actividades con una categoría integrada.
+
+Parte del problema es que tres opciones no alcanzan para los grados de separación que aparecen en las fichas:
+\begin{itemize}
+	\item K-Electric tiene licencias funcionales separadas y tarifas desagregadas, es decir, separación contable, pero sigue siendo una sola persona jurídica y se registra como integración vertical \fic{G2-PK-2}{1};
+	\item las distribuidoras de la Red Nacional de Pakistán separan distribución y suministro solo de forma contable y funcional, aunque el sistema se clasifica como separación parcial \fic{G2-PK-1}{1}.
+\end{itemize}
+La separación contable, la funcional, la legal y la de propiedad son niveles distintos que hoy caen en las mismas casillas.
+
+\subsubsection{Despacho centralizado sin orden de mérito}\label{sssec:fric-despacho}
+
+La opción «Despacho centralizado» cubre desde un despacho económico con programación de unidades hasta la asignación administrativa de una oferta insuficiente. Cuatro casos de la región reciben esa misma respuesta:
+\begin{itemize}
+	\item en la Red Nacional de Pakistán, el operador programa y despacha por orden de mérito de costos auditados \fic{G2-PK-1}{5};
+	\item en Afganistán se despacha toda la oferta disponible y el déficit se cubre con racionamiento, sin programación de unidades ni optimización económica \fic{G2-AF-1}{5};
+	\item en Gilgit-Baltistán, cada red aislada se despacha sin código de red ni orden de mérito, con cortes rotativos de hasta 18–20 horas diarias en invierno \fic{G2-PK-4}{5, 7};
+	\item Bangladés ocupa una posición intermedia: tiene orden de mérito, pero la escasez de gas obliga a desviarse de él \fic{G2-BD-1}{5}.
+\end{itemize}
+
+\subsubsection{Umbral de la propiedad mixta}\label{sssec:fric-propiedad}
+
+La ficha no fija cuánta participación privada hace falta para que la propiedad sea «Mixta». Tres casos con niveles muy distintos reciben la misma respuesta:
+\begin{itemize}
+	\item en Gilgit-Baltistán, la clasificación descansa en una sola concesión público-privada en Hunza, mientras el parque es casi enteramente público \fic{G2-PK-4}{2};
+	\item en Afganistán, la participación privada se limita a la generación, con entre el 20,9 y el 24,2\,\% de la capacidad doméstica \fic{G2-AF-1}{2};
+	\item en Bangladés, la capacidad privada supera un tercio del total instalado \fic{G2-BD-1}{2}.
+\end{itemize}
+En las mesas de revisión se discutió el mismo dilema para Brunéi, cuyo sistema es estatal salvo un PPA solar privado firmado en 2025.
+
+\subsubsection{Alcance de la integración regional}\label{sssec:fric-regional}
+
+El ítem pregunta si el sistema participa en un mercado regional o supranacional. El Grupo~2 lo interpretó como participación en una bolsa o en un mercado de ese tipo, no como comercio bilateral. Por eso registra «No» en tres casos con comercio transfronterizo importante:
+\begin{itemize}
+	\item Afganistán, que importa entre el 75 y el 80\,\% del suministro de la red mediante contratos bilaterales anuales \fic{G2-AF-1}{11};
+	\item Bangladés, con 2.696~MW de importación bilateral \fic{G2-BD-1}{11};
+	\item la Red Nacional de Pakistán, con importaciones desde Irán \fic{G2-PK-1}{11}.
+\end{itemize}
+Con ese criterio, el ítem no registra el comercio transfronterizo, que en Afganistán es el rasgo más importante del sistema.
+
+India muestra un límite adicional. Su ficha registra «No» porque no existe un mercado regional formal. Sin embargo, desde 2023 Bután y Nepal transan en los mercados diario y en tiempo real de la bolsa india IEX \fic{G2-IN-1}{11}. Si las fichas pendientes de Bután y Nepal registran «Sí» por participar en esa bolsa, una misma plataforma contaría como mercado regional para quienes participan desde fuera y no para el país que la aloja. En el curso, \nRegionalSinMercado{} fichas declaran participar en un mercado regional sin tener mercado mayorista doméstico. En nuestra lectura, eso sugiere que otros grupos usaron un criterio más amplio, por ejemplo, la pertenencia a un pool regional; corresponde verificarlo con ellos antes de comparar este ítem entre regiones.
+
+\subsubsection{Brecha entre la norma y la operación}\label{sssec:fric-jure}
+
+Varias reformas están aprobadas pero no operan a la fecha de corte, y la ficha no tiene un campo para ellas. El Grupo~2 clasificó según la operación vigente y dejó la norma en el fundamento:
+\begin{itemize}
+	\item en la Red Nacional de Pakistán, el mercado bilateral tiene fecha oficial de inicio desde enero de 2026, pero no liquida transacciones competitivas \fic{G2-PK-1}{3};
+	\item en Bangladés, la política Merchant de 2025 habilita contratos privados, pero no opera ninguna central bajo ella \fic{G2-BD-1}{3};
+	\item en Afganistán, la Ley N.º~19/2016 preveía una separación funcional que nunca se aplicó \fic{G2-AF-1}{1};
+	\item en Sri Lanka, la Ley~36/2024 crea un mercado mayorista que aún no entra en vigencia \fic{G2-LK-1}{3}.
+\end{itemize}
+El criterio es coherente con la indicación del equipo docente de clasificar la operación \emph{de facto}. Sin embargo, la reforma pendiente, que suele ser lo más relevante para el análisis de tendencias, queda en texto libre y no se puede comparar entre fichas.
+
+\subsubsection{Escala de los subsistemas en los conteos}\label{sssec:fric-escala}
+
+La regla de levantar una ficha por subsistema con reglas distintas es adecuada para describir instituciones, pero distorsiona los conteos. Pakistán aporta cuatro de las \nUnidadesGdos{} unidades con ficha, y dos de ellas son pequeñas. El parque de Gilgit-Baltistán suma 215,9~MW \fic{G2-PK-4}{2}, alrededor del 0,5\,\% de los 41.121~MW instalados en el país \fic{G2-PK-1}{2} (cálculo propio). AJK, por su parte, tiene unos 79~MW de generación local \fic{G2-PK-3}{}. Así, en la Figura~\ref{fig:distribucion-regional}, los dos monopolios departamentales de Pakistán suman el doble de unidades que todo el sistema de India.
+
+% ----------------------------------------------------------------------------
+\subsection{Propuestas de ajuste taxonómico}\label{ssec:propuestas}
+
+La Tabla~\ref{tab:propuestas-ajuste} resume las propuestas del Grupo~2. Se plantean para la discusión del curso y no se aplicaron a las fichas, que siguen la taxonomía vigente.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+	\caption{Propuestas de ajuste a la taxonomía común (Grupo~2). Los casos se discuten en la Sección~\ref{ssec:fricciones}.}\label{tab:propuestas-ajuste}\\
+	\toprule
+	Dimensión / ítem & Problema observado & Caso(s) de evidencia & Ajuste o regla de codificación propuesta \\
+	\midrule
+	\endfirsthead
+	\multicolumn{4}{@{}l}{\textit{Tabla~\ref{tab:propuestas-ajuste} (continuación)}} \\
+	\toprule
+	Dimensión / ítem & Problema observado & Caso(s) de evidencia & Ajuste o regla de codificación propuesta \\
+	\midrule
+	\endhead
+	\midrule
+	\multicolumn{4}{r@{}}{\textit{Continúa en la página siguiente}} \\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	7. Configuración nodal & Sin mercado, «No aplica» y «Uninodal» se usan para lo mismo; no existe una opción zonal & Afganistán, Bangladés y Pakistán («No aplica»); Sri Lanka («Uninodal»); India (zonal); Japón & Regla: «No aplica» siempre que Existencia del mercado = «No», con la tarifa descrita en el fundamento. Agregar la opción «Zonal» para precios por áreas de oferta. \\
+	\addlinespace
+	1. Integración de actividades & Tres opciones para cuatro niveles de separación & K-Electric (contable); distribuidoras de Pakistán (contable y funcional); Bangladés (legal, sin propiedad) & Registrar el nivel de separación alcanzado: contable, funcional, legal o de propiedad. \\
+	\addlinespace
+	1 y 4. Integración y categoría & Combinaciones aparentemente incoherentes, sin guía & AJK; Bangladés; \nAsimetriaIntegCat{} fichas del curso & Precisar en la guía qué mide cada ítem (estructura societaria frente a arreglo comercial) y exigir una nota cuando se combine separación con una categoría integrada. \\
+	\addlinespace
+	5. Tipo de despacho & «Centralizado» incluye tanto el despacho económico como el racionamiento & Afganistán; Gilgit-Baltistán; Bangladés (desvíos) & Agregar un ítem cerrado «Criterio de despacho»: orden de mérito por costos, por ofertas, administrativo o racionamiento. \\
+	\addlinespace
+	2. Estructura de propiedad & No hay umbral para «Mixta» & Gilgit-Baltistán (una concesión); Afganistán (21–24\,\%); Bangladés (más de un tercio) & Registrar la participación privada en la capacidad de generación (\%) y fijar un umbral común para «Mixta». \\
+	\addlinespace
+	11. Integración regional & No distingue comercio bilateral de mercado regional; criterios dispares entre grupos & Afganistán, Bangladés y Pakistán (bilateral); India, Bután y Nepal (bolsa IEX); \nRegionalSinMercado{} fichas sin mercado doméstico & Dividir en dos ítems: comercio transfronterizo (bilateral o en bolsa, con volumen) y participación en un mercado regional con reglas comunes. \\
+	\addlinespace
+	Nueva dimensión: suficiencia y servicios complementarios & Ámbito de la matriz mínima sin ítem propio & Red Nacional de Pakistán; Bangladés; Afganistán & Agregar dos ítems cerrados: mecanismo de suficiencia (ninguno, pagos de capacidad en contratos, mercado o subasta de capacidad, reserva estratégica) y remuneración de los servicios complementarios (obligación técnica, regulada o de mercado). \\
+	\addlinespace
+	Nueva: institucionalidad & El regulador y el operador no tienen ítem & Gilgit-Baltistán; Afganistán; AJK; Red Nacional de Pakistán & Agregar dos ítems: regulador independiente (sí/no) y operador del sistema independiente de los generadores (sí/no). \\
+	\addlinespace
+	Todos los ítems cerrados & Las reformas aprobadas y no operativas quedan solo en texto libre & Pakistán (mercado bilateral); Bangladés (política Merchant); Afganistán (Ley 19/2016); Sri Lanka (Ley 36/2024) & Agregar un campo «Reforma aprobada no operativa», con fecha prevista, separado de la respuesta \emph{de facto}. \\
+	\addlinespace
+	Unidades de análisis & Los subsistemas pequeños pesan igual que los sistemas nacionales en los conteos & Pakistán: Gilgit-Baltistán (0,5\,\% de la capacidad) y AJK & Mantener la regla de subsistemas para describir, pero informar los conteos también ponderados por capacidad o demanda. \\
+	\addlinespace
+	Código de país & Mezcla de códigos alfa-2 y alfa-3 & \nFichasAlfaTres{} fichas de los grupos \gruposAlfaTres{} & Validar en la planilla el código ISO~3166-1 alfa-2. \\
+\end{longtable}
+}

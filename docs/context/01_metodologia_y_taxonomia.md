@@ -53,3 +53,32 @@ Al redactar la Sección 2 (*Análisis de la taxonomía inicialmente propuesta*),
 7. **Brecha temporal *de jure* vs. *de facto*:** Reformas aprobadas no operativas (CTBCM en Pakistán, política Merchant 2025 en Bangladés) o leyes previas a cambios de régimen (Afganistán post-2021).
 8. **Umbral de escala para subsistemas marginales:** Tensión entre separar estrictamente por jurisdicción regulatoria (AJK y Gilgit-Baltistán, <1% de capacidad nacional de Pakistán) versus evitar sobrerrepresentación estadística en análisis globales.
 9. **Estandarización de códigos ISO:** Convivencia de códigos alfa-2 y alfa-3 en la base del curso; Grupo 2 estandariza en **ISO 3166-1 alfa-2** (`AF`, `BD`, `BT`, `IN`, `LK`, `MV`, `NP`, `PK`).
+## 5. Criterio de fuentes: formato y nivel de confiabilidad (propuesta, 09-12-2026)
+El profesor sugirió clasificar las fuentes de cada ficha y ordenarlas de la más confiable a la menos. El grupo adopta como base el formato de las fichas de Sri Lanka y le agrega el nivel. **Pendiente de aprobación del grupo**; hoy se aplica a las fichas de Afganistán, Bangladés y Pakistán.
+
+**Formato de cada fuente** (una por línea en la celda «Fuente o enlace»):
+
+```
+URL — [Autor/organización: … | Año/fecha: … | Nivel: n – etiqueta]
+```
+
+- **Año/fecha:** `DD-MM-AAAA`, `MM-AAAA` o `AAAA`, según lo que publique la fuente. Se usa `s. f.` si la fuente no tiene fecha.
+- **Orden dentro de la celda:** primero el nivel (1 arriba); dentro del mismo nivel, la fuente más reciente primero.
+
+**Escala de niveles.** Mide el *tipo* de fuente, no si respalda bien la afirmación concreta.
+
+| Nivel | Etiqueta | Incluye |
+|---|---|---|
+| 1 | Normativa o regulador | Leyes, gacetas, decisiones tarifarias, códigos de red y de mercado, licencias y fallos judiciales. |
+| 2 | Gobierno o empresa del sector | Ministerios, operadores, empresas eléctricas y auditorías del Estado; reportes de empresas sobre sí mismas, incluidos los bursátiles. |
+| 3 | Multilateral | Banco Asiático de Desarrollo, Banco Mundial, FMI, IRENA, PNUD, SAARC Energy Centre y otros organismos internacionales. |
+| 4 | Estudio | Artículos académicos, centros de estudio y clasificadoras de riesgo. |
+| 5 | Prensa u otra | Diarios y agencias de noticias, estudios de abogados y comunicados de empresas sobre terceros. |
+
+Casos límite:
+- Un documento alojado por un tercero conserva el nivel de su autor. El Grid Code de Bangladés publicado en ESMAP RISE es nivel 1 (BERC); la presentación de DABS en el sitio del SAARC Energy Centre es nivel 2.
+- Los documentos que los licenciatarios presentan ante NEPRA (*Admission Notices*: peticiones tarifarias, IGCEP, planes del ISMO) son nivel 2, no 1: el regulador solo los publica.
+
+**Limitación que se declara en el informe.** En Afganistán, después de 2021, las fuentes multilaterales (nivel 3) informan más que las escasas publicaciones oficiales (nivel 2). El orden por nivel no corrige eso; se declara como limitación de la ficha.
+
+La revisión se hace en `data/fuentes/fuentes_revision.xlsx` con `scripts/fuentes_revision.py` (ver `04_pipeline_datos_excel.md` §2.D).

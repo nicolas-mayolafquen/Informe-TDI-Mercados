@@ -41,3 +41,7 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# --- Revisión de fuentes: respaldo local y archivos temporales del script ---
+data/fuentes/*.respaldo.xlsx
+data/fuentes/*.tmp

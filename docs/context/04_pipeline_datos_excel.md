@@ -121,3 +121,27 @@ Igual que en B, las fichas vacías no entran en los conteos. Toda figura indica 
 | `fig_matriz_calor_grupo2_slide` | La misma matriz dibujada a tamaño de lámina (13,8 × 5,7 cm), para que el texto de las celdas se lea al proyectar. |
 | `fig_distribucion_categorias_regional` | Dos paneles con escala común (unidades con ficha): categoría mayorista y apertura minorista. |
 | `fig_comparacion_global_categorias` | Participación porcentual por categoría mayorista: Grupo 2 frente al resto de los grupos con fichas, con el tamaño de muestra en la leyenda. |
+
+### D. `scripts/fuentes_revision.py` (implementado 09-12-2026)
+Revisa, clasifica y formatea las fuentes de las fichas según el criterio de `01_metodologia_y_taxonomia.md` §5. El Excel del curso se descarga cada cierto tiempo y sobrescribe `data/raw/`, así que el trabajo vive aparte, en `data/fuentes/`:
+
+| Archivo | Quién lo escribe | Contenido |
+|---|---|---|
+| `fuentes_revision.xlsx` | El script (columnas grises) y quien revisa (columnas amarillas) | Una fila por fuente distinta: URL, dónde se usa (`ficha.ítem` y celda), verificación automática, título, y autor, fecha y nivel propuestos. Las columnas manuales corrigen esas propuestas y permiten marcar `Revisado`, corregir la URL, quitar la fuente de ítems o agregarla a otros. |
+| `fuentes_para_maestro.xlsx` | Solo el script; no se edita | Hoja `Grupo 2` con las celdas «Fuente o enlace» ya formateadas y ordenadas, **en las mismas coordenadas del maestro**; hoja `Estado` con el rango que hay que copiar por ficha, las fuentes revisadas y las celdas que difieren del maestro actual. |
+
+Subcomandos:
+- `python scripts/fuentes_revision.py actualizar [--iso AF BD PK] [--sin-red] [--refrescar]` (o `make fuentes-revision`).
+  - Sincroniza la planilla con `data/processed/grupo2_fichas.json`: agrega las fuentes nuevas y recalcula los usos.
+  - Consulta solo las URL que nunca se consultaron, salvo con `--refrescar`.
+  - El autor y el nivel propuestos salen de la tabla `REGLAS` del script y se recalculan siempre.
+  - Una URL del maestro que coincide con la `URL corregida` de una fila se trata como la misma fuente.
+  - Nunca modifica las columnas manuales. Antes de escribir deja un respaldo (`fuentes_revision.respaldo.xlsx`, no versionado) y verifica que lo manual sobreviva; si no, restaura el respaldo.
+- `python scripts/fuentes_revision.py celdas [--iso AF BD PK]` (o `make fuentes`).
+  - Arma cada celda con las fuentes del ítem en el maestro, más las de «Agregar a» y menos las de «Quitar de».
+  - Elimina duplicados, usa la URL corregida cuando existe y ordena por nivel y fecha.
+  - Las líneas sin URL que ya estaban en la celda se conservan al final.
+
+Las fuentes sin revisar usan los valores propuestos; la hoja `Estado` indica cuándo una ficha está lista para pegar. Se pega en el Excel del curso con *Pegado especial → Valores*. Al volver a descargar el Excel: `make data` y luego `make fuentes-revision`.
+
+Ambos archivos se guardan con fechas internas fijas: la misma entrada produce el mismo archivo. El formato nuevo pasa por `extract_excel.py` sin cambios, porque la regex de URL se detiene en el espacio antes de `—`. Además, se comprobó que el anexo compila con el formato nuevo (0 cuadros sobrellenos).

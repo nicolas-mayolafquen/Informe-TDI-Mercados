@@ -11,7 +11,7 @@ GLOBAL  := data/processed/global_grupos_resumen.json
 TABLAS  := report/generated/fichas_grupo2.tex
 FIGURAS := assets/figures/fig_matriz_calor_grupo2.pdf
 
-.PHONY: all data tables figures report slides clean
+.PHONY: all data tables figures report slides fuentes-revision fuentes clean
 
 all: tables figures report slides
 
@@ -39,6 +39,15 @@ report: tables figures
 
 slides: tables figures
 	cd presentation && latexmk -g -pdf -interaction=nonstopmode main_beamer.tex
+
+## 5. Revisión de fuentes (data/fuentes/; docs/context/04 §2.D)
+# Sincroniza la planilla de revisión con el Excel y consulta las URL nuevas (usa la red).
+fuentes-revision: $(JSON)
+	$(PYTHON) scripts/fuentes_revision.py actualizar
+
+# Celdas «Fuente o enlace» formateadas, para pegar en el Excel del curso (sin red).
+fuentes: $(JSON)
+	$(PYTHON) scripts/fuentes_revision.py celdas
 
 clean:
 	cd report && latexmk -c main.tex

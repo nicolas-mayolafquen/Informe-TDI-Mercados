@@ -1,6 +1,6 @@
 # Fichas del Grupo 2 — India y Asia Meridional
 
-> Generado por `scripts/extract_excel.py` desde `data/raw/Fichas_TI_EL7018_consolidado.xlsx` (SHA-256 `dcf1adc79bfe`) el 2026-12-08 13:43.
+> Generado por `scripts/extract_excel.py` desde `data/raw/Fichas_TI_EL7018_consolidado.xlsx` (SHA-256 `ddef54af09fa`) el 2026-12-10 22:41.
 > No editar a mano: los cambios se hacen en el Excel y se vuelve a ejecutar el script.
 > Fecha de corte de la clasificación: 2026-11.
 
@@ -8,16 +8,21 @@
 |---|---|---|---|---|---|
 | G2-AF-1 | Afganistán | AF | Sistema Eléctrico Nacional de Afganistán (operado por Da Afghanistan Breshna Sherkat - DABS) | completa | 34 |
 | G2-BD-1 | Bangladés | BD | Sistema Eléctrico Nacional Interconectado de Bangladés (National Grid) | completa | 32 |
-| G2-BT-1 | Bután | BT | — | vacía | 0 |
+| G2-BT-1 | Bután | BT | — | parcial | 0 |
 | G2-IN-1 | India | IN | — | parcial | 23 |
-| G2-MV-1 | Maldivas | MV | — | vacía | 0 |
-| G2-NP-1 | Nepal | NP | — | vacía | 0 |
+| G2-NP-1 | Nepal | NP | Sistema eléctrico integrado de Nepal (INPS), operado por NEA | parcial | 9 |
 | G2-PK-1 | Pakistán | PK | Sistema Nacional Interconectado (Red Nacional NGC / ISMO / CPPA-G — 11 XWDISCOs) | completa | 33 |
 | G2-PK-2 | Pakistán | PK | Sistema Eléctrico de K-Electric Limited (Concesión de Karachi y áreas adyacentes) | completa | 18 |
 | G2-PK-3 | Pakistán | PK | Sistema Eléctrico de Azad Jammu y Cachemira (AJK Electricity Department - AJKED / AJK PDO) | completa | 16 |
 | G2-PK-4 | Pakistán | PK | Sistemas Eléctricos Aislados de Gilgit-Baltistán (WPD GB y concesión PPP NPAK Energy en Hunza) | completa | 10 |
-| G2-LK-1 | Sri Lanka | LK | LKA-1 · Sistema interconectado nacional (red principal operada por el NSO) | completa | 26 |
-| G2-LK-2 | Sri Lanka | LK | LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu | completa | 16 |
+| G2-LK-1 | Sri Lanka | LK | LKA-1 · Sistema interconectado nacional (red principal operada por el NSO) | completa | 41 |
+| G2-LK-2 | Sri Lanka | LK | LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu | completa | 32 |
+| G2-MV-1 | Maldivas | MV | Red interconectada del Gran Malé (Malé – Hulhumalé – Hulhulé / aeropuerto Velana) | completa | 43 |
+| G2-MV-2 | Maldivas | MV | Redes insulares aisladas atendidas por STELCO sin IPP en operación confirmada (incluidas las ex-FENAKA) | completa | 44 |
+| G2-MV-3 | Maldivas | MV | Red insular de B. Eydhafushi (STELCO con IPP solar Mega First en operación) | completa | 30 |
+| G2-MV-4 | Maldivas | MV | Red insular de R. Dhuvaafaru (MWSC — modelo de servicios integrados) | completa | 25 |
+| G2-MV-5 | Maldivas | MV | Red insular de ADh. Maamigili (Villa Hakatha Pvt Ltd — servicio público privado) | completa | 20 |
+| G2-MV-6 | Maldivas | MV | Resorts turísticos privados con autogeneración propia | completa | 23 |
 
 ---
 
@@ -355,9 +360,111 @@
 - **Hoja / celda ancla:** Grupo 2 / A51 (bloque «Bután»)
 - **País (Excel):** — · **Código (Excel):** — · **ISO alfa-2:** BT
 - **Alcance geográfico:** —
-- **Estado:** vacía
+- **Estado:** parcial
 
-**Ficha sin completar en el Excel:** las 13 filas de Respuesta, Detalle y Fuente están vacías.
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Separación de actividades
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** (vacía)
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** (vacía)
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** (vacía)
+
+**Detalle o fundamento:** (vacío)
+
+**Fuentes:** (vacío)
 
 ---
 
@@ -503,31 +610,139 @@
 
 ---
 
-## G2-MV-1 · Maldivas — (sin nombre de sistema)
+## G2-NP-1 · Nepal — Sistema eléctrico integrado de Nepal (INPS), operado por NEA
 
-- **Hoja / celda ancla:** Grupo 2 / A95 (bloque «Maldivas»)
-- **País (Excel):** — · **Código (Excel):** — · **ISO alfa-2:** MV
-- **Alcance geográfico:** —
-- **Estado:** vacía
+- **Hoja / celda ancla:** Grupo 2 / A96 (bloque «Nepal»)
+- **País (Excel):** Nepal · **Código (Excel):** NP · **ISO alfa-2:** NP
+- **Alcance geográfico:** Nacional (7 provincias), interconectado con India
+- **Estado:** parcial
 
-**Ficha sin completar en el Excel:** las 13 filas de Respuesta, Detalle y Fuente están vacías.
+### 1. Integración de actividades — _Estructura institucional_
 
----
+**Respuesta:** Integración vertical
 
-## G2-NP-1 · Nepal — (sin nombre de sistema)
+**Detalle o fundamento:** NEA genera, transmite, distribuye y opera el sistema; su separación en tres empresas, anunciada en el presupuesto 2026/27, aún no opera.
 
-- **Hoja / celda ancla:** Grupo 2 / A117 (bloque «Nepal»)
-- **País (Excel):** — · **Código (Excel):** — · **ISO alfa-2:** NP
-- **Alcance geográfico:** —
-- **Estado:** vacía
+**Fuentes:**
+- <https://www.nea.org.np>
+- <https://risingnepaldaily.com/news/81091>
 
-**Ficha sin completar en el Excel:** las 13 filas de Respuesta, Detalle y Fuente están vacías.
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Mixta
+
+**Detalle o fundamento:** NEA es estatal; los IPP privados aportaron 10.825 de los 18.624 GWh (~58 %) disponibles en 2025/26.
+
+**Fuentes:**
+- <https://myrepublica.nagariknetwork.com/news/nea-spends-rs-6768-billion-on-electricity-from-private-producers-in-a-year-49-83.html>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No hay mercado mayorista doméstico: NEA compra a los IPP mediante PPA como comprador único.
+
+**Fuentes:**
+- <https://www.nea.org.np>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Empresa integrada con IPP
+
+**Detalle o fundamento:** NEA, integrada, es la única compradora legal de los IPP; el acceso abierto de 2026 aún no cambia la estructura.
+
+**Fuentes:**
+- <https://www.nea.org.np>
+- <https://pioneerlaw.com/resource/brief-on-open-access-directives-2026-2082/>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El Departamento de Operación del Sistema de NEA programa todas las centrales.
+
+**Fuentes:**
+- <https://pioneerlaw.com/resource/brief-on-open-access-directives-2026-2082/>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** PPA de largo plazo con IPP
+
+**Detalle o fundamento:** NEA firma PPA con tarifas publicadas (take-or-pay o take-and-pay), que cubren precio y volumen del IPP; no hay derivados.
+
+**Fuentes:**
+- <https://www.nea.org.np>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** Sin mercado mayorista doméstico ni formación de precios.
+
+**Fuentes:**
+- <https://www.nea.org.np>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** NEA abastece a todos los clientes; el acceso abierto de 2026 (consumidores de 5 MW o más) depende de normas complementarias pendientes.
+
+**Fuentes:**
+- <https://pioneerlaw.com/resource/brief-on-open-access-directives-2026-2082/>
+- <https://en.himalpress.com/erc-sets-wheeling-charge-private-sector-gets-access-to-national-grid/>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** Sin comercializadores domésticos; el comercio transfronterizo lo hacen NEA y su filial Nepal Power Trading Company.
+
+**Fuentes:**
+- <https://www.spotlightnepal.com/2025/09/01/towards-trade-and-transition-power-trading-under-private-sectors-energy-in-nepal/>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** (Inferido) Sin figura de agregador en el marco regulatorio.
+
+**Fuente (sin URL):** Sin fuente específica: inferido del marco de la ERC
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** (vacía) ⚠ fuera de lista
+
+**Detalle o fundamento:** No hay mercado regional formal; vende excedentes en los mercados diario y en tiempo real de IEX (India) y exporta 40 MW a Bangladesh por un acuerdo tripartito.
+
+**Fuentes:**
+- <https://kathmandupost.com/national/2026/06/14/additional-20-mw-electricity-export-to-bangladesh-blocked-as-india-withholds-approval>
+- <https://www.cercind.gov.in/2019/regulation/SOR_CBTE_Regulations_2019.pdf>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Empresa integrada con IPP, en transición a separación y acceso abierto
+
+**Detalle o fundamento:** NEA (1985) integró el sector; la Electricity Act 1992 abrió la generación a IPP y la ERC se creó en 2017. La separación de NEA y el acceso abierto de 2026 siguen en implementación.
+
+**Fuentes:**
+- <https://pioneerlaw.com/resource/brief-on-open-access-directives-2026-2082/>
+- <https://risingnepaldaily.com/news/81091>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Más IPP y exportación, con la reforma legal pendiente
+
+**Detalle o fundamento:** Tendencias: crecen los IPP y las exportaciones a India y Bangladesh. Barreras: nueva Ley de Electricidad pendiente y déficit invernal. Oportunidad: acuerdo con India por 10 GW en diez años.
+
+**Fuentes:**
+- <https://www.spotlightnepal.com/2026/05/09/nepalindia-power-trade-agreement-no-need-for-parliamentary-ratification/>
 
 ---
 
 ## G2-PK-1 · Pakistán — Sistema Nacional Interconectado (Red Nacional NGC / ISMO / CPPA-G — 11 XWDISCOs)
 
-- **Hoja / celda ancla:** Grupo 2 / A139 (bloque «Pakistán»)
+- **Hoja / celda ancla:** Grupo 2 / A118 (bloque «Pakistán»)
 - **País (Excel):** Pakistán · **Código (Excel):** PK · **ISO alfa-2:** PK
 - **Alcance geográfico:** Cuatro provincias (Punjab, Sindh —salvo el área de K-Electric—, Khyber Pakhtunkhwa y Baluchistán) e Islamabad (ICT), atendidos por las 11 distribuidoras estatales ex-WAPDA (IESCO, LESCO, FESCO, GEPCO, MEPCO, PESCO, HESCO, QESCO, SEPCO, TESCO y HAZECO), más enclaves privados licenciados bajo Ley NEPRA (p. ej., DESCO en DHA City Karachi desde oct. 2026). Incluye: (i) la franja de Makrán/Gwadar (regulada por NEPRA bajo QESCO y tarifa uniforme, aunque físicamente dependiente de enlaces de 132 kV desde Irán); y (ii) las grandes hidroeléctricas federales/IPPs emplazadas geográficamente en AJK y Gilgit-Baltistán (p. ej., Mangla, Neelum-Jhelum, Patrind, Karot y futura Diamer Basha) porque evacuan a la Red Nacional vía CPPA-G. Excluye K-Electric (Ficha 2), el suministro local de AJK (Ficha 3) y las redes aisladas de Gilgit-Baltistán (Ficha 4).
 - **Estado:** completa
@@ -648,7 +863,7 @@
 
 **Respuesta:** No
 
-**Detalle o fundamento:** No participa en bolsas ni mercados regionales/supranacionales (ajeno a CBET indio y BBIN; único miembro de SAARC que no ha ratificado el Acuerdo Marco 2014). Sus únicos intercambios vigentes son importaciones físicas bilaterales intergubernamentales desde Irán hacia Makrán/Gwadar vía dos líneas de 132 kV (200 MW nominales; ~0,5 TWh en FY25). CASA-1000 (desde Kirguistán/Tayikistán vía Afganistán) sigue en obra (puesta en servicio prevista 2027–2028).
+**Detalle o fundamento:** No participa en bolsas ni mercados regionales/supranacionales (ajeno a CBET indio y BBIN; único miembro de SAARC que no ha ratificado el Acuerdo Marco 2014). Sus únicos intercambios vigentes son importaciones físicas bilaterales intergubernamentales desde Irán hacia Makrán/Gwadar vía dos líneas de 132 kV (200 MW nominales; ~0,5 TWh en FY25). CASA-1000 (desde Kirguistán/Tayikistán vía Afganistán) sigue en obra (puesta en servicio prevista 2027).
 
 **Fuentes:**
 - <https://www.saarcenergy.org/wp-content/uploads/2020/09/ADB-PwC_Roadmap-on-implementation-of-SAARC-Framework-Agreement.pdf>
@@ -669,7 +884,7 @@
 
 ### 13. Tendencias, barreras y oportunidades — _Análisis_
 
-**Respuesta:** Deserción solar masiva frente a pagos fijos rígidos y deuda circular; oportunidad en CTBCM, BESS y reforma de DISCOs.
+**Respuesta:** Deserción solar masiva frente a pagos fijos rígidos y deuda circular; oportunidad en CTBCM, BESS, reforma de DISCOs e interconexión CASA-1000.
 
 **Detalle o fundamento:** Tendencias: solarización ciudadana (~38 GW y ~51 TWh estimados en FY25: 6,8 GW net metering + ~31 GW BTM/off-grid) que desplaza ventas de red (-11% FY22–FY25) y despliegue inicial de BESS (mandato 10% y proyectos ADB). Barreras: (i) Económicas: sobrecarga de pagos fijos CPP (61%), pérdidas T&D de XWDISCOs en 17,55% (Rs 265B; cobranza 96,6%, QESCO 38,7%) y rebote de deuda circular hacia Rs 1,7–1,84T en 2026; (ii) Técnicas: congestión Norte–Sur, opacidad de ~31 GW BTM y retrasos mega-hidro (Dasu, Neelum-Jhelum); (iii) Regulatorias: cupo acotado (800 MW), altos stranded costs y litigios por net billing. Oportunidades: escalar CTBCM, privatizar/concesionar DISCOs (IESCO/FESCO/GEPCO), desplegar SCADA-III/AMI/BESS y sustituir RLNG importado con renovables e hidro doméstico (~60 GW potenciales).
 
@@ -682,7 +897,7 @@
 
 ## G2-PK-2 · Pakistán — Sistema Eléctrico de K-Electric Limited (Concesión de Karachi y áreas adyacentes)
 
-- **Hoja / celda ancla:** Grupo 2 / H139 (bloque «Pakistán — Ficha 2 (K-Electric)»)
+- **Hoja / celda ancla:** Grupo 2 / H118 (bloque «Pakistán — Ficha 2 (K-Electric)»)
 - **País (Excel):** Pakistán · **Código (Excel):** PK · **ISO alfa-2:** PK
 - **Alcance geográfico:** Área metropolitana de Karachi y zonas colindantes de Sindh y Baluchistán (incl. Dhabeji, Winder y Bela) bajo las licencias territoriales de K-Electric Limited (KE). Se excluye desde el 1 oct. 2026 DHA City Karachi (transferido a DESCO, Ficha 1). Aunque KE opera sincronizada con la Red Nacional (enlace ampliado a 2.000 MW en jul. 2025), se caracteriza aparte por ser la única utility privada verticalmente integrada del país, regirse por MYTs propios y cursar una transición específica de 2 años para ceder su despacho a ISMO.
 - **Estado:** completa
@@ -833,7 +1048,7 @@
 
 ## G2-PK-3 · Pakistán — Sistema Eléctrico de Azad Jammu y Cachemira (AJK Electricity Department - AJKED / AJK PDO)
 
-- **Hoja / celda ancla:** Grupo 2 / O139 (bloque «Ficha 3 (AJK)»)
+- **Hoja / celda ancla:** Grupo 2 / O118 (bloque «Ficha 3 (AJK)»)
 - **País (Excel):** Pakistán · **Código (Excel):** PK · **ISO alfa-2:** PK
 - **Alcance geográfico:** Todo el territorio de Azad Jammu y Cachemira (13.297 km², ~4,36 millones de habitantes y 804.961 consumidores a abr. 2025; regiones de Muzaffarabad y Mirpur). Sincronizado físicamente con la Red Nacional pakistaní (recibe suministro en bloque de IESCO, PESCO y GEPCO en 132/33 kV para cubrir una demanda pico de ~400 MW, más ~79 MW hidroeléctricos locales de AJK PDO). Se excluyen las grandes hidroeléctricas federales/IPPs emplazadas en AJK (>2.360 MW: Mangla, Neelum-Jhelum, Patrind, Karot) porque inyectan a la Red Nacional (Ficha 1). Se separa por operar como jurisdicción autónoma de GoAJK fuera de NEPRA y del CTBCM.
 - **Estado:** completa
@@ -982,7 +1197,7 @@
 
 ## G2-PK-4 · Pakistán — Sistemas Eléctricos Aislados de Gilgit-Baltistán (WPD GB y concesión PPP NPAK Energy en Hunza)
 
-- **Hoja / celda ancla:** Grupo 2 / V139 (bloque «Ficha 4»)
+- **Hoja / celda ancla:** Grupo 2 / V118 (bloque «Ficha 4»)
 - **País (Excel):** Pakistán · **Código (Excel):** PK · **ISO alfa-2:** PK
 - **Alcance geográfico:** Redes distritales, microrredes y centrales de valles en Gilgit, Skardu, Ghizer, Ghanche, Astore, Diamer, Hunza, Nagar, Shigar y Kharmang, físicamente aisladas de la Red Nacional y fuera de NPCC/ISMO y NEPRA. Supuesto de agrupación (fragmentación homogénea): se consolidan en una sola ficha porque comparten el monopolio vertical departamental de WPD GB fuera de NEPRA/CTBCM, documentando expresamente la excepción PPP integrada a 30 años de NPAK Energy (AKFED/IPS) en Hunza Central y Baja (nov. 2020). Se excluyen megacentrales federales WAPDA que evacuarán a la Red Nacional (p. ej., Diamer Basha, 4.500 MW, prevista oct. 2030).
 - **Estado:** completa
@@ -1117,7 +1332,7 @@
 
 **Respuesta:** Déficit invernal crónico e ineficiencia administrativa contrastan con un inmenso potencial hidroeléctrico y la innovación híbrida solar-BESS/PPP.
 
-**Detalle o fundamento:** Tendencias: hibridación solar FV + BESS contra la caída invernal de caudales (Hunza y planes de 100 MW solares), financiamiento verde (UE/AFD/AKF/Green Sukuk) y modernización puntual de redes (cable ABC, medidores inteligentes). Barreras: estacionalidad glaciar extrema (déficit invernal ~362 MW, cortes 18–20 h/día), aislamiento físico, tarifas bajo costo dependientes de ADP/PSDP, falta de regulador tipo NEPRA y retrasos/irregularidades auditadas (AGP 2025–26). Oportunidades: enorme potencial hidroeléctrico, creación de regulador territorial, escalar el modelo PPP de Hunza y futura interconexión con la Red Nacional en sinergia con Diamer Basha.
+**Detalle o fundamento:** Tendencias: hibridación solar FV + BESS contra la caída invernal de caudales (Hunza y planes de 100 MW solares), financiamiento verde (UE/AFD/AKF/Green Sukuk) y modernización puntual de redes (cable ABC, medidores inteligentes). Barreras: estacionalidad glaciar extrema (déficit invernal ~362 MW, cortes 19–20 h/día), aislamiento físico, tarifas bajo costo dependientes de ADP/PSDP, falta de regulador tipo NEPRA y retrasos/irregularidades auditadas (AGP 2025–26). Oportunidades: enorme potencial hidroeléctrico, creación de regulador territorial, escalar el modelo PPP de Hunza y futura interconexión con la Red Nacional en sinergia con Diamer Basha.
 
 **Fuentes:**
 - <https://agp.gov.pk/SiteImage/Policy/Audit%20Report%202025-26.pdf>
@@ -1128,7 +1343,7 @@
 
 ## G2-LK-1 · Sri Lanka — LKA-1 · Sistema interconectado nacional (red principal operada por el NSO)
 
-- **Hoja / celda ancla:** Grupo 2 / A161 (bloque «Sri Lanka»)
+- **Hoja / celda ancla:** Grupo 2 / A140 (bloque «Sri Lanka»)
 - **País (Excel):** SRI LANKA · **Código (Excel):** LK · **ISO alfa-2:** LK
 - **Alcance geográfico:** Isla principal de Sri Lanka, incluida la península de Jaffna conectada a la red; áreas de distribución de Electricity Distribution Lanka (EDL, cuatro regiones ex CEB) y de Lanka Electricity Company (LECO).
 - **Estado:** completa
@@ -1137,385 +1352,1778 @@
 
 **Respuesta:** Separación de actividades
 
-**Detalle o fundamento:** Desde el 09-03-2026 la cadena está repartida en sociedades distintas, sucesoras del CEB: Electricity Generation Lanka (EGL) genera; National Transmission Network Service Provider (NTNSP) es dueña de la red de transmisión; National System Operator (NSO) opera el sistema, compra y vende en bloque y planifica; Electricity Distribution Lanka (EDL) distribuye y suministra en las cuatro regiones ex CEB, y LECO sigue como distribuidora aparte. La PUCSL las registra como licenciatarias distintas (EGL, NTNSP, NSO y las distribuidoras DL1 a DL4 de EDL y DL5 de LECO). La venta al cliente final sigue unida a la distribución: la ley licencia la actividad conjunta de «distribuir y suministrar» (Ley 36/2024, art. 19) y no existe licencia minorista separada. Entre 2009 y el 08-03-2026, el CEB tenía licencias separadas pero era una sola empresa integrada; LECO era la única distribuidora distinta (ADB, 2015). A diferencia de LKA-2, aquí la separación es física y comercial: hay red de transmisión y el NSO despacha toda la cartera.
+**Detalle o fundamento:** Se clasifica como 'Separación de actividades' porque desde el 09-03-2026 (fecha designada bajo la Ley 36/2024 y su Enmienda 14/2025) el antiguo monopolio estatal CEB dejó de operar y sus funciones se dividieron legal y corporativamente en sociedades distintas según el Preliminary Transfer Plan: EGL en generación estatal (junto a productores privados), NTNSP en transmisión de alta tensión, NSO en operación del sistema y compra-venta en bloque, y EDL en distribución y suministro minorista (con LECO como filial en su franquicia costera). Aunque distribución y venta minorista siguen unidas mientras no exista apertura minorista, y la subdivisión horizontal adicional queda pendiente para el Final Transfer Plan, hoy cada eslabón principal cuenta con un operador propio y reglas comerciales explícitas entre sí (a diferencia de LK-2).
 
 **Fuentes:**
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.adaderana.lk/news.php?nid=119463>
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://www.adb.org/documents/assessment-power-sector-reforms-sri-lanka>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://cdn.cse.lk/cmt/announcement_portal_prod/20260309_46827837736369931.pdf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://www.elibrary.imf.org/downloadpdf/view/journals/002/2026/111/article-A003-en.pdf>
+- <https://advocata.org/research/powering-forward-why-unbundling-the-ceb-is-critical-for-sri-lankas-energy-future/>
 
 ### 2. Estructura de propiedad — _Estructura institucional_
 
 **Respuesta:** Mixta
 
-**Detalle o fundamento:** Generación: mixta. En 2025, el CEB (hoy EGL) tenía 3.261 MW en 28 centrales y las IPP 1.554 MW en 389 centrales. Las IPP se reparten en 582 MW térmicas a petróleo (2 centrales), 437 MW minihidro, 307 MW solar, 163 MW eólica y 64 MW de otras ERNC. Las IPP produjeron el 27,2% de la generación neta y los techos solares de clientes, el 9,4% (CEB, 2026).  Transmisión y operación: 100% estatales por ley (Ley 14/2025, art. 20(3)). El Anexo I asigna al Secretario del Tesoro el 100% de las acciones de las sucesoras de generación, transmisión y distribución. Distribución y comercialización: públicas. EDL es 100% estatal. LECO tenía en 2019 al CEB con 54,84%, al Tesoro con 43,56%, a la Urban Development Authority con 0,79% y a autoridades locales con 0,81% (Ministerio, 2019; dato posiblemente desactualizado). El plan de traspaso transfirió a EDL la participación del CEB en LECO (Gaceta, 10-03-2026, cl. 6.5(iii)).
+**Detalle o fundamento:** Se clasifica como 'Mixta' porque coexisten propiedad pública y privada a lo largo de la cadena de valor. Por mandato legal de la Enmienda 14/2025, la transmisión (NTNSP) y la operación del sistema con compra-venta en bloque (NSO) están reservadas exclusivamente a sociedades estatales, y la distribución también es íntegramente pública a través de EDL y LECO (propiedad estatal y municipal). En cambio, en generación coexisten la generadora estatal EGL con numerosos productores independientes privados de energía renovable (mini-hidro, eólica, solar y biomasa), techos solares de clientes y centrales térmicas pertenecientes a LTL Holdings (empresa de capital mixto entre el Estado y sus empleados). Esta participación privada estructural en generación impide clasificar el sistema como estrictamente público, diferenciándolo de LK-2.
 
 **Fuentes:**
-- <https://www.ceb.lk/front_img/img_reports/1783569007SD-2025-Finalized-(Web-Edition).pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://energymin.gov.lk/wp-content/uploads/2023/06/03-Performance-2019_E2.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://cdn.cse.lk/cmt/announcement_portal_prod/20260309_46827837736369931.pdf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 - <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://www.parliament.lk/uploads/documents/paperspresented/1720521475057956.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/documents/paperspresented/1720521475057956.pdf>
+- <https://ltl.lk/wp-content/uploads/2024/09/LTL_Teaser_09-September-2024.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://ltl.lk/wp-content/uploads/2024/09/LTL_Teaser_09-September-2024.pdf>
 
 ### 3. Existencia del mercado — _Mercado mayorista_
 
 **Respuesta:** No
 
-**Detalle o fundamento:** No hay mercado mayorista en operación al 19-11-2026. La Ley 36/2024 crea un Wholesale Electricity Market competitivo, pero su vigencia exige una orden ministerial publicada en la Gaceta y reglamentos previos (art. 30). La Ley 14/2025 lo redefine como National Electricity Market, con cuatro segmentos: spot diario e intradiario para las necesidades del NSO, contratos de largo plazo entre generadoras y distribuidoras, servicios complementarios y mercado minorista. Además, ordena al NSO formular los modelos de mercado «a más tardar tres años desde la fecha designada» (art. 19). La fecha designada es el 09-03-2026: el plan de traspaso se publicó en la Gaceta del 10-03-2026 y dice publicarse «el día inmediatamente siguiente a la fecha designada» (Gaceta, 10-03-2026). El plazo vence, por tanto, en marzo de 2029. Mientras tanto, todas las transacciones mayoristas se canalizan administrativamente mediante la unidad de Bulk Supply Operations Business (BSOB) operada por NSO en calidad de Comprador Único (Single Buyer), que adquiere energía de EGL e IPP/SPP bajo acuerdos regulados y vende en bloque a EDL y LECO a la tarifa mayorista regulada aprobada que cada trimestre la PUCSL fija administrativamente los pagos por capacidad y energía a los generadores y la tarifa en bloque a cada distribuidora (PUCSL, 2026).
+**Detalle o fundamento:** No existe un mercado mayorista competitivo en operación al 10-12-2026, ya que no operan bolsa de energía, pool spot por ofertas ni transacciones bilaterales abiertas entre generadores y distribuidoras. Aunque la Ley 36/2024 (enmendada en 2025) crea jurídicamente el futuro 'National Electricity Market', otorga al NSO un plazo hasta marzo de 2029 para diseñar sus modelos y requiere una orden ministerial posterior para iniciarlo. Tanto la Política Nacional de Electricidad 2026 como las declaraciones de la PUCSL ante el Parlamento en diciembre de 2026 confirman que el comercio sigue operando bajo un esquema regulado de comprador único.
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://adaderana.lk/news/119329/gazette-issued-to-restructure-ceb-from-march-9-establish-successor-companies>
-- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 
 ### 4. Categoría mayorista — _Mercado mayorista_
 
 **Respuesta:** Separación de actividades con IPP o licitaciones
 
-**Detalle o fundamento:** Rasgo que sustenta la selección: con actividades separadas, el NSO compra la energía de EGL y de las IPP y la revende a las distribuidoras, sin competencia mayorista (Ley 36/2024, art. 10(4)(d)). A las IPP les compra con PPA; las centrales de EGL todavía operan sin PPA, que están en etapa de finalización, y cobran los pagos que aprueba la PUCSL (PUCSL, 10-11-2026). La PUCSL define al comprador único como una función del negocio de suministro en bloque y operaciones del NSO (PUCSL, 2026). El NSO cumple función de COMPRADOR ÚNICO. Canales de compra: licitación para centrales sobre un umbral (art. 11); contratos estandarizados con tarifa feed-in para ERNC de hasta 10 MW por sitio; y compras de emergencia sin licitación por hasta un año (Ley 14/2025, art. 11). No corresponde «Pool obligatorio basado en costos auditados»: hay despacho económico, pero no un mecanismo de liquidación con precio de sistema; cada generador cobra según su contrato o tarifa aprobada. Antes del 09-03-2026, el caso correspondía a «Empresa integrada con IPP», con el CEB como comprador único interno. La IFC (2021) clasificaba entonces a Sri Lanka como «empresa verticalmente integrada (estatal)». No se pudo leer la clasificación vigente de la base del Banco Mundial (tablero en Power BI).
+**Detalle o fundamento:** Corresponde 'Separación de actividades con IPP o licitaciones' porque existen sociedades separadas para generación, transmisión, operación y distribución, pero la adquisición de energía se canaliza sin competencia mayorista de corto plazo. En la práctica, el NSO actúa como Comprador Único: adquiere regularmente la energía de EGL y de los productores independientes privados mediante contratos de largo plazo (PPA y SPPA) y procesos competitivos exigidos por la ley enmendada, para luego revenderla en bloque a EDL y LECO a tarifas mayoristas reguladas por la PUCSL. Se descartan 'Empresa integrada con IPP' (ya no existe una empresa verticalmente integrada) y las categorías de pool (no hay liquidación de mercado).
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://english.newsfirst.lk/2026/3/9/end-of-a-50-year-era-ceb-dissolved-power-sector-split-into-six-companies>
-- <https://www.worldbank.org/content/dam/Documents/Power-Market-Database-Country-Snapshot.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 
 ### 5. Tipo de despacho — _Mercado mayorista_
 
 **Respuesta:** Despacho centralizado
 
-**Detalle o fundamento:** El NSO opera el centro de control del sistema y hace la programación y el despacho óptimos «en los términos más económicos» (Ley 36/2024, art. 10(2)(a) y (d)(ii)). La Ley 14/2025 lo redefine como despacho económico con restricciones de seguridad (arts. 9 y 21), y la Política Nacional de Electricidad de 2026 asigna esa función al NSO (Gaceta 2478/42, 2026; Daily FT, 01-01-2026). Cada trimestre la PUCSL aprueba el pronóstico de despacho que presenta el NSO; el del 3T-2026 se presentó el 15-06-2026 (PUCSL, 2026). Los generadores no se autoprograman. Las ERNC y los techos solares operan como generación prioritaria, pero la PUCSL documenta recortes de ERNC «must-run», algunos sin restricciones operativas claras, y desconexiones de inversores por sobretensión (PUCSL, 2025).
+**Detalle o fundamento:** El despacho es centralizado porque el NSO decide desde el National System Control Centre la programación, el compromiso de unidades y el despacho en tiempo real de todo el parque conectado a la red nacional. La Enmienda 14/2025 fijó el criterio de despacho económico con restricciones de seguridad y la Política 2026 ordena aplicar un orden de mérito transparente sujeto a la estabilidad del sistema. Los generadores no se autoprograman; las energías renovables variables inyectan según disponibilidad bajo supervisión central del NSO.
 
 **Fuentes:**
-- <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
 - <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
-- <https://www.ft.lk/front-page/Govt-unveils-National-Electricity-Policy-in-push-for-cost-reflective-tariffs-reforms/44-786356>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/03/Analysis-on-Rooftop-Solar-Integration-Industry-Growth-in-Sri-Lanka.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://energymin.gov.lk/wp-content/uploads/2026/03/Annex-4-Paper-Ad_REMS.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://energymin.gov.lk/wp-content/uploads/2026/03/Annex-4-Paper-Ad_REMS.pdf>
 
 ### 6. Instrumentos de cobertura — _Mercado mayorista_
 
-**Respuesta:** PPA con IPP, contratos estandarizados con tarifa feed-in, licitaciones y acuerdos de almacenamiento; sin derivados financieros
+**Respuesta:** Contratos PPA de largo plazo (capacidad y energía) con IPP térmicos; contratos estandarizados (SPPA) con renovables; licitaciones competitivas de generación y almacenamiento; y ajuste tarifario trimestral regulado (BST/BSTA). No se utilizan derivados financieros.
 
-**Detalle o fundamento:** (1) PPA de largo plazo entre el comprador único y cada IPP. Las centrales de EGL todavía no tienen PPA firmado: el borrador de Lakvijaya está en revisión de la PUCSL (PUCSL, 10-11-2026). Para la generación térmica, la PUCSL aprueba cada trimestre pagos por capacidad y por energía (cuadros 10 y 12 de la decisión 3T-2026). El pago por capacidad cubre al generador del riesgo de volumen, y el costo del combustible se traslada a la tarifa. (2) Contratos estandarizados para ERNC de hasta 10 MW por sitio, con tarifa feed-in que la PUCSL actualiza cada seis meses (Ley 36/2024, art. 29(3)(a)). Cubren al productor del riesgo de precio. Por ejemplo, la revisión vigente del 25-08-2026 al 24-02-2027 paga a los techos solares sin baterías entre Rs 23,11/kWh (hasta 10 kW) y Rs 15,81/kWh (más de 250 kW), y a los techos con baterías de 250 a 1.000 kW, Rs 45,53/kWh durante 15 años. (3) Licitaciones como mecanismo de adjudicación. En julio de 2026 el NSO llamó a licitación internacional por 250 MW/1.000 MWh de baterías en 25 subestaciones, bajo modalidad construir-poseer-operar, con un acuerdo de almacenamiento de 15 años con el NSO; las ofertas cerraban el 14-08-2026. Además, para el 4T-2026 la PUCSL aprobó MLKR 703 de costo de capacidad para baterías de la licitación «10 MW x 16», con unos 169 MW esperados en diciembre (PUCSL, 10-11-2026). (4) Compras de emergencia sin licitación por hasta un año, salvo aprobación del Gabinete. (5) Contratos con prosumidores: net metering (2008), net accounting y net plus (2016) y net plus plus (2022). Desde la directiva ministerial del 11-09-2026, las conexiones nuevas y las extensiones solo pueden usar net plus, con contratos de hasta 12 años. (6) La revisión trimestral de tarifas con reflejo de costos (art. 29(10)) traslada a los consumidores o al presupuesto el riesgo de combustible e hidrología. No se encontró uso de futuros, opciones, swaps, contratos por diferencias ni derechos financieros de transmisión, lo que es coherente con la ausencia de mercado mayorista.
+**Detalle o fundamento:** Al no existir un mercado spot con volatilidad de precios de corto plazo, no operan futuros, opciones, swaps, contratos por diferencias ni derechos financieros de transmisión. La mitigación de riesgos descansa en instrumentos contractuales y regulatorios: los PPA térmicos binómicos cubren al inversor del riesgo de volumen y recuperación de capital (cargo por capacidad) y trasladan costos variables (cargo por energía), aportando suficiencia al sistema; los SPPA renovables cubren el riesgo de precio del generador; las licitaciones buscan acotar el costo de nueva capacidad y baterías; y la revisión trimestral regulada de la tarifa en bloque (con mecanismo de conciliación posterior) traslada a tarifa las variaciones hidrológicas y de combustibles. Adicionalmente, la PUCSL advirtió a fines de 2026 que los contratos formales de suministro de combustible (FSA) con la petrolera estatal CPC aún no operan de forma transparente.
 
 **Fuentes:**
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.dailymirror.lk/recomended-news/PUCSL-sets-higher-solar-storage-payments/277-348772>
-- <https://www.ft.lk/front-page/Govt-launches-global-tender-for-250-MW-battery-storage/44-794639>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/03/Analysis-on-Rooftop-Solar-Integration-Industry-Growth-in-Sri-Lanka.pdf>
-- <https://www.sundaytimes.lk/261101/news/policy-shift-on-new-rooftop-solar-trips-up-operators-662486.html>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/56332/56332-002-rrp-en.pdf>
+- <https://www.adb.org/sites/default/files/linked-documents/56332-001-ssa.pdf>
+- <https://investsrilanka.com/wp-content/uploads/2026/07/Paper-Advertisement-250-BESS-Final.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://investsrilanka.com/wp-content/uploads/2026/07/Paper-Advertisement-250-BESS-Final.pdf>
 
 ### 7. Configuración nodal — _Representación nodal_
 
-**Respuesta:** Uninodal
+**Respuesta:** No aplica
 
-**Detalle o fundamento:** Aproximación: como no hay mercado, no existen precios nodales ni zonales, y el sistema tiene una sola referencia económica. La PUCSL fija una tarifa en bloque para cada distribuidora, con tramos punta, fuera de punta y día, y la ajusta para cumplir la tarifa nacional uniforme y que cada distribuidora recupere su ingreso permitido. Las diferencias entre distribuidoras responden a su mezcla de clientes, no a su ubicación en la red (PUCSL, 2026). El cliente final paga la misma tarifa en todo el país.
+**Detalle o fundamento:** Al no existir mercado mayorista en operación (ítem 3 = 'No'), la representación nodal económica no aplica (criterio C3/C5; no debe confundirse tarifa uniforme con configuración uninodal). Conviene separar con claridad los dos niveles tarifarios regulados por la PUCSL: en el nivel mayorista en bloque, el NSO cobra a EDL y LECO una Bulk Supply Tariff con un cargo de capacidad común y cargos de energía horarios diferenciados por distribuidora para cubrir el ingreso permitido de cada una, sin precios por nodo ni por zona; en el nivel minorista, los clientes finales pagan una Tarifa Nacional Uniforme idéntica en todo el país, sin señales locacionales.
 
 **Fuentes:**
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
 
 ### 8. Existencia y apertura — _Mercado minorista_
 
 **Respuesta:** Suministro cautivo
 
-**Detalle o fundamento:** Cada cliente final compra a la distribuidora de su zona, con tarifa regulada uniforme. Hay cuatro regiones de EDL y el área de LECO. En 2025 había 7,18 millones de cuentas del CEB y 638.201 de LECO, y la venta en bloque a LECO fue de 1.641 GWh, el 10,2% de las ventas del CEB (CEB, 2026). La Ley 36/2024 (art. 13) prevé un acceso abierto «por fases» desde la fecha que fije una orden ministerial en la Gaceta, y la Ley 14/2025 incluye un mercado minorista. Ninguno opera: en mayo de 2026 el gremio de zonas francas pedía al ministro fijar por Gaceta la fecha de vigencia del art. 13 (Daily FT, 07-05-2026), y en septiembre de 2026 la PUCSL licitaba una consultoría para crear el marco regulatorio del acceso abierto (PUCSL, 2026). Los dueños de plantas cautivas tienen derecho de acceso abierto para llevar su energía a su propio consumo (art. 12(2)), pero eso no da elección de suministrador a los usuarios finales.
+**Detalle o fundamento:** El mercado minorista es de suministro cautivo porque ningún segmento de usuarios finales (residencial, comercial, industrial ni gubernamental) tiene derecho ni posibilidad práctica de elegir suministrador. Cada cliente es atendido obligatoriamente por la distribuidora de su zona geográfica (EDL o LECO) bajo la Tarifa Nacional Uniforme fijada por la PUCSL. Aunque la Ley 36/2024 contempla el acceso abierto a futuro y la Política 2026 encarga definir un calendario para grandes usuarios, aún no existe ningún umbral de elegibilidad vigente. Los esquemas de techos solares (Net Metering, Net Accounting y Net Plus) operan con la propia distribuidora y no implican elección de suministrador.
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.ceb.lk/front_img/img_reports/1783569007SD-2025-Finalized-(Web-Edition).pdf>
-- <https://www.ft.lk/front-page/FTZMA-proposes-activation-of-power-wheeling-to-reduce-costs/44-791576>
-- <https://www.pucsl.gov.lk/?p=14112>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/09/PUC-EER-2026_EDL_31.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/09/PUC-EER-2026_EDL_31.pdf>
+- <https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 
 ### 9. Comercializadores — _Mercado minorista_
 
 **Respuesta:** No
 
-**Detalle o fundamento:** Ausencia documentada. Solo se licencian la generación, la transmisión, el operador del sistema y la actividad conjunta de «distribución y suministro» (Ley 36/2024, arts. 19 y 20). La PUCSL registra cinco licenciatarias de distribución y suministro: DL1 a DL4 en las regiones de EDL y DL5 en LECO (PUCSL, 2026). No hay comercializadores independientes. El comercio con otros países es derecho exclusivo del NSO (art. 10(13)). El mercado minorista de la Ley 14/2025 no opera.
+**Detalle o fundamento:** No operan comercializadores minoristas independientes que compitan por clientes finales. Esta ausencia está acreditada expresamente por el Reglamento 3 de las Electricity (Applications for Licences) Regulations de noviembre de 2026 emitidas por la PUCSL, que restringe las licencias de comercialización (trading) exclusivamente a tres nichos específicos: reventa interna en condominios y edificios de altura, estaciones de carga de vehículos eléctricos y almacenamiento con baterías. En concordancia, la PUCSL ratificó ante el Parlamento en diciembre de 2026 que el NSO es el único vendedor en bloque y que la venta minorista general permanece integrada en las licencias de distribución de EDL y LECO.
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 
 ### 10. Agregadores — _Mercado minorista_
 
-**Respuesta:** No
+**Respuesta:** Sin información
 
-**Detalle o fundamento:** Ausencia documentada en el marco legal: el término «agregador» no aparece en la Ley 14/2025 ni en la parte revisada de la Ley 36/2024. Los prosumidores con techo solar contratan directamente con su distribuidora, que compra «en nombre del licenciatario de transmisión», es decir, del comprador único. La PUCSL menciona sistemas de gestión de recursos energéticos distribuidos (DERMS) como una necesidad futura, no como una figura existente (PUCSL, 2025). No se encontró evidencia de agregadores operando.
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta del criterio C4/C6, dado que ni la Ley 36/2024 (ni su enmienda) prohíben expresamente a los agregadores ni existe un registro oficial negativo de la PUCSL que descarte pilotos privados. No obstante, toda la evidencia regulatoria y operativa sugiere que aún no operan comercialmente: no existe mercado mayorista ni de servicios complementarios donde agregar recursos, el reglamento de licencias de noviembre de 2026 no crea una categoría para agregadores, la Política Nacional 2026 menciona su evaluación recién como un piloto futuro y el proyecto de agregación solar apoyado por el ADB continúa en fase de licitación con beneficios previstos a partir de 2028.
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/03/Analysis-on-Rooftop-Solar-Integration-Industry-Growth-in-Sri-Lanka.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/58280/58280-001-ld-1158896-en.pdf>
+- <https://www.adb.org/node/1151511>
 
 ### 11. Participación en mercados — _Integración regional_
 
 **Respuesta:** No
 
-**Detalle o fundamento:** La red nacional no tiene interconexión internacional. El NSO tiene el derecho exclusivo de comerciar electricidad con otros países, y ningún generador puede vender directo al exterior (Ley 36/2024, art. 10(13)). El enlace HVDC con India es solo una propuesta: el memorando de entendimiento se firmó el 05-04-2025 (Secretaría Presidencial, 2025). Sri Lanka no participa en ningún mercado regional ni supranacional.
+**Detalle o fundamento:** Sri Lanka es un país insular sin interconexiones eléctricas internacionales operativas al 10-12-2026 y no participa en ningún mercado eléctrico regional o supranacional. El enlace bilateral HVDC propuesto entre India y Sri Lanka (Madurai–Mannar) continúa en fase de estudios y negociaciones —incluso con reportes recientes de estancamiento financiero— y la participación en iniciativas multilaterales como la Pan-Asia Power Grid Initiative del ADB es meramente exploratoria. Por ser proyectos propuestos, se analizan en las Oportunidades del ítem 13.
 
 **Fuentes:**
-- <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://presidentsoffice.gov.lk/news/seven-memoranda-of-understanding-exchanged-between-india-and-sri-lanka-covering-multiple-sectors/>
+- <https://asiacleanenergyforum.adb.org/wp-content/uploads/2025/06/Spotlight-Session-2-Case-Prof.-KTMU-Hemapala.pptx.pdf>
+- <https://www.themorning.lk/articles/VWyzeWGiK2EHJGn645QN>
+- <https://www.orfonline.org/research/politics-and-protectionism-decoding-the-challenges-to-india-sri-lanka-connectivity>
 
 ### 12. Evolución del sistema — _Contexto y trayectoria_
 
 **Respuesta:** Del monopolio estatal integrado (1969) al comprador único separado y estatal (2026); el mercado legislado sigue pendiente
 
-**Detalle o fundamento:** • 1969: la Ley 17/1969 crea el CEB como monopolio estatal integrado.
-• 1983–1984: nace LECO, distribuidora que compra en bloque al CEB.
-• 1996: entran las primeras IPP y los pequeños productores de ERNC, con contrato y tarifa estandarizados (ADB, 2015).
-• 2002: se aprueban la Ley de Reforma 28/2002 y la Ley de la PUCSL; la reforma nunca rigió (ADB, 2015).
-• 2009: la Ley 20/2009 crea licencias separadas, todas del CEB, con la licencia de transmisión como comprador único; hubo enmiendas en 2013 y 2022.
-• 2022 en adelante: tras la crisis económica, el programa del FMI exige precios con recuperación de costos; el FMI dio por cumplida esa acción previa el 27-05-2026 (FMI, 2026).
-• 27-06-2024: la Ley 36/2024 dispone la reestructuración, crea el NSO y prevé mercado mayorista, acceso abierto y compras competitivas.
-• Agosto de 2025: la Ley 14/2025 crea el National Electricity Market y exige que el NSO y la transmisión sean 100% estatales.
-• 01-01-2026: la Política Nacional de Electricidad fija tarifas con reflejo de costos, subsidios focalizados e implementación por fases desde 2026.
-• 09-03-2026: el CEB se disuelve en seis sucesoras estatales.
-• 11-09-2026: una directiva ministerial deja solo net plus para techos solares nuevos, con contratos de hasta 12 años.
-• 10-11-2026: la PUCSL decide no revisar las tarifas del 4T-2026, pese a un alza de costos de 2,88% informada por el NSO el 09-11-2026 (Daily FT, 11-11-2026).
-• Metas climáticas: la NDC 3.0 (2026–2035), presentada el 22-09-2025, fija 70% de energía renovable en la generación eléctrica desde 2030, una reducción de 33,9% de las emisiones del sector eléctrico respecto del escenario base y la neutralidad de carbono del sector eléctrico al 2050 (Gobierno de Sri Lanka, 2025).
-• Condiciones del sistema: en 2025 tenía 4.814 MW instalados, una demanda máxima de 2.896 MW y 60,2% de generación renovable, con fuerte dependencia hidrológica y de combustibles importados (CEB, 2026).
-• Reformas aprobadas pendientes de implementación: el mercado nacional (modelos a formular hasta marzo de 2029; la fecha designada es el 09-03-2026), el acceso abierto y el mercado minorista.
+**Detalle o fundamento:** • Antecedentes y detonante de reforma: El antiguo monopolio estatal CEB (creado en 1969, acompañado desde 1983 por LECO en distribución costera) mantuvo integración vertical y tarifas congeladas por años pese a depender fuertemente de combustibles importados y de la hidrología. La acumulación de déficits financieros del sector contribuyó a la crisis económica y cambiaria de 2022, tras la cual los programas del FMI y el ADB condicionaron el apoyo financiero a tarifas orientadas a costos y a la reestructuración estructural del sector.
+ • Reforma legal y operación de facto: La Ley 36/2024 y su Enmienda 14/2025 desmantelaron al CEB, consolidando la transición en seis empresas estatales sucesoras con reserva pública permanente sobre la operación del sistema y la transmisión. Con la aprobación de la Política Nacional de Electricidad y la entrada en vigencia efectiva el 09-03-2026 (bajo el Preliminary Transfer Plan), el país consolidó la separación corporativa vertical manteniendo transitoriamente un comprador único (NSO).
+ • Reformas pendientes (de jure) y metas climáticas: Siguen pendientes de implementación el Final Transfer Plan (para asignar definitivamente activos y eventuales subdivisiones horizontales), los acuerdos comerciales entre sucesoras, el reglamento y diseño del futuro National Electricity Market (previsto hacia marzo de 2029) y el acceso abierto para grandes consumidores. En paralelo, la NDC 3.0 fija metas exigentes de generación renovable al 2030 y carbono neutralidad al 2050, acompañadas de una rápida expansión solar distribuida.
 
 **Fuentes:**
-- <https://www.adb.org/documents/assessment-power-sector-reforms-sri-lanka>
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.ft.lk/front-page/Govt-unveils-National-Electricity-Policy-in-push-for-cost-reflective-tariffs-reforms/44-786356>
-- <https://www.adaderana.lk/news.php?nid=119463>
-- <https://www.imf.org/en/news/articles/2026/05/27/pr26172-sri-lanka-imf-completes-combined-5th-and-6th-reviews-under-eff>
-- <https://www.sundaytimes.lk/261101/news/policy-shift-on-new-rooftop-solar-trips-up-operators-662486.html>
-- <https://www.ft.lk/front-page/No-electricity-tariff-revision-for-fourth-quarter-of-2026-PUCSL/44-799887>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://cdn.cse.lk/cmt/announcement_portal_prod/20260309_46827837736369931.pdf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
 - <https://unfccc.int/sites/default/files/2025-09/Sri%20Lankas%20Nationally%20Determined%20Contributions%203.0%20%282026-2035%29%20submitted%2022.09.2025%20%281%29.pdf>
-- <https://www.ceb.lk/front_img/img_reports/1783569007SD-2025-Finalized-(Web-Edition).pdf>
+- <https://www.elibrary.imf.org/downloadpdf/view/journals/002/2026/111/article-A003-en.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/56332/56332-002-rrp-en.pdf>
+- <https://www.adb.org/sites/default/files/linked-documents/56332-001-ssa.pdf>
+- <https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
 
 ### 13. Tendencias, barreras y oportunidades — _Análisis_
 
 **Respuesta:** Separación sin privatización y auge de techos solares; barreras: concentración de funciones, recortes y cambios de reglas; oportunidades: mercado legislado, almacenamiento e interconexión con India
 
-**Detalle o fundamento:** TENDENCIAS:
-(1) Separación vertical sin privatización: las sucesoras son 100% estatales (Ley 14/2025, Anexo I).
-(2) Generación distribuida en rápido aumento: a septiembre de 2025 había unas 129.300 conexiones de techos solares con cerca de 2.090 MW (PUCSL, 2025), que exportaron 1.674 GWh en 2025 (CEB, 2026).
-(3) Compras competitivas con almacenamiento: la licitación de 250 MW/1.000 MWh de baterías y la tarifa feed-in con baterías desde agosto de 2026.
-(4) Tarifas trimestrales con reflejo de costos bajo condicionalidad del FMI, aunque en el 4T-2026 la PUCSL no trasladó el alza de 2,88% en los costos.
-BARRERAS:
-(1) El NSO concentra la operación, la compra única, la planificación y el comercio exterior.
-(2) Hay recortes de ERNC y problemas de tensión por techos solares (PUCSL, 2025).
-(3) Las reglas para prosumidores cambiaron con la directiva de septiembre de 2026, que la industria pide revisar (Sunday Times, 01-11-2026).
-(4) La dependencia hidrológica y de combustibles importados vuelve volátil el costo: la estimación del NSO para el 4T-2026 bajó de Rs 134,16 mil millones a Rs 125,94 mil millones entre septiembre y octubre (Daily FT, 05-11-2026).
-(5) Hay antecedentes de reformas legisladas que no se implementaron (2002; ADB, 2015).
-OPORTUNIDADES:
-(1) El mercado nacional está legislado y tiene plazo para sus modelos.
-(2) Con 4,8 GW instalados, el sistema supera el umbral indicativo de unos 3 GW citado para la viabilidad de la competencia minorista (Akcura y Mutambatsere, 2024).
-(3) La interconexión con India está propuesta (MoU de 2025).
-(4) El almacenamiento puede integrar más ERNC.
+**Detalle o fundamento:** • TENDENCIAS: Consolidación de la separación corporativa estatal aunque con la transición al mercado detenida en su primera fase ('stuck in unbundling'); rápida penetración de generación solar distribuida y privada; y fuerte impulso a inversiones de flexibilidad operativa (almacenamiento en baterías a escala de red y modernización SCADA/EMS y de gestión renovable).
+ • BARRERAS: Pasivos financieros heredados del antiguo CEB que exigen mantener tarifas cost-reflective políticamente sensibles; ausencia de acuerdos intercompañía firmados, falta de reglamentación del futuro mercado y demoras en contratos transparentes de suministro de combustible con CPC; vulnerabilidad ante precios internacionales de combustibles y sequías; restricciones de red y resistencia sindical o política frente a reformas y proyectos transfronterizos.
+ • OPORTUNIDADES: Proyecto de interconexión bilateral India–Sri Lanka en corriente continua de alta tensión (HVDC Madurai–Mannar, respaldado por memorando bilateral y estudios técnicos, junto con conversaciones exploratorias en la Pan-Asia Power Grid Initiative del ADB), clave para exportar excedentes renovables futuros, importar respaldo en períodos secos y viabilizar las metas de descarbonización; además, licitaciones competitivas de renovables y baterías, agregación solar con medición neta virtual y apertura gradual de acceso abierto para grandes usuarios.
 
 **Fuentes:**
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/03/Analysis-on-Rooftop-Solar-Integration-Industry-Growth-in-Sri-Lanka.pdf>
-- <https://www.ceb.lk/front_img/img_reports/1783569007SD-2025-Finalized-(Web-Edition).pdf>
-- <https://www.ft.lk/front-page/Govt-launches-global-tender-for-250-MW-battery-storage/44-794639>
-- <https://www.dailymirror.lk/recomended-news/PUCSL-sets-higher-solar-storage-payments/277-348772>
-- <https://www.imf.org/en/news/articles/2026/05/27/pr26172-sri-lanka-imf-completes-combined-5th-and-6th-reviews-under-eff>
-- <https://www.ft.lk/front-page/No-electricity-tariff-revision-for-fourth-quarter-of-2026-PUCSL/44-799887>
-- <https://www.sundaytimes.lk/261101/news/policy-shift-on-new-rooftop-solar-trips-up-operators-662486.html>
-- <https://www.ft.lk/front-page/PUCSL-proposes-1-46-electricity-tariff-hike-for-4Q/44-799673>
-- <https://www.adb.org/documents/assessment-power-sector-reforms-sri-lanka>
-- <https://openknowledge.worldbank.org/bitstreams/22b4266a-3ac7-42ad-bed3-76520b2f8067/download>
-- <https://presidentsoffice.gov.lk/news/seven-memoranda-of-understanding-exchanged-between-india-and-sri-lanka-covering-multiple-sectors/>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/56332/56332-002-rrp-en.pdf>
+- <https://www.adb.org/sites/default/files/linked-documents/56332-001-ssa.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/58280/58280-001-ld-1158896-en.pdf>
+- <https://www.adb.org/node/1151511>
+- <https://asiacleanenergyforum.adb.org/wp-content/uploads/2025/06/Spotlight-Session-2-Case-Prof.-KTMU-Hemapala.pptx.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
+- <https://www.themorning.lk/articles/VWyzeWGiK2EHJGn645QN>
+- <https://www.orfonline.org/research/politics-and-protectionism-decoding-the-challenges-to-india-sri-lanka-connectivity>
+- <https://investsrilanka.com/wp-content/uploads/2026/07/Paper-Advertisement-250-BESS-Final.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://investsrilanka.com/wp-content/uploads/2026/07/Paper-Advertisement-250-BESS-Final.pdf>
+- <https://energymin.gov.lk/wp-content/uploads/2026/03/Annex-4-Paper-Ad_REMS.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://energymin.gov.lk/wp-content/uploads/2026/03/Annex-4-Paper-Ad_REMS.pdf>
 
 ---
 
 ## G2-LK-2 · Sri Lanka — LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu
 
-- **Hoja / celda ancla:** Grupo 2 / H161 (bloque «Sri Lanka»)
+- **Hoja / celda ancla:** Grupo 2 / H140 (bloque «Sri Lanka»)
 - **País (Excel):** SRI LANKA · **Código (Excel):** LK · **ISO alfa-2:** LK
 - **Alcance geográfico:** Cuatro islas habitadas frente a la península de Jaffna (Provincia del Norte), cada una con red propia no conectada a la red nacional: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu.
 - **Estado:** completa
 
 ### 1. Integración de actividades — _Estructura institucional_
 
-**Respuesta:** Separación de actividades
+**Respuesta:** Separación parcial
 
-**Detalle o fundamento:** Desde el 09-03-2026, la generación diésel de las islas figura como activo de EGL («Chunnakam & Islands – Diesel», dentro de la generación térmica de EGL), y el NSO le paga capacidad y energía dentro del suministro en bloque (PUCSL, 2026). La política oficial asigna a EGL «todos los activos de generación» del CEB y a EDL «todos los activos de distribución» del CEB y sus servicios minoristas (Gaceta 2478/42, 2026); por esa definición, las redes de las islas pasaron a EDL. Ninguna fuente nombra las islas una por una; el plan de traspaso deja las planillas de activos para un anexo posterior. Hasta marzo de 2026, el CEB era dueño de las centrales y las operaba con dos operadores por turno en cada isla (BAsD, c. 2016; The Morning, 16-05-2021); también operaba la microrred de Eluvaitivu (Kamalesan et al., 2023). A diferencia de LKA-1, aquí no hay red de transmisión: la separación es societaria y comercial dentro de redes locales pequeñas.
+**Detalle o fundamento:** Se clasifica como 'Separación parcial' (corrigiendo la hipótesis de integración vertical pura) porque tras la disolución del CEB en marzo de 2026 las actividades en estas cuatro islas quedaron fragmentadas entre distintas empresas estatales sin una regla contractual clara entre ellas. En concreto, coexisten tres planos en tensión: Energy Ventures Lanka (EVL) declara operar las centrales diésel insulares en colaboración con EDL (y recibió el centro de costo de generación correspondiente en el Preliminary Transfer Plan); Electricity Distribution Lanka (EDL) posee la licencia de distribución y suministro minorista local y continúa licitando en terreno repuestos para los grupos diésel y baterías de litio para el sistema híbrido de Eluvaithivu; y la PUCSL imputa contablemente el costo de generación insular al bloque térmico de EGL dentro del suministro en bloque del NSO, aun cuando EVL queda fuera de las sucesoras reguladas. No existe transmisión de alta tensión, ni un único operador integrado (descartando 'Integración vertical'), ni contratos comerciales formales entre eslabones como en LK-1 (descartando 'Separación de actividades').
 
 **Fuentes:**
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
 - <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://energymin.gov.lk/wp-content/uploads/2023/06/03-Performance-2019_E2.pdf>
-- <https://www.adb.org/sites/default/files/linked-documents/49216-002-sd-01.pdf>
-- <https://www.themorning.lk/articles/136115>
-- <https://rer.jfn.ac.lk/items/2b129b01-f711-4fa8-997d-90a7340b160d/full>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://edl.lk/tender-notices>
+- <https://www.adb.org/node/1151511>
+- <https://www.evl.lk/>
+- <https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 
 ### 2. Estructura de propiedad — _Estructura institucional_
 
 **Respuesta:** Pública
 
-**Detalle o fundamento:** Todas las actividades identificadas son estatales: EGL, el NSO y EDL tienen el 100% de sus acciones en manos del Secretario del Tesoro (Ley 14/2025, Anexo I). No se documentó generación privada ni IPP en las islas. El sistema híbrido en construcción se financia con una donación de India de USD 10,995 millones (Ada Derana, 01-03-2024). A diferencia de LKA-1, aquí no hay propiedad privada en generación.
+**Detalle o fundamento:** Se clasifica como 'Pública' porque la totalidad de las actividades caracterizadas en las cuatro islas pertenece al Estado, a diferencia de LK-1 (propiedad mixta). Todas las empresas sucesoras del CEB involucradas (EVL, EDL, EGL y NSO) son sociedades de propiedad estatal asignadas inicialmente al Tesoro. Asimismo, tanto las centrales diésel originales como la microrred híbrida de Eluvaithivu (financiada mediante apoyo del ADB) y el nuevo sistema híbrido en entrega para Delft, Nainativu y Analaitivu (contrato llave en mano financiado por donación del Gobierno de India y liderado por la autoridad estatal SLSEA) corresponden a activos públicos, sin presencia de productores independientes privados.
 
 **Fuentes:**
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
-- <https://www.adaderana.lk/news.php?nid=97657>
-- <https://www.hcicolombo.gov.in/section/press-releases/high-commissioner-of-india-visits-hybrid-power-project-in-northern-sri-lanka/>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.parliament.lk/files/pdf/budget/2025/progress-reports/pr-20250303-en.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/files/pdf/budget/2025/progress-reports/pr-20250303-en.pdf>
+- <https://www.eng.jfn.ac.lk/ice/wp-content/uploads/2024/11/Paper16.pdf>
+- <https://www.saarcenergy.org/wp-content/uploads/2022/04/20220111-Final-Draft-of-SAARC-Mini-Grid-study-report.pdf>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 3. Existencia del mercado — _Mercado mayorista_
 
 **Respuesta:** No
 
-**Detalle o fundamento:** No hay mercado mayorista, igual que en LKA-1. La generación se remunera con pagos regulados que aprueba la PUCSL. Para «Chunnakam & Islands – Diesel» en el 3T-2026, son MLKR 10 al mes por capacidad y LKR 127,45/kWh por energía, con 0,20 GWh por mes de despacho previsto (PUCSL, 2026). Para el 4T-2026 son MLKR 14 al mes y LKR 127,45 a 130,76/kWh (PUCSL, 10-11-2026). En 2025, las islas pequeñas generaron 3,0 GWh, el 0,02% del total (CEB, 2026).
+**Detalle o fundamento:** No existe mercado mayorista en ninguna de las cuatro islas. Cada isla opera como una microrred independiente de escala muy reducida donde una generación estatal cubre la totalidad de la demanda local sin intercambios comerciales entre agentes, y la reforma legal de mercado prevista para LK-1 no contempla disposiciones para sistemas insulares aislados.
 
 **Fuentes:**
+- <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.parliament.lk/uploads/acts/gbills/english/6385.pdf>
+- <https://lankalaw.net/2025/08/28/sri-lanka-electricity-amendment-act-no-14-of-2025/>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.ceb.lk/front_img/img_reports/1783569007SD-2025-Finalized-(Web-Edition).pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
 
 ### 4. Categoría mayorista — _Mercado mayorista_
 
-**Respuesta:** Separación de actividades con IPP o licitaciones
+**Respuesta:** Sin información
 
-**Detalle o fundamento:** Aproximación: las islas comparten el esquema comercial del sistema nacional. El NSO, como COMPRADOR ÚNICO, paga a EGL la capacidad y la energía de las centrales diésel con valores aprobados por la PUCSL, y los costos se recuperan con la tarifa en bloque y la tarifa nacional uniforme (PUCSL, 2026). En la oferta local no hay IPP ni licitaciones de energía. La única licitación fue para construir el sistema híbrido: el Gabinete aprobó en diciembre de 2023 adjudicarlo a U-Solar Clean Energy Solutions (Ada Derana, 01-03-2024). Si se clasificara solo por la oferta física local, el caso sería un suministro estatal separado y sin IPP, combinación que la taxonomía no distingue. Antes del 09-03-2026 correspondía a «Monopolio verticalmente integrado»: el CEB integrado, sin IPP en las islas.
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de la regla C6, debido a que la fricción documental posterior a la reforma impide asignar con certeza una categoría cerrada al 10-12-2026. Por un lado, no existen IPP privados ni licitaciones de compra de energía (las nuevas plantas híbridas son obras estatales financiadas por donación, no contratos PPA), lo que descarta 'Separación de actividades con IPP o licitaciones'. Por otro lado, 'Monopolio verticalmente integrado' exige que una sola empresa integre generación y red, condición interrumpida societariamente desde marzo de 2026 al repartirse funciones entre EVL, EGL y EDL sin acuerdos intercompañía firmados. La interpretación más probable es una extensión administrativa del comprador único nacional cuyos costos se socializan en la tarifa uniforme, sujeta a aclaración en el Final Transfer Plan.
 
 **Fuentes:**
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.adaderana.lk/news.php?nid=97657>
-- <https://energymin.gov.lk/wp-content/uploads/2023/06/03-Performance-2019_E2.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://edl.lk/tender-notices>
+- <https://www.adb.org/node/1151511>
+- <https://www.evl.lk/>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 5. Tipo de despacho — _Mercado mayorista_
 
 **Respuesta:** Despacho centralizado
 
-**Detalle o fundamento:** En cada isla, un solo operador estatal programa todas las unidades diésel para seguir la demanda local, y no hay terceros que se autoprogramen. La PUCSL incluye esta generación en el pronóstico de despacho que presenta el NSO (PUCSL, 2026), pero ninguna fuente describe la operación diaria. El sistema híbrido agregará un sistema de gestión de energía (EMS) que coordinará solar, eólica, baterías y diésel (Daily Mirror, 22-06-2026).
+**Detalle o fundamento:** El despacho es centralizado a escala de cada microrred insular (Directriz D4), ya que un único operador estatal decide localmente el arranque, la programación y la carga de las unidades para cubrir la demanda de cada isla sin autodespacho de terceros. A diferencia de LK-1, el NSO no despacha estas islas en tiempo real desde tierra firme debido a su aislamiento físico. Técnicamente, en Eluvaithivu un controlador automático coordina la generación solar, eólica y las baterías para activar el respaldo diésel según el estado de carga, mientras que en Delft, Nainativu y Analaitivu se despachan localmente los grupos diésel a la espera de incorporar sistemas automáticos de gestión de energía (EMS) en las plantas híbridas.
 
 **Fuentes:**
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.dailymirror.lk/breaking-news/Delft--Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.parliament.lk/files/pdf/budget/2025/progress-reports/pr-20250303-en.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/files/pdf/budget/2025/progress-reports/pr-20250303-en.pdf>
+- <https://edl.lk/tender-notices>
+- <https://www.adb.org/node/1151511>
+- <https://www.evl.lk/>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.eng.jfn.ac.lk/ice/wp-content/uploads/2024/11/Paper16.pdf>
+- <https://www.saarcenergy.org/wp-content/uploads/2022/04/20220111-Final-Draft-of-SAARC-Mini-Grid-study-report.pdf>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 6. Instrumentos de cobertura — _Mercado mayorista_
 
-**Respuesta:** Sin instrumentos de cobertura propios; pagos regulados de capacidad y energía; capital del sistema híbrido donado
+**Respuesta:** Sin instrumentos contractuales ni financieros de cobertura en operación; el riesgo de alto costo diésel se socializa implícitamente vía tarifa en bloque nacional y Tarifa Nacional Uniforme, junto a donaciones externas para diversificación física.
 
-**Detalle o fundamento:** No hay PPA ni derivados. La generación se remunera con los pagos regulados de capacidad y energía que la PUCSL aprueba cada trimestre, y el costo del diésel se traslada a la tarifa en bloque (PUCSL, 2026). La donación de India, de unos USD 11 millones, cubre el capital del sistema híbrido, de modo que el sistema no asume ese riesgo.
+**Detalle o fundamento:** A diferencia de LK-1, en estas microrredes no se emplean PPA con privados, licitaciones de energía ni derivados financieros. El elevado costo operativo de generar con diésel transportado por vía marítima no se cobra a los usuarios isleños, sino que se integra administrativamente al costo de suministro en bloque del NSO (revisado por la PUCSL) y se cubre mediante subsidio cruzado a través de la Tarifa Nacional Uniforme. Las donaciones externas del ADB y del Gobierno de India cumplen un rol de cobertura física al reducir a futuro la dependencia del diésel.
 
 **Fuentes:**
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.adaderana.lk/news.php?nid=97657>
-- <https://www.dailymirror.lk/breaking-news/Delft--Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
-- <https://www.hcicolombo.gov.in/section/press-releases/high-commissioner-of-india-visits-hybrid-power-project-in-northern-sri-lanka/>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://www.adb.org/sites/default/files/linked-documents/49216-002-ea.pdf>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 7. Configuración nodal — _Representación nodal_
 
-**Respuesta:** Uninodal
+**Respuesta:** No aplica
 
-**Detalle o fundamento:** Aproximación: cada isla es una red pequeña con un solo nodo económico, y sus clientes pagan la misma tarifa nacional uniforme que el resto del país (PUCSL, 2026). No hay precios locacionales. Las cuatro islas no están interconectadas entre sí ni con la red nacional (Alta Comisión de India, 2026; Kamalesan et al., 2023).
+**Detalle o fundamento:** Al no existir mercado mayorista (ítem 3 = 'No'), la configuración nodal económica no aplica (criterio C3/C5). Separando los niveles tarifarios: en el plano mayorista en bloque no existe un precio nodal ni una tarifa propia diferenciada para las islas, sino que sus costos se absorben de forma agregada dentro del bloque nacional que el NSO factura a EDL; en el plano minorista, los habitantes de las cuatro islas pagan exactamente la misma Tarifa Nacional Uniforme que los clientes del continente en LK-1.
 
 **Fuentes:**
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.hcicolombo.gov.in/section/press-releases/high-commissioner-of-india-visits-hybrid-power-project-in-northern-sri-lanka/>
-- <https://rer.jfn.ac.lk/items/2b129b01-f711-4fa8-997d-90a7340b160d/full>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
 
 ### 8. Existencia y apertura — _Mercado minorista_
 
 **Respuesta:** Suministro cautivo
 
-**Detalle o fundamento:** Los clientes compran a EDL, que recibió todos los activos de distribución del CEB (Gaceta 2478/42), a la tarifa nacional uniforme. El acceso abierto y el mercado minorista no operan, como en LKA-1. Las fuentes advierten interrupciones frecuentes con mal tiempo, y el proyecto híbrido busca dar suministro continuo durante las 24 horas (Daily Mirror, 22-06-2026).
+**Detalle o fundamento:** Al igual que en LK-1, el suministro es cautivo: los hogares, comercios e instituciones de las cuatro islas dependen obligatoriamente de la distribuidora estatal EDL bajo la Tarifa Nacional Uniforme regulada por la PUCSL, sin derecho ni factibilidad técnica para elegir otro suministrador.
 
 **Fuentes:**
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://www.dailymirror.lk/breaking-news/Delft--Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Full-Decision-on-Electricity-Tariffs-November-2026-1.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 9. Comercializadores — _Mercado minorista_
 
 **Respuesta:** No
 
-**Detalle o fundamento:** Mismo marco legal que LKA-1: no existen licencias de comercialización independientes (Ley 36/2024, arts. 19 y 20; PUCSL, 2026). No se documentó ningún comercializador en las islas.
+**Detalle o fundamento:** No operan comercializadores independientes en las cuatro islas, por la misma razón normativa acreditada en LK-1: el Reglamento 3 de las Electricity (Applications for Licences) Regulations de noviembre de 2026 excluye la comercialización minorista general competitiva, reservando el suministro a la licencia de distribución de EDL.
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
 
 ### 10. Agregadores — _Mercado minorista_
 
-**Respuesta:** No
+**Respuesta:** Sin información
 
-**Detalle o fundamento:** Mismo marco legal que LKA-1: la figura de agregador no existe en las leyes 36/2024 y 14/2025. No se encontraron programas de agregación en las islas.
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta del criterio C4/C6, ante la inexistencia de una prohibición legal expresa o registro negativo de la PUCSL. En la práctica, el piloto futuro de agregadores mencionado en la Política Nacional 2026 no abarca sistemas aislados, el reglamento de licencias de noviembre de 2026 no contempla esa figura y el tamaño mínimo de las microrredes vuelve improbable su operación actual.
 
 **Fuentes:**
 - <https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
-- <https://documents.gov.lk/view/acts/2025/8/14-2025_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/uploads/acts/gbills/english/6347.pdf>
+- <https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/egz/2026/3/2478-42_E.pdf>
+- <https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/11/Electricity-Licence-Application-Regulation-2026.pdf>
+- <https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
 
 ### 11. Participación en mercados — _Integración regional_
 
 **Respuesta:** No
 
-**Detalle o fundamento:** Las islas no están conectadas a la red nacional (Alta Comisión de India, 2026) y, por tanto, tampoco a ninguna interconexión o mercado internacional.
+**Detalle o fundamento:** Las cuatro islas ni siquiera están interconectadas a la red nacional de Sri Lanka y carecen de enlaces internacionales o participación en mercados eléctricos regionales. La cooperación de India en LK-2 corresponde únicamente a una donación bilateral para infraestructura híbrida local, no a una interconexión eléctrica.
 
 **Fuentes:**
-- <https://www.hcicolombo.gov.in/section/press-releases/high-commissioner-of-india-visits-hybrid-power-project-in-northern-sri-lanka/>
-- <https://www.dailymirror.lk/breaking-news/Delft--Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://asiacleanenergyforum.adb.org/wp-content/uploads/2025/06/Spotlight-Session-2-Case-Prof.-KTMU-Hemapala.pptx.pdf>
+- <https://www.eng.jfn.ac.lk/ice/wp-content/uploads/2024/11/Paper16.pdf>
+- <https://www.saarcenergy.org/wp-content/uploads/2022/04/20220111-Final-Draft-of-SAARC-Mini-Grid-study-report.pdf>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 12. Evolución del sistema — _Contexto y trayectoria_
 
 **Respuesta:** Redes diésel aisladas del CEB, en hibridación renovable financiada por India; desde 2026 bajo el esquema de las sucesoras
 
-**Detalle o fundamento:** 2015: con datos del BAsD, Delft tenía 949 clientes y 47% de electrificación; Nainativu, 751 y 60%; y Analaitivu, 208 y 38%. El costo de generación iba de Rs 42 a 92/kWh (BAsD, c. 2016).
-• 2015–2016: el CEB instala en Eluvaitivu una microrred híbrida y la Armada apoya la electrificación de la isla (Kamalesan et al., 2023; Armada de Sri Lanka, 29-02-2016).
-• 2019: el CEB operaba centrales en las redes aisladas de las islas que rodean la península de Jaffna. El paquete 6 del proyecto del BAsD para construir sistemas híbridos en Nainativu, Analaitivu y Delft estaba en licitación (Ministerio, 2019; dato posiblemente desactualizado).
-• 12-2023: el Gabinete aprueba adjudicar la obra a U-Solar Clean Energy Solutions (India), con donación íntegra del Gobierno de India por USD 10,995 millones.
-• 01-03-2024: se firma el acuerdo, con entrega prevista para marzo de 2025 (Ada Derana, 01-03-2024).
-• 09-03-2026: con la reestructuración, la generación pasa a EGL (PUCSL, 2026).
-• 06-2026: la obra sigue en construcción. El Alto Comisionado de India visita Delft el 03-06-2026, y el ministro pide acelerar los trabajos (Alta Comisión de India, 06-06-2026; Daily Mirror, 22-06-2026).
-• 15-07-2026: el Presidente instruye desarrollar Delft, Analaitivu y Nainativu como «Green Energy Islands» (Daily Mirror, 15-07-2026).
-• Condiciones territoriales: islas pequeñas abastecidas con diésel transportado por mar, con interrupciones por el clima.
-• Pendiente al corte: la entrada en operación del sistema híbrido, sin fecha confirmada.
+**Detalle o fundamento:** • Aislamiento territorial y operación histórica: Por estar separadas por mar de la península de Jaffna, estas cuatro islas permanecieron fuera del National Grid, operando históricamente con pequeñas centrales diésel administradas por el antiguo CEB a costos unitarios muy superiores al promedio continental.
+ • Hibridación renovable progresiva: Eluvaithivu incorporó la primera planta híbrida renovable del país (solar, eólica, baterías y respaldo diésel) con apoyo del ADB, requiriendo hoy reposición de bancos de baterías licitada por EDL. Para Delft, Nainativu y Analaitivu, tras cancelarse por razones geopolíticas una licitación previa, India financió mediante donación un proyecto híbrido ejecutado por SLSEA, el cual acumulaba atrasos importantes hacia fines de 2026 con obras en etapa final de pruebas y traspaso.
+ • Impacto de la reforma de 2026: La disolución del CEB dejó sin resolver formalmente la asignación definitiva de los activos de generación insular (fricción EVL/EGL/EDL), asunto pendiente del Final Transfer Plan.
 
 **Fuentes:**
-- <https://www.adb.org/sites/default/files/linked-documents/49216-002-sd-01.pdf>
-- <https://rer.jfn.ac.lk/items/2b129b01-f711-4fa8-997d-90a7340b160d/full>
-- <https://oldnews.navy.lk/eventnews/2016/02/29/201602291600/>
-- <https://energymin.gov.lk/wp-content/uploads/2023/06/03-Performance-2019_E2.pdf>
-- <https://www.adaderana.lk/news.php?nid=97657>
-- <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.hcicolombo.gov.in/section/press-releases/high-commissioner-of-india-visits-hybrid-power-project-in-northern-sri-lanka/>
-- <https://www.dailymirror.lk/breaking-news/Delft--Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
-- <https://www.dailymirror.lk/print/breaking-news/President-instructs-officials-to-develop-Delft-Analaitivu-Nainativu-as-green-energy-islands/108-345730>
+- <https://cdn.cse.lk/cmt/announcement_portal_prod/20260309_46827837736369931.pdf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
+- <https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.parliament.lk/files/pdf/budget/2025/progress-reports/pr-20250303-en.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.parliament.lk/files/pdf/budget/2025/progress-reports/pr-20250303-en.pdf>
+- <https://edl.lk/tender-notices>
+- <https://www.adb.org/node/1151511>
+- <https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://www.adb.org/sites/default/files/linked-documents/49216-002-ea.pdf>
+- <https://www.eng.jfn.ac.lk/ice/wp-content/uploads/2024/11/Paper16.pdf>
+- <https://www.saarcenergy.org/wp-content/uploads/2022/04/20220111-Final-Draft-of-SAARC-Mini-Grid-study-report.pdf>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
 
 ### 13. Tendencias, barreras y oportunidades — _Análisis_
 
 **Respuesta:** Transición de diésel a sistema híbrido; barreras de costo, logística y atrasos; oportunidad de «islas de energía verde»
 
-**Detalle o fundamento:** TENDENCIAS: paso de diésel a un sistema híbrido solar-eólico con baterías y diésel de respaldo, que busca suministro continuo.
-BARRERAS:
-(1) Costo muy alto: en el 3T-2026 la energía diésel de esta línea se paga a LKR 127,45/kWh, frente a un precio medio de venta en bloque a LECO de LKR 27,95/kWh en 2025 (PUCSL, 2026; CEB, 2026). Las cifras no son estrictamente comparables, pero muestran la brecha.
-(2) La logística del combustible por mar falla con el mal tiempo.
-(3) La escala es mínima: unos 0,6 GWh por trimestre.
-(4) La obra lleva atraso: estaba prevista para marzo de 2025 y en junio de 2026 seguía en construcción.
-(5) Tras la reestructuración no hay claridad pública sobre quién opera las islas.
-OPORTUNIDADES:
-(1) El sistema híbrido, de casi 4,3 MW, permitiría reducir el uso de diésel y el costo que se reparte en la tarifa uniforme.
-(2) Las islas se proponen como «Green Energy Islands».
+**Detalle o fundamento:** • TENDENCIAS: Migración gradual desde generación puramente diésel hacia microrredes híbridas con baterías y gestión automatizada (EMS) orientada a asegurar suministro continuo, manteniendo la solidaridad tarifaria nacional.
+ • BARRERAS: Logística marítima costosa y compleja para combustible y repuestos en escala muy reducida; fuerte dependencia de subsidios cruzados y donaciones externas; degradación acelerada de baterías en entorno marino; atrasos en obras insulares; y ambigüedad institucional transitoria entre EVL, EGL y EDL, agravada por la ausencia de contabilidad regulada separada para estas islas.
+ • OPORTUNIDADES: Desplazamiento sustancial del consumo de diésel y alivio del subsidio cruzado nacional al completarse el traspaso de las nuevas plantas híbridas; ordenamiento de licencias, propiedad y contabilidad separada en el Final Transfer Plan; y habilitación de usos productivos locales con suministro continuo. Sin interconexiones internacionales pertinentes.
 
 **Fuentes:**
 - <https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
-- <https://www.ceb.lk/front_img/img_reports/1783569007SD-2025-Finalized-(Web-Edition).pdf>
-- <https://www.dailymirror.lk/breaking-news/Delft--Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
-- <https://www.adaderana.lk/news.php?nid=97657>
-- <https://www.hcicolombo.gov.in/section/press-releases/high-commissioner-of-india-visits-hybrid-power-project-in-northern-sri-lanka/>
-- <https://www.dailymirror.lk/print/breaking-news/President-instructs-officials-to-develop-Delft-Analaitivu-Nainativu-as-green-energy-islands/108-345730>
+- <https://docs.google.com/gview?embedded=true&url=https://www.pucsl.gov.lk/wp-content/uploads/2026/08/DECISION-ON-TRANSMISSION-AND-BULK-SUPPLY-TARIFFS-2026Q3.pdf>
+- <https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.ceb.lk/front_img/img_reports/1783568926SD-2025-Finalized-(Web-Edition).pdf>
+- <https://edl.lk/tender-notices>
+- <https://www.adb.org/node/1151511>
+- <https://www.evl.lk/>
+- <https://docs.google.com/gview?embedded=true&url=https://documents.gov.lk/view/extra-gazettes/2026/3/2479-36_E.pdf>
+- <https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.assortis.com/public/upload2/1344202/CSRN-TOR%202Apr2026%20v.2_TA%2010319-SRI_FTP%20Consultant.pdf>
+- <https://www.themorning.lk/articles/OfGmd2AHh6lyoJaIYTDf>
+- <https://economynext.com/six-new-companies-take-over-operations-of-sri-lankas-power-utility-263378/>
+- <https://www.dailymirror.lk/breaking-news/Delft-Nainativu-and-Analaitivu-set-for-round-the-clock-power/108-343592>
+- <https://www.tamilguardian.com/content/indian-funded-energy-project-jaffna-islands-shown-journalists-19-months-after-handover-was>
+
+---
+
+## G2-MV-1 · Maldivas — Red interconectada del Gran Malé (Malé – Hulhumalé – Hulhulé / aeropuerto Velana)
+
+- **Hoja / celda ancla:** Grupo 2 / A160 (bloque «MALDIVAS»)
+- **País (Excel):** Maldivas · **Código (Excel):** MV · **ISO alfa-2:** MV
+- **Alcance geográfico:** Islas de Malé, Hulhumalé (Fases 1 y 2) y Hulhulé (aeropuerto internacional Velana), Atolón Kaafu, interconectadas a 132 kV mediante dos circuitos de 7 km y 100 MW cada uno tendidos bajo el Puente Sinamalé (sincronizada en julio 2021). Operada por State Electric Company Limited (STELCO).
+- **Estado:** completa
+
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Integración vertical
+
+**Detalle o fundamento:** Se clasifica como 'Integración vertical' porque la empresa estatal STELCO concentra de manera unificada la generación térmica principal, la transmisión inter-islas entre Malé, Hulhulé y Hulhumalé, la distribución local y la comercialización minorista. Ni la Maldives Energy Act (Ley 18/2021) ni la URA Act (Ley 26/2020 y su enmienda de 2026) disponen separación legal, funcional o contable de actividades. Aunque STELCO adquiere electricidad solar de productores privados mediante contratos de largo plazo, conserva íntegra su estructura verticalmente integrada.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://soegateway.finance.gov.mv/soe/stelco>
+- <https://documents1.worldbank.org/curated/en/402251468300650153/pdf/843850PAD0P145010Box385226B00OUO090.pdf>
+- <https://corporatemaldives.com/stelco-completes-successful-synchronization-of-powerhouses-in-male-hulhumale/>
+- <https://cms.psmnews.mv/en/89710>
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Mixta
+
+**Detalle o fundamento:** Se clasifica como 'Mixta' porque coexisten propiedad pública estatal en toda la red, la comercialización y la generación base (STELCO pertenece íntegramente al Gobierno de Maldivas) con propiedad privada en generación solar conectada a red. En particular, operan productores independientes privados adjudicados bajo las dos primeras fases del programa ASPIRE del Banco Mundial (techos solares en Hulhumalé y corredor Malé–Hulhumalé) que venden electricidad a STELCO. Esta presencia privada en generación distingue a MV-1 (y MV-3) frente a MV-2 (propiedad estrictamente pública).
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://storage.googleapis.com/gazette.gov.mv/docs/iulaan/214795.pdf>
+- <https://storage.googleapis.com/gazette.gov.mv/docs/iulaan/312919.pdf>
+- <https://soegateway.finance.gov.mv/soe/stelco>
+- <https://documents1.worldbank.org/curated/en/402251468300650153/pdf/843850PAD0P145010Box385226B00OUO090.pdf>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No existe mercado mayorista en operación porque no hay bolsa de energía, pool spot ni transacciones competitivas de corto plazo entre múltiples agentes. STELCO abastece la red con sus centrales propias y adquiere la energía solar de los IPP a precios contractuales fijos bajo el marco de licencias y regulación de tarifas de la URA.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Empresa integrada con IPP
+
+**Detalle o fundamento:** Corresponde 'Empresa integrada con IPP' porque STELCO conserva integración vertical completa y compra electricidad de forma regular a productores independientes solares privados seleccionados mediante licitaciones internacionales competitivas (ASPIRE Fases 1 y 2), bajo contratos de compra garantizada. Al concentrar todas las compras del Gran Malé, STELCO cumple expresamente la función de Comprador Único. Este arreglo diferencia a MV-1 de las islas sin IPP operativo (MV-2, MV-4 y MV-5) y coincide con el modelo operativo de MV-3.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://storage.googleapis.com/gazette.gov.mv/docs/iulaan/214795.pdf>
+- <https://storage.googleapis.com/gazette.gov.mv/docs/iulaan/312919.pdf>
+- <https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El despacho es centralizado porque STELCO programa y despacha de forma unificada sus grupos electrógenos diésel de Malé y Hulhumalé —sincronizados mediante el enlace inter-islas— para abastecer toda la carga del Gran Malé, incorporando además mejoras de control SCADA y almacenamiento bajo ARISE. La generación solar de los IPP se inyecta con despacho prioritario por compra garantizada y no existe autodespacho en un mercado competitivo.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+- <https://corporatemaldives.com/stelco-completes-successful-synchronization-of-powerhouses-in-male-hulhumale/>
+- <https://cms.psmnews.mv/en/89710>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** Licitaciones competitivas internacionales; PPA de largo plazo en USD con compra garantizada y cláusula de convertibilidad; cuentas escrow de seguridad de pagos; subsidio de capital (Tariff Buy-Down); y garantías multilaterales IDA/MIGA. Sin derivados financieros.
+
+**Detalle o fundamento:** Ante la inexistencia de mercado spot y la fragilidad crediticia histórica del comprador estatal, la gestión de riesgos descansa en instrumentos contractuales y garantías respaldadas por organismos multilaterales: las licitaciones internacionales permiten descubrir tarifas solares competitivas; los PPA de largo plazo en dólares con compra garantizada y cláusula de convertibilidad cubren al inversor del riesgo de precio, volumen, red y tipo de cambio; las cuentas escrow prefondeadas protegen frente a retrasos de pago de STELCO; el Tariff Buy-Down reduce la tarifa contractual; y las garantías IDA/MIGA cubren riesgos políticos y de terminación soberana. Por su parte, la volatilidad del precio del diésel se absorbe fiscalmente mediante subsidios estatales, sin uso de derivados financieros eléctricos.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.aiib.org/en/projects/details/2024/_download/Maldives/AIIB-PD-Maldives-Strengthening-Fiscal-Management-and-Sustainability-Program-RBP.pdf>
+- <https://www.aiib.org/en/projects/details/2021/_download/maldives/AIIB-20210226-P000377-Maldives-Solar-Power-Development-and-Energy-Storage-Published.pdf>
+- <https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** No aplica
+
+**Detalle o fundamento:** Sin mercado mayorista operativo (ítem 3 = 'No'), no existe representación nodal económica de precios (criterio C3/C5). Diferenciando ambos planos tarifarios: en el nivel mayorista rigen precios contractuales fijos propios de cada PPA solar sin diferenciación por nodo ni por isla entre Malé y Hulhumalé; en el nivel minorista, los usuarios pagan tarifas escalonadas por bloques de consumo reguladas por la URA con subsidio cruzado y fiscal, sin señales locacionales.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** Suministro cautivo
+
+**Detalle o fundamento:** El suministro es cautivo porque ningún segmento de clientes (doméstico, comercial ni gubernamental) puede elegir suministrador eléctrico; todos los usuarios del Gran Malé son abastecidos exclusivamente por STELCO bajo las tarifas por bloques reguladas por la URA (rebajadas por instrucción gubernamental para tramos domésticos altos desde mediados de 2025). El Reglamento de Medición Neta (2020/R-46) permite instalar generación solar en techos y compensar consumos con STELCO, pero no habilita cambio de suministrador.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://storage.googleapis.com/gazette.gov.mv/docs/iulaan/214795.pdf>
+- <https://storage.googleapis.com/gazette.gov.mv/docs/iulaan/312919.pdf>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de la regla C4/C6. Aunque toda la evidencia operativa y los reglamentos sectoriales describen un monopolio minorista atendido exclusivamente por STELCO sin comercializadores independientes, no se verificó una disposición legal prohibitiva literal en inglés ni un registro público abierto de licenciatarios de la URA que descarte normativamente la figura.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de la regla C4/C6: no existe evidencia de operación de agregadores de demanda ni de recursos distribuidos —ya que los prosumidores interactúan bilateralmente con STELCO bajo medición neta—, pero no se dispone de una fuente normativa primaria en inglés (el reglamento general de 2026 está publicado en dhivehi) que acredite su prohibición expresa.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** Maldivas es un Estado archipelágico aislado sin interconexiones eléctricas internacionales en operación al 10-12-2026 y no participa en mercados eléctricos regionales. El proyecto bilateral con India bajo la iniciativa One Sun One World One Grid (OSOWOG) cuenta únicamente con compromisos para estudios de factibilidad, sin obras ni comercio eléctrico, por lo que se registra en las Oportunidades del ítem 13.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://pib.gov.in/PressReleasePage.aspx?PRID=2062780>
+- <https://powerline.net.in/2022/04/28/india-and-maldives-to-establish-transmission-interconnection-for-renewable-power-transfer/>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • Evolución institucional y normativa: Tras décadas bajo una ley general de servicios públicos de 1996 sin regulador autónomo, Maldivas reformó su gobernanza mediante la URA Act (Ley 26/2020, enmendada en 2026 para ampliar el directorio del regulador), la Climate Emergency Act (Ley 9/2021, que fijó la meta legal de carbono neutralidad al 2030) y la Maldives Energy Act (Ley 18/2021), complementadas por reglamentos de medición neta y servicios energéticos.
+ • Hitos operativos y consolidación estatal: La sincronización de Malé, Hulhulé y Hulhumalé mediante el enlace bajo el Puente Sinamalé (2021) y los primeros proyectos IPP solares de ASPIRE transformaron la operación de la capital. A fines de 2026, el Gobierno disolvió a la otra empresa pública (FENAKA) y consolidó todas sus islas bajo STELCO, convirtiéndola en el operador estatal nacional.
+ • Condiciones macroeconómicas y proyectos pendientes: La dependencia crítica de combustibles importados y los subsidios generalizados generan fuerte presión fiscal y cambiaria, motivando programas de apoyo multilateral (ADB y AIIB) y reformas graduales de subsidios previstas para los próximos años. Siguen pendientes la segunda fase de interconexión del Gran Malé (Puente Thilamalé hacia Villimalé, Gulhifalhu y Thilafushi, desplazada a 2027), los nuevos acuerdos híbridos de gran escala firmados a fines de 2026 y la meta nacional de participación renovable al 2028.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC247299/2nd-amendment-to-the-utility-regulatory-authority-act-act-no-mdv-2026>
+- <https://presidency.gov.mv/Press/Article/37204>
+- <https://climate-laws.org/document/climate-emergency-act-act-no-9-2021_706a>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://www.aiib.org/en/projects/details/2024/_download/Maldives/AIIB-PD-Maldives-Strengthening-Fiscal-Management-and-Sustainability-Program-RBP.pdf>
+- <https://www.aiib.org/en/projects/details/2021/_download/maldives/AIIB-20210226-P000377-Maldives-Solar-Power-Development-and-Energy-Storage-Published.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+- <https://environment.gov.mv/en/news/framework-agreement-signed-for-150-mw-hybrid-solar-pv-systems-across-the-maldives>
+- <https://www.finance.gov.mv/media/press-releases/press-release-government-of-maldives-and-adb-sign-usd-50-million-energy-security-emergency-assistance-project-agreements>
+- <https://corporatemaldives.com/stelco-completes-successful-synchronization-of-powerhouses-in-male-hulhumale/>
+- <https://cms.psmnews.mv/en/89710>
+- <https://afcons.com/wp-content/uploads/2026/05/The-Edition-19-April-2026-72-percent-of-Thilamale-Bridge-project-completed.pdf>
+- <https://maldivesinvestments.com/thilamale-bridge-route-timeline-and-what-it-means-for-property>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • TENDENCIAS: Consolidación del esquema de Comprador Único apoyado en licitaciones IPP solares y almacenamiento en baterías; avance hacia proyectos solares flotantes para sortear la falta de espacio terrestre; y centralización corporativa del servicio público nacional en STELCO.
+ • BARRERAS: Extrema escasez de terreno urbano en la capital; alta dependencia de combustibles importados y vulnerabilidad fiscal/cambiaria; mayor presión financiera sobre el balance de STELCO tras absorber las operaciones deficitarias de la disuelta FENAKA (lo que mantiene la necesidad de garantías multilaterales y cuentas escrow para atraer inversión privada); tarifas domésticas por debajo del costo real y demoras en obras habilitantes.
+ • OPORTUNIDADES: Entrada en operación de la Fase 2 del Gran Malé (conectando Villimalé, Gulhifalhu y Thilafushi) junto con almacenamiento en baterías y SCADA bajo ARISE/ASSURE; escalamiento de solar flotante y acuerdos híbridos para desplazar diésel; focalización gradual de subsidios eléctricos; y, como proyecto regional propuesto, la eventual interconexión submarina India–Maldivas bajo OSOWOG orientada inicialmente al refuerzo de la red de Malé.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://documents1.worldbank.org/curated/en/099062724090023235/pdf/P180529-4ffd31f0-eb2e-40d6-afc0-156a20523b73.pdf>
+- <https://content.unops.org/documents/South-Asia-Energy-Transition-Status-Report-2026_ext.pdf>
+- <https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://environment.gov.mv/en/news/framework-agreement-signed-for-150-mw-hybrid-solar-pv-systems-across-the-maldives>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://afcons.com/wp-content/uploads/2026/05/The-Edition-19-April-2026-72-percent-of-Thilamale-Bridge-project-completed.pdf>
+- <https://maldivesinvestments.com/thilamale-bridge-route-timeline-and-what-it-means-for-property>
+- <https://pib.gov.in/PressReleasePage.aspx?PRID=2062780>
+- <https://powerline.net.in/2022/04/28/india-and-maldives-to-establish-transmission-interconnection-for-renewable-power-transfer/>
+
+---
+
+## G2-MV-2 · Maldivas — Redes insulares aisladas atendidas por STELCO sin IPP en operación confirmada (incluidas las ex-FENAKA)
+
+- **Hoja / celda ancla:** Grupo 2 / H160
+- **País (Excel):** Maldivas · **Código (Excel):** MV · **ISO alfa-2:** MV
+- **Alcance geográfico:** ~183 islas habitadas con microrredes aisladas (y enlaces locales de 11 kV en Addu y Laamu), todas operadas desde el 05-11-2026 por STELCO (100% estatal): islas históricas de STELCO (K, AA, ADh, V + Villimalé, Thilafushi y Gulhifalhu) e islas absorbidas de la disuelta FENAKA (atolones B, Lh y M + 127 islas restantes cerrando en L. Fonadhoo), excluyendo B. Eydhafushi (MV-3).
+- **Estado:** completa
+
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Integración vertical
+
+**Detalle o fundamento:** Se clasifica como 'Integración vertical' porque en cada isla (o pequeño clúster local) STELCO realiza de forma integrada la generación —combinando centrales diésel propias y sistemas híbridos estatales de solar y baterías del programa POISED—, la distribución local y la facturación minorista. Hasta 2026 la mayoría de estas islas operaba bajo FENAKA Corporation, pero tras su insolvencia el Gobierno decretó su disolución y transfirió todas sus operaciones eléctricas a STELCO (proceso cerrado el 05-11-2026). El traspaso unificó la gestión en un solo operador estatal sin introducir separación de actividades.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/55191/55191-001-pam-en.pdf>
+- <https://www.adb.org/multimedia/partnership-report2025/story-archive/solar-power-for-a-greener-energy-sector/>
+- <https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Pública
+
+**Detalle o fundamento:** Se clasifica como 'Pública' porque todas las actividades en operación comprobada al 10-12-2026 son íntegramente estatales: STELCO pertenece totalmente al Gobierno de Maldivas, absorbió los activos de la igualmente estatal FENAKA y opera como infraestructura propia los sistemas solares y de baterías financiados por el ADB (POISED/ASSURE), los cuales no son IPP privados. Los contratos con IPP privados suscritos para cinco islas mayores (sin confirmación individual de operación al corte) y los nuevos acuerdos firmados a fines de 2026 aún no operan; cuando entren en servicio, las islas respectivas pasarán a propiedad mixta.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/55191/55191-001-pam-en.pdf>
+- <https://www.adb.org/multimedia/partnership-report2025/story-archive/solar-power-for-a-greener-energy-sector/>
+- <https://soegateway.finance.gov.mv/soe/stelco>
+- <https://documents1.worldbank.org/curated/en/402251468300650153/pdf/843850PAD0P145010Box385226B00OUO090.pdf>
+- <https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://www.sinosoarhybrid.com/good-news-sinosoar-wins-the-bid-for-the-maldives-13-island-15mwp-new-energy-microgrid-project/>
+- <https://now.solar/2026/10/28/agreement-signed-for-15mw-solar-power-project-edition-mv/>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No existe mercado mayorista en ninguna de las redes insulares agrupadas. Cada isla conforma una microrred independiente abastecida íntegramente por el prestador estatal único, sin intercambios comerciales mayoristas entre agentes ni entre islas.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Monopolio verticalmente integrado
+
+**Detalle o fundamento:** Corresponde 'Monopolio verticalmente integrado' porque STELCO abastece cada isla integrando generación propia, distribución y venta minorista sin competencia mayorista ni compras regulares a IPP en operación confirmada al 10-12-2026. Esta ausencia de IPP operativos diferencia a MV-2 de MV-1 (Gran Malé) y de MV-3 (B. Eydhafushi). Tanto las cinco islas restantes del contrato Mega First (en etapa final de construcción/pruebas sin operación verificada) como los PPA firmados con Sino Soar y el Acuerdo Marco con Guosheng a fines de 2026 permanecen en transición y no modifican todavía el diseño de facto.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+- <https://www.sinosoarhybrid.com/good-news-sinosoar-wins-the-bid-for-the-maldives-13-island-15mwp-new-energy-microgrid-project/>
+- <https://now.solar/2026/10/28/agreement-signed-for-15mw-solar-power-project-edition-mv/>
+- <https://environment.gov.mv/en/news/framework-agreement-signed-for-150-mw-hybrid-solar-pv-systems-across-the-maldives>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El despacho es centralizado a escala de cada microrred insular (Directriz D4): en cada isla el operador de la central de STELCO decide centralmente el compromiso de los generadores diésel y, en las islas hibridadas bajo POISED y ASSURE, coordina la generación solar, las baterías y el respaldo térmico mediante sistemas locales de gestión de energía (EMS) para seguir la demanda local. No existe autodespacho de terceros.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/55191/55191-001-pam-en.pdf>
+- <https://www.adb.org/multimedia/partnership-report2025/story-archive/solar-power-for-a-greener-energy-sector/>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** Sin instrumentos contractuales ni financieros de cobertura en operación al 10-12-2026 (cobertura implícita del riesgo de combustible mediante subsidios fiscales e hibridación estatal POISED). En transición contractual (aún sin operar): PPA de largo plazo con escrow, Tariff Buy-Down y garantías multilaterales.
+
+**Detalle o fundamento:** En las islas agrupadas bajo operación comprobada al corte no se utilizan PPA con privados ni derivados financieros, ya que la hibridación solar estatal (POISED/ASSURE) se financia mediante préstamos y donaciones concesionales del ADB. El riesgo de volatilidad y alto costo logístico del diésel en islas remotas es absorbido fiscalmente a través de subsidios estatales al importador de combustible y a la empresa eléctrica. En fase previa a operación comercial figuran los PPA de largo plazo para cinco islas mayores (con cuentas escrow y Tariff Buy-Down), el PPA DB-FOOT firmado con Sino Soar (con garantías multilaterales) y el Acuerdo Marco híbrido suscrito a fines de 2026.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/55191/55191-001-pam-en.pdf>
+- <https://www.adb.org/multimedia/partnership-report2025/story-archive/solar-power-for-a-greener-energy-sector/>
+- <https://www.sinosoarhybrid.com/good-news-sinosoar-wins-the-bid-for-the-maldives-13-island-15mwp-new-energy-microgrid-project/>
+- <https://now.solar/2026/10/28/agreement-signed-for-15mw-solar-power-project-edition-mv/>
+- <https://environment.gov.mv/en/news/framework-agreement-signed-for-150-mw-hybrid-solar-pv-systems-across-the-maldives>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** No aplica
+
+**Detalle o fundamento:** Al no existir mercado mayorista (ítem 3 = 'No'), no aplica representación nodal económica (criterio C3/C5). Tampoco existen precios mayoristas ni de transferencia entre islas independientes. En el plano minorista rige la tarifa doméstica por bloques regulada por la URA —homogeneizada a nivel nacional y rebajada para tramos altos en 2025—, muy por debajo del costo real de generación remota y financiada con subsidios presupuestarios.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** Suministro cautivo
+
+**Detalle o fundamento:** El suministro es cautivo porque todos los clientes residenciales, comerciales e institucionales están obligados a abastecerse de STELCO como prestador único en cada isla, bajo las tarifas reguladas por la URA. La medición neta (Reglamento 2020/R-46) permite autoconsumo solar en techos compensado con STELCO, sin abrir competencia minorista.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de la regla C4/C6: aunque todas las fuentes describen un monopolio minorista único por isla, no se verificó una cláusula normativa prohibitiva literal en inglés ni un registro público abierto de licenciatarios de la URA que descarte la figura.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de la regla C4/C6, al no existir evidencia de operación de agregadores ni una fuente regulatoria primaria en inglés que acredite su exclusión normativa expresa.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** Las microrredes exteriores carecen incluso de interconexión nacional entre atolones y no tienen enlaces eléctricos internacionales ni participación en mercados regionales. La propuesta bilateral OSOWOG con India se enfocaría inicialmente solo en el Gran Malé.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://pib.gov.in/PressReleasePage.aspx?PRID=2062780>
+- <https://powerline.net.in/2022/04/28/india-and-maldives-to-establish-transmission-interconnection-for-renewable-power-transfer/>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • Consolidación estatal (2012–2026): Tras consolidar inicialmente las centrales insulares en FENAKA (creada en 2012), su profundo deterioro financiero —evidenciado por sucesivas abstenciones de opinión de auditoría y fuerte endeudamiento— condujo a la decisión presidencial de septiembre de 2026 de disolver FENAKA y traspasar todas sus islas a STELCO (traspaso concluido en noviembre de 2026).
+ • Hibridación y cartera IPP pendiente: El Estado avanzó en la conversión de decenas de islas a sistemas híbridos estatales mediante ADB POISED y prepara almacenamiento y gestión energética bajo ASSURE. En paralelo, quedan pendientes de entrada en operación comercial las cinco islas restantes del contrato Mega First, los nuevos acuerdos IPP firmados por STELCO a fines de 2026 (Sino Soar y Acuerdo Marco con Guosheng) y la futura migración de Villimalé, Thilafushi y Gulhifalhu hacia MV-1 cuando concluya el Puente Thilamalé.
+ • Marco normativo y fiscal: Las islas se rigen por la Ley de URA (enmendada en 2026), la Ley de Energía de 2021, la Hoja de Ruta 2024–2033, el apoyo de emergencia energética del ADB y el régimen de tarifas subsidiadas.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC247299/2nd-amendment-to-the-utility-regulatory-authority-act-act-no-mdv-2026>
+- <https://presidency.gov.mv/Press/Article/37204>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/55191/55191-001-pam-en.pdf>
+- <https://www.adb.org/multimedia/partnership-report2025/story-archive/solar-power-for-a-greener-energy-sector/>
+- <https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+- <https://www.sinosoarhybrid.com/good-news-sinosoar-wins-the-bid-for-the-maldives-13-island-15mwp-new-energy-microgrid-project/>
+- <https://now.solar/2026/10/28/agreement-signed-for-15mw-solar-power-project-edition-mv/>
+- <https://environment.gov.mv/en/news/framework-agreement-signed-for-150-mw-hybrid-solar-pv-systems-across-the-maldives>
+- <https://www.finance.gov.mv/media/press-releases/press-release-government-of-maldives-and-adb-sign-usd-50-million-energy-security-emergency-assistance-project-agreements>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://afcons.com/wp-content/uploads/2026/05/The-Edition-19-April-2026-72-percent-of-Thilamale-Bridge-project-completed.pdf>
+- <https://maldivesinvestments.com/thilamale-bridge-route-timeline-and-what-it-means-for-property>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • TENDENCIAS: Centralización de casi todo el servicio público insular en un solo operador estatal (STELCO); hibridación acelerada con energía solar, baterías y EMS; y apertura contractual progresiva hacia IPP solares privados en las islas exteriores de mayor demanda.
+ • BARRERAS: Dispersión geográfica extrema en cientos de microrredes muy pequeñas que impide economías de escala y encarece el transporte marítimo de diésel; fuerte desafío gerencial y financiero de STELCO al absorber activos y pasivos heredados de FENAKA; baja flexibilidad técnica de redes pequeñas y retrasos en obras de baterías/red que postergan la energización renovable; y sensibilidad política de la reforma tarifaria.
+ • OPORTUNIDADES: Economías de escala en compras de combustible, repuestos y mantenimiento tras la fusión en STELCO; elevada rentabilidad fiscal al desplazar diésel remoto muy costoso mediante contratos IPP solares mucho más baratos; y despliegue de baterías y control automatizado bajo ASSURE/ARISE. La interconexión regional propuesta (OSOWOG) no alcanza estas islas en su primera etapa.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/55191/55191-001-pam-en.pdf>
+- <https://www.adb.org/multimedia/partnership-report2025/story-archive/solar-power-for-a-greener-energy-sector/>
+- <https://documents1.worldbank.org/curated/en/099062724090023235/pdf/P180529-4ffd31f0-eb2e-40d6-afc0-156a20523b73.pdf>
+- <https://content.unops.org/documents/South-Asia-Energy-Transition-Status-Report-2026_ext.pdf>
+- <https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/Uploads/AuditReports/2026/11November/FENAKA_2024___Audit_Report.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://www.sinosoarhybrid.com/good-news-sinosoar-wins-the-bid-for-the-maldives-13-island-15mwp-new-energy-microgrid-project/>
+- <https://now.solar/2026/10/28/agreement-signed-for-15mw-solar-power-project-edition-mv/>
+- <https://environment.gov.mv/en/news/framework-agreement-signed-for-150-mw-hybrid-solar-pv-systems-across-the-maldives>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+
+---
+
+## G2-MV-3 · Maldivas — Red insular de B. Eydhafushi (STELCO con IPP solar Mega First en operación)
+
+- **Hoja / celda ancla:** Grupo 2 / O160
+- **País (Excel):** Maldivas · **Código (Excel):** MV · **ISO alfa-2:** MV
+- **Alcance geográfico:** Isla de B. Eydhafushi (capital del Atolón Baa); microrred insular aislada operada por STELCO (traspasada desde FENAKA en 2026) con integración comercial de planta solar fotovoltaica privada de 1,2 MW (ASPIRE Fase 3 / Mega First) acoplada a 1,5–1,7 MWh de baterías BESS estatales (ARISE), inaugurada el 17-08-2026.
+- **Estado:** completa
+
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Integración vertical
+
+**Detalle o fundamento:** Se clasifica como 'Integración vertical' porque STELCO (tras absorber el Atolón Baa desde FENAKA en 2026) integra la generación diésel base, las baterías y mejoras de red ejecutadas bajo ARISE, la distribución local y la venta minorista en Eydhafushi. El productor privado se limita a generar y entregar energía solar al operador estatal bajo contrato, sin que exista separación legal ni funcional de actividades.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://soegateway.finance.gov.mv/soe/stelco>
+- <https://documents1.worldbank.org/curated/en/402251468300650153/pdf/843850PAD0P145010Box385226B00OUO090.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Mixta
+
+**Detalle o fundamento:** Se clasifica como 'Mixta' porque coexisten propiedad pública estatal en la red, la generación térmica, el almacenamiento en baterías y el suministro minorista (STELCO, propiedad íntegra del Gobierno) con propiedad privada extranjera en generación solar fotovoltaica a través de Mega First Solar (Maldives) Consortium (grupo malasio en consorcio con PowerChina, con garantía MIGA), cuyo informe corporativo del tercer trimestre de 2026 confirmó el inicio de operación de sus plantas solares en Maldivas.
+
+**Fuentes:**
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://soegateway.finance.gov.mv/soe/stelco>
+- <https://documents1.worldbank.org/curated/en/402251468300650153/pdf/843850PAD0P145010Box385226B00OUO090.pdf>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No existe mercado mayorista competitivo: un único operador estatal integrado adquiere la energía solar del productor privado a un precio contractual fijo de largo plazo y abastece el saldo de la demanda insular con su generación propia.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Empresa integrada con IPP
+
+**Detalle o fundamento:** Corresponde 'Empresa integrada con IPP' porque el prestador estatal conserva la integración vertical y compra regularmente energía a un IPP solar privado adjudicado mediante licitación internacional (ASPIRE Fase 3, consorcio Mega First), actuando como Comprador Único en la isla. Como aclara la ficha de MIGA, la energización del activo solar privado dependía del almacenamiento y refuerzo de red estatales bajo ARISE, inaugurados conjuntamente en agosto de 2026. Queda registrado en 'Puntos débiles' verificar el instrumento formal de cesión del PPA desde la disuelta FENAKA hacia STELCO.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El despacho es centralizado a escala insular (Directriz D4): el operador de la central de STELCO en Eydhafushi programa centralmente sus grupos diésel y el sistema de baterías ARISE para absorber la inyección solar del IPP bajo compra garantizada y mantener el balance de la microrred. No existe autodespacho en un mercado competitivo.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://finance.gov.mv/public/attachments/OIF5wHBNxDOa69BFPcfhCNqG0HPLhmImMcA5QobF.pdf>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** PPA de largo plazo (modalidad DBFOOT) a precio fijo en USD; garantía MIGA de riesgo político; Tariff Buy-Down y cuenta escrow prefondeada de seguridad de pagos (programa ASPIRE).
+
+**Detalle o fundamento:** El PPA a precio fijo cubre al IPP frente a riesgos de precio y volumen, y protege al Estado de la volatilidad del diésel en la fracción solar contratada; la garantía de MIGA resguarda la inversión privada frente a riesgos políticos; y los mecanismos ASPIRE (cuenta escrow y Tariff Buy-Down) mitigan el riesgo de atrasos de pago del comprador estatal y viabilizan una tarifa competitiva. El combustible diésel residual continúa cubierto por subsidios estatales, sin derivados financieros.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** No aplica
+
+**Detalle o fundamento:** Sin mercado mayorista operativo (ítem 3 = 'No'), no aplica representación nodal económica (criterio C3/C5). En el plano mayorista existe únicamente el precio contractual fijo del PPA del IPP, mientras que en el plano minorista los usuarios pagan la tarifa doméstica regulada por bloques común a todo el país y subsidiada por el Estado.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** Suministro cautivo
+
+**Detalle o fundamento:** El suministro es cautivo: todos los clientes de B. Eydhafushi son abastecidos exclusivamente por STELCO bajo las tarifas reguladas nacionales, sin derecho a elegir suministrador. Aplica el esquema bilateral de medición neta (2020/R-46) sin apertura minorista.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/electricity-bills-set-to-drop-as-new-tariffs-roll-out/>
+- <https://standard.mv/may-bills-reflect-new-rates-look-back-to-jan-or-dec-for-true-comparison-says-stelco/>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, ante la falta de verificación en inglés de una exclusión normativa expresa o de un registro público abierto de licenciatarios de la URA (mismo fundamento que MV-1).
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, al no existir respaldo regulatorio primario en inglés sobre la exclusión expresa de agregadores (mismo fundamento que MV-1).
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** Microrred insular aislada en el Atolón Baa sin interconexión con otras islas ni con terceros países (la propuesta OSOWOG con India se enfocaría inicialmente en el Gran Malé).
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://pib.gov.in/PressReleasePage.aspx?PRID=2062780>
+- <https://powerline.net.in/2022/04/28/india-and-maldives-to-establish-transmission-interconnection-for-renewable-power-transfer/>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • Contratación y condicionantes técnicas: En el marco de ASPIRE Fase 3, el Gobierno adjudicó en 2022 un contrato DBFOOT para seis islas exteriores al consorcio Mega First–PowerChina. Tras iniciar obras en 2024, la energización quedó sujeta a la instalación estatal de baterías y refuerzos de red bajo el programa ARISE.
+ • Puesta en servicio y cambio de operador: Luego del traspaso del Atolón Baa de FENAKA a STELCO en 2026, Eydhafushi inauguró en agosto de 2026 la operación integrada de su planta solar y almacenamiento en baterías, confirmándose el inicio operativo en los reportes de Mega First del tercer trimestre de 2026.
+ • Perspectiva: A medida que se confirme la energización individual de las cinco islas restantes del mismo contrato, se integrarán a esta categoría.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • TENDENCIAS: B. Eydhafushi consolida el primer caso operativo en islas exteriores de un modelo híbrido que combina generación solar privada (IPP ASPIRE) con almacenamiento y red estatales (ARISE), permitiendo incluso prescindir temporalmente de los grupos diésel en horas de alta irradiación; el esquema se prepara para replicarse en otras islas medianas bajo los nuevos acuerdos firmados por STELCO.
+ • BARRERAS: Fuerte interdependencia entre el avance de obras privadas y las inversiones públicas habilitantes en baterías y redes; necesidad de formalizar públicamente la novación del PPA tras la disolución de FENAKA; y escala reducida de la microrred.
+ • OPORTUNIDADES: Ahorro sustancial y demostrable de diésel importado en atolones exteriores, validando una plantilla contractual replicable (PPA + garantías multilaterales + escrow + BESS) para el resto de la cartera renovable del país. Sin interconexiones internacionales pertinentes.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099062826202046929/pdf/BOSIB-83cf4f0c-f5c1-484b-95b8-673952a3bb09.pdf>
+- <https://www.worldbank.org/en/results/2023/03/14/powered-by-the-sunshine-achieving-cheaper-cleaner-and-sustainable-energy-in-the-maldives>
+- <https://www.miga.org/project/mega-first-solar-ipp-0>
+- <https://mega-first.com/renewable-energy/>
+- <https://mega-first.com/wp-content/uploads/2026/11/3Q2026-Results-Briefing.pdf>
+- <https://mega-first.com/wp-content/uploads/2026/08/2Q2026-Results-Briefing.pdf>
+- <https://corporatemaldives.com/arise-phase-3-begins-with-eydhafushi-solar-grid-connection/>
+- <https://www.plus.mv/english/minister-says-renewable-energy-projects-set-for-completion-by-next-year/>
+- <https://www.sinosoarhybrid.com/good-news-sinosoar-wins-the-bid-for-the-maldives-13-island-15mwp-new-energy-microgrid-project/>
+- <https://now.solar/2026/10/28/agreement-signed-for-15mw-solar-power-project-edition-mv/>
+
+---
+
+## G2-MV-4 · Maldivas — Red insular de R. Dhuvaafaru (MWSC — modelo de servicios integrados)
+
+- **Hoja / celda ancla:** Grupo 2 / V160
+- **País (Excel):** Maldivas · **Código (Excel):** MV · **ISO alfa-2:** MV
+- **Alcance geográfico:** Isla habitada de R. Dhuvaafaru (Atolón Raa); microrred insular aislada operada por Male' Water and Sewerage Company Private Limited (MWSC) bajo su modelo de Integrated Utilities (electricidad, agua potable, alcantarillado y gestión de residuos).
+- **Estado:** completa
+
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Integración vertical
+
+**Detalle o fundamento:** Se clasifica como 'Integración vertical' porque MWSC concentra en R. Dhuvaafaru la generación eléctrica (central diésel y capacidad solar propia), la red de distribución local y la comercialización minorista, operando bajo su modelo de servicios públicos integrados (que reúne electricidad, agua, alcantarillado y residuos en esta única isla). No existe separación legal ni funcional de actividades.
+
+**Fuentes:**
+- <https://soegateway.finance.gov.mv/soe/mwsc>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Mixta
+
+**Detalle o fundamento:** Se clasifica como 'Mixta' porque todas las actividades eléctricas de la isla son ejecutadas por MWSC, cuya propiedad societaria —verificada en sus estados financieros auditados FY2025 y en el registro estatal SOE Gateway— combina participación estatal mayoritaria del Gobierno de Maldivas con participación privada minoritaria de la firma japonesa Hitachi Limited. Adicionalmente, los hogares pueden instalar paneles propios bajo el programa residencial Irun Hakatha. Esta composición accionaria mixta impide agrupar R. Dhuvaafaru con las islas 100% públicas de STELCO (MV-2) o con la isla 100% privada de Villa Hakatha (MV-5).
+
+**Fuentes:**
+- <https://soegateway.finance.gov.mv/soe/mwsc>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No existe mercado mayorista de energía en R. Dhuvaafaru: MWSC abastece de forma exclusiva esta microrred insular aislada con su generación propia, sin intercambios comerciales mayoristas.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Monopolio verticalmente integrado
+
+**Detalle o fundamento:** Corresponde 'Monopolio verticalmente integrado' porque al 10-12-2026 MWSC cubre la totalidad de la demanda de la isla integrando generación propia, distribución y venta minorista, sin competencia mayorista ni compras regulares a IPP en operación. Si bien en septiembre de 2026 MWSC lanzó una licitación para contratar un sistema híbrido solar con baterías bajo modalidad DBOT/PPA, dicho contrato aún está en trámite y no altera la clasificación de facto actual.
+
+**Fuentes:**
+- <https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El despacho es centralizado a escala insular (Directriz D4): MWSC opera en exclusividad la central y la red de distribución de R. Dhuvaafaru, decidiendo centralmente la programación de sus unidades generadoras para cubrir los consumos residenciales, comerciales y sus propias instalaciones de desalación y bombeo.
+
+**Fuentes:**
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** Sin instrumentos contractuales ni financieros de cobertura en operación al 10-12-2026 (en licitación: futuro contrato DBOT/PPA para solar y baterías convocado en septiembre de 2026).
+
+**Detalle o fundamento:** Al corte del 10-12-2026 no operan PPA con terceros ni derivados financieros en la isla. El programa solar residencial Irun Hakatha (basado en medición neta) aporta reducción física de consumo de diésel, mientras que la licitación DBOT/PPA en curso busca introducir a futuro un esquema financiado por contratista para cubrir la inversión inicial y la volatilidad del combustible.
+
+**Fuentes:**
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+- <https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** No aplica
+
+**Detalle o fundamento:** Sin mercado mayorista (ítem 3 = 'No'), la configuración nodal económica no aplica (criterio C3/C5). No existe precio mayorista; en el plano minorista, MWSC opera bajo el marco regulatorio de la URA y publica cargos regulados de conexión diferenciados por categoría de cliente, sin señales locacionales.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** Suministro cautivo
+
+**Detalle o fundamento:** El suministro es cautivo porque todos los usuarios de R. Dhuvaafaru dependen exclusivamente de MWSC como único prestador eléctrico habilitado, sin posibilidad de elegir suministrador. Aplica el esquema de medición neta (2020/R-46 e Irun Hakatha) sin apertura minorista.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, al no existir verificación en inglés de una prohibición normativa expresa ni un registro abierto de licenciatarios de la URA (mismo fundamento que MV-1).
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, por falta de respaldo regulatorio primario en inglés sobre la exclusión expresa de agregadores (mismo fundamento que MV-1).
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** Microrred insular aislada en el Atolón Raa sin interconexión con otras islas ni con mercados eléctricos internacionales.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • Origen singular: Tras ser reconstruida luego del tsunami de 2004, R. Dhuvaafaru adoptó un modelo piloto de servicios públicos integrados a cargo de MWSC, manteniéndose al margen tanto de la antigua FENAKA como del reciente traspaso masivo hacia STELCO en 2026 (no existe información oficial sobre un eventual traspaso futuro).
+ • Marco normativo y proyectos en curso: Sujeta al régimen nacional de la URA y la Ley de Energía de 2021. En diciembre de 2025 lanzó el programa residencial Irun Hakatha para fomentar generación solar en techos con medición neta, y en septiembre de 2026 convocó una licitación DBOT/PPA para instalar un sistema híbrido solar con baterías; si ese proyecto entra en operación con un tercero privado, la isla transitaría hacia 'Empresa integrada con IPP'.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC247299/2nd-amendment-to-the-utility-regulatory-authority-act-act-no-mdv-2026>
+- <https://presidency.gov.mv/Press/Article/37204>
+- <https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+- <https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • TENDENCIAS: Gestión coordinada multi-servicio (agua desalada, saneamiento y electricidad) combinada con autoconsumo residencial y la exploración de contratos DBOT/PPA financiados por contratista para descarbonizar sin presionar capital propio.
+ • BARRERAS: Dependencia actual de generación diésel importada; escala reducida de una sola microrred; escasez de superficie disponible en una isla densamente poblada; e incertidumbre sobre su eventual absorción futura por el operador estatal único STELCO.
+ • OPORTUNIDADES: Aprovechamiento multipropósito de infraestructura (bodega con cubierta solar y baterías en la licitación 2026), acoplamiento con cargas flexibles de plantas desalinizadoras y mejor bancabilidad frente a futuros PPA gracias a la solidez financiera auditada y gobernanza mixta de MWSC. Sin interconexiones internacionales pertinentes.
+
+**Fuentes:**
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.audit.gov.mv/uploads/AuditUpload/2026/08August/MWSC_AR_2025.pdf>
+- <https://www.mwsc.com.mv/electricity-services>
+- <https://www.mwsc.com.mv/press-releases/inauguration-of-mwscs-irun-hakatha-program-in-r-dhuvaafaru>
+- <https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://docs.google.com/gview?embedded=true&url=https://www.mwsc.com.mv/asset/assets::tenders/adv---80.pdf>
+- <https://edition.mv/news/55528>
+- <https://edition.mv/news/53999>
+
+---
+
+## G2-MV-5 · Maldivas — Red insular de ADh. Maamigili (Villa Hakatha Pvt Ltd — servicio público privado)
+
+- **Hoja / celda ancla:** Grupo 2 / AC160
+- **País (Excel):** Maldivas · **Código (Excel):** MV · **ISO alfa-2:** MV
+- **Alcance geográfico:** Isla habitada de ADh. Maamigili (Atolón Alifu Dhaalu); microrred insular aislada donde el servicio público eléctrico regulado es prestado por la empresa privada Villa Hakatha Pvt Ltd (filial del grupo privado Villa Shipping & Trading Company Pvt Ltd).
+- **Estado:** completa
+
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Integración vertical
+
+**Detalle o fundamento:** Se clasifica como 'Integración vertical' porque Villa Hakatha Pvt Ltd reúne en la isla de ADh. Maamigili la generación eléctrica (central diésel local), la red de distribución y la comercialización minorista a residentes y comercios, sin separación de actividades bajo la Ley 18/2021.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Privada
+
+**Detalle o fundamento:** Se clasifica como 'Privada' porque la totalidad de las actividades caracterizadas en ADh. Maamigili (generación, distribución y suministro minorista) pertenecen íntegramente a capital privado a través de Villa Hakatha Pvt Ltd, filial del conglomerado privado maldivo Villa Group. Esta propiedad íntegramente privada en una isla habitada de servicio público distingue a MV-5 de MV-2 (pública) y de MV-1, MV-3 y MV-4 (mixtas).
+
+**Fuentes:**
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No existe mercado mayorista en ADh. Maamigili; el sistema consiste en una microrred insular aislada abastecida en exclusividad por la central del operador privado.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Monopolio verticalmente integrado
+
+**Detalle o fundamento:** Corresponde 'Monopolio verticalmente integrado' porque Villa Hakatha Pvt Ltd abastece de forma exclusiva toda la demanda de servicio público de la isla integrando generación propia y red local, sin competencia mayorista ni compras regulares a productores independientes documentadas en fuentes abiertas.
+
+**Fuentes:**
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El despacho es centralizado a escala insular (Directriz D4): al existir un único operador privado que controla tanto la central generadora como la red de distribución local, Villa Hakatha programa y despacha centralmente sus unidades para abastecer la demanda de la isla sin terceros que se autodespachen.
+
+**Fuentes:**
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** Sin información sobre instrumentos contractuales o financieros específicos (operación privada diésel aislada sujeta a techos tarifarios de la URA).
+
+**Detalle o fundamento:** No existe evidencia pública abierta sobre contratos PPA, licitaciones ni derivados financieros en ADh. Maamigili, y la isla queda fuera del alcance de los programas concesionales multilaterales canalizados a través de empresas públicas estatales. La gestión del riesgo de combustible recae en el operador privado (con logística propia del grupo empresarial) dentro del marco de techos tarifarios supervisado por la URA.
+
+**Fuentes:**
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** No aplica
+
+**Detalle o fundamento:** Sin mercado mayorista (ítem 3 = 'No'), no aplica representación nodal económica (criterio C3/C5). En el nivel minorista, el servicio público está sujeto a los techos tarifarios máximos y estándares de calidad regulados por la URA bajo las leyes de 2020 y 2021.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** Suministro cautivo
+
+**Detalle o fundamento:** El suministro es cautivo porque los habitantes y comercios de ADh. Maamigili dependen obligatoriamente de Villa Hakatha Pvt Ltd como único prestador licenciado en la isla, sin posibilidad legal ni técnica de elegir otro suministrador.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, al no disponerse de una fuente normativa primaria en inglés o registro abierto de licenciatarios de la URA que acredite prohibición legal expresa de comercializadores (mismo fundamento que MV-1).
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, por falta de respaldo normativo primario en inglés sobre la exclusión expresa de agregadores (mismo fundamento que MV-1).
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** Microrred insular aislada en el Atolón Alifu Dhaalu sin interconexión con otras islas ni participación en mercados eléctricos regionales.
+
+**Fuentes:**
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://pib.gov.in/PressReleasePage.aspx?PRID=2062780>
+- <https://powerline.net.in/2022/04/28/india-and-maldives-to-establish-transmission-interconnection-for-renewable-power-transfer/>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • Singularidad histórica: Mientras las centrales locales y comunitarias de las demás islas exteriores fueron absorbidas primero por FENAKA y luego consolidadas en STELCO, ADh. Maamigili —sede de un aeropuerto doméstico privado y fuerte actividad empresarial del Villa Group— conservó su prestación eléctrica en manos de Villa Hakatha Pvt Ltd.
+ • Encuadre regulatorio y brecha de datos: Con la entrada en vigor de la Ley de URA (enmendada en 2026) y la Ley de Energía de 2021, el operador privado queda sujeto a licenciamiento, estándares técnicos, reportes de producción y techos tarifarios máximos. Al no publicar reportes operativos ni financieros abiertos, queda pendiente verificar en el registro oficial de URA el estado vigente de su licencia.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC247299/2nd-amendment-to-the-utility-regulatory-authority-act-act-no-mdv-2026>
+- <https://presidency.gov.mv/Press/Article/37204>
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • TENDENCIAS: Creciente homologación de exigencias técnicas, de licenciamiento y de reporte estadístico por parte de la URA entre operadores públicos y privados, junto a una demanda local impulsada por la conectividad aérea y el turismo local.
+ • BARRERAS: Exclusión práctica de los programas concesionales multilaterales (POISED, ASSURE y ARISE), orientados a empresas estatales; escasa transparencia pública de información operativa; y exposición directa al costo del diésel importado bajo techos tarifarios regulados.
+ • OPORTUNIDADES: Hibridación solar con baterías mediante inversión privada directa aprovechando sinergias operativas con la infraestructura aeroportuaria y portuaria local, además del uso de medición neta por comercios y alojamientos. Sin interconexiones internacionales pertinentes.
+
+**Fuentes:**
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+---
+
+## G2-MV-6 · Maldivas — Resorts turísticos privados con autogeneración propia
+
+- **Hoja / celda ancla:** Grupo 2 / AK160
+- **País (Excel):** Maldivas · **Código (Excel):** MV · **ISO alfa-2:** MV
+- **Alcance geográfico:** ~180 islas-resort turísticas privadas (modelo 'una isla, un resort') con centrales diésel y/o solares-BESS propias y redes internas exclusivas, fuera del servicio público de STELCO/MWSC. Junto con enclaves industriales representan cerca de la mitad de los ~600 MW de capacidad instalada nacional (ADB 2026).
+- **Estado:** completa
+
+### 1. Integración de actividades — _Estructura institucional_
+
+**Respuesta:** Integración vertical
+
+**Detalle o fundamento:** Se clasifica como 'Integración vertical' porque cada isla-resort funciona como un enclave energéticamente autosuficiente en el que el operador hotelero integra generación propia (grupos electrógenos diésel y, crecientemente, solar fotovoltaica y baterías), red interna de distribución y consumo exclusivo de sus instalaciones, plantas desalinizadoras y viviendas de personal. No existe separación de actividades ni acceso de terceros a las redes internas.
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+- <https://ura.gov.mv/en/news/Emerald-Faarufushi>
+
+### 2. Estructura de propiedad — _Estructura institucional_
+
+**Respuesta:** Privada
+
+**Detalle o fundamento:** Se clasifica como 'Privada' porque la totalidad de los activos de generación y distribución interna incluidos en esta ficha pertenece a los operadores turísticos privados de cada isla-resort (los enclaves industriales o aeroportuarios de propiedad estatal fueron excluidos explícitamente del alcance para preservar esta homogeneidad).
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 3. Existencia del mercado — _Mercado mayorista_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** No existe mercado mayorista de energía ni intercambios comerciales entre resorts o con las redes públicas: cada isla-resort genera exclusivamente para su autoconsumo cautivo.
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+
+### 4. Categoría mayorista — _Mercado mayorista_
+
+**Respuesta:** Monopolio verticalmente integrado
+
+**Detalle o fundamento:** Se asigna 'Monopolio verticalmente integrado' como aproximación taxonómica para el autoabastecimiento privado cautivo fuera de servicio público (Directriz D4): el operador de cada isla abastece en exclusividad su propia carga integrando generación y red interna, sin competencia mayorista ni compras a IPP (los resorts que suscriben PPA solares privados con terceros quedan excluidos explícitamente del alcance en la Nota de Alcance).
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://opecfund.org/news/sun-sea-electricity>
+
+### 5. Tipo de despacho — _Mercado mayorista_
+
+**Respuesta:** Despacho centralizado
+
+**Detalle o fundamento:** El despacho es centralizado a escala de cada microrred insular (Directriz D4): dentro de cada isla-resort —que constituye la unidad de análisis— un único operador controla integralmente generación y red interna y decide de forma centralizada la programación, reserva rodante y despacho de sus grupos diésel, inversores solares y baterías mediante su propia casa de máquinas, sin terceros generadores que se autodespachen frente a un operador externo. Aunque operan fuera del despacho de STELCO, las centrales están sujetas a permisos e inspecciones técnicas de seguridad de la URA.
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://ura.gov.mv/en/news/Emerald-Faarufushi>
+- <https://olmack.com/countries/maldives/>
+
+### 6. Instrumentos de cobertura — _Mercado mayorista_
+
+**Respuesta:** Autocobertura física (inversión propia en generación solar y baterías) frente al precio no subsidiado del diésel. Sin derivados financieros. (Los PPA solares privados de largo plazo corresponden a resorts fuera del alcance de esta ficha).
+
+**Detalle o fundamento:** A diferencia de las islas habitadas, los resorts compran diésel a precios de mercado sin subsidio eléctrico minorista, enfrentando plena exposición a su volatilidad internacional. Dentro del alcance de esta ficha (autogeneración propia), la mitigación del riesgo de combustible se realiza mediante cobertura física por inversión directa llave en mano en solar fotovoltaica y almacenamiento en baterías. No se utilizan derivados financieros eléctricos.
+
+**Fuentes:**
+- <https://opecfund.org/news/sun-sea-electricity>
+- <https://www.businesswire.com/news/home/20260422437338/en/>
+
+### 7. Configuración nodal — _Representación nodal_
+
+**Respuesta:** No aplica
+
+**Detalle o fundamento:** Sin mercado mayorista (ítem 3 = 'No'), no aplica representación nodal económica (criterio C3/C5). Tampoco existe precio mayorista ni tarifa minorista de servicio público regulada, pues toda la energía corresponde a autoconsumo privado del resort.
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+
+### 8. Existencia y apertura — _Mercado minorista_
+
+**Respuesta:** Suministro cautivo
+
+**Detalle o fundamento:** Se clasifica como 'Suministro cautivo' por tratarse de autoabastecimiento cautivo: todas las instalaciones hoteleras, desalinizadoras, huéspedes y empleados de la isla dependen exclusivamente del sistema eléctrico interno del operador, sin venta minorista al público ni posibilidad de elegir otro suministrador. No obstante, las plantas cautivas sí están sujetas a registro, permisos e inspecciones de seguridad de la URA.
+
+**Fuentes:**
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+- <https://ura.gov.mv/en/news/Emerald-Faarufushi>
+
+### 9. Comercializadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6: aunque en la práctica se trata de enclaves privados de autoabastecimiento sin comercializadores, no se verificó una prohibición legal expresa en inglés ni un registro abierto de licenciatarios de la URA.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 10. Agregadores — _Mercado minorista_
+
+**Respuesta:** Sin información
+
+**Detalle o fundamento:** Se declara 'Sin información' por aplicación estricta de C4/C6, al no disponerse de respaldo regulatorio primario en inglés sobre la exclusión expresa de agregadores.
+
+**Fuentes:**
+- <https://leap.unep.org/en/countries/mv/national-legislation/energy-act-no-18-2021>
+- <http://faolex.fao.org/docs/pdf/mdv220922.pdf>
+- <https://leap.unep.org/en/countries/mv/national-legislation/net-metering-regulations-no-r46-2020>
+- <https://www.adb.org/sites/default/files/publication/872256/manual-maldives-rooftop-photovoltaic-systems.pdf>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+
+### 11. Participación en mercados — _Integración regional_
+
+**Respuesta:** No
+
+**Detalle o fundamento:** Microrredes privadas insulares completamente aisladas, sin interconexión entre resorts, con la red pública ni con terceros países.
+
+**Fuentes:**
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+
+### 12. Evolución del sistema — _Contexto y trayectoria_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • Desarrollo paralelo autofinanciado: Bajo el modelo turístico 'una isla, un resort', la autogeneración privada construyó un parque eléctrico de gran peso nacional, completamente fuera de las redes estatales y sin subsidios eléctricos.
+ • Supervisión técnica y transición tecnológica: Las leyes de 2020 y 2021 (y la enmienda URA de 2026) fortalecieron el perímetro de fiscalización técnica, licenciamiento y reporte de datos de la URA sobre centrales cautivas de resorts, confirmado por inspecciones recientes en terreno. Al enfrentar el costo pleno del diésel y la demanda turística por sostenibilidad, los resorts lideraron tempranamente la adopción de solar flotante y almacenamiento en baterías en Maldivas.
+
+**Fuentes:**
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC232974/utility-regulatory-authority-act-act-no-26-of-2020-mdv-2020>
+- <https://leap.unep.org/en/countries/mv/national-legislation/utility-regulatory-authority-act-act-no-26-2020>
+- <https://www.fao.org/faolex/en/documents/LEX-FAOC247299/2nd-amendment-to-the-utility-regulatory-authority-act-act-no-mdv-2026>
+- <https://presidency.gov.mv/Press/Article/37204>
+- <https://unstats.un.org/unsd/energystats/events/2026-Beihai-China/Maldives.pdf>
+- <https://unstats.un.org/unsd/energy/meetings/2016iwc/25maldives.pdf>
+- <https://documents1.worldbank.org/curated/en/099032024024529330/pdf/P1807771a1f3800c1a06211504f4abc0f6.pdf>
+- <https://documents1.worldbank.org/curated/en/099082625201034016/pdf/P172788-73ae6ea8-0f3f-4248-82e1-0efb885cea59.pdf>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://opecfund.org/news/sun-sea-electricity>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+- <https://www.businesswire.com/news/home/20260422437338/en/>
+- <https://ura.gov.mv/en/news/Emerald-Faarufushi>
+
+### 13. Tendencias, barreras y oportunidades — _Análisis_
+
+**Respuesta:** Ver detalle
+
+**Detalle o fundamento:** • TENDENCIAS: Adopción acelerada de sistemas híbridos solares (en techos y flotantes en lagunas) con baterías de gran escala por rentabilidad directa y estándares ambientales hoteleros; integración de solar con desalación por ósmosis inversa; y mayor fiscalización técnica de la URA.
+ • BARRERAS: Escasez de suelo terrestre y restricciones paisajísticas en islas pequeñas; falta de estadísticas públicas abiertas desagregadas por resort; ambiente marino corrosivo y exposición climática para sistemas flotantes; y sensibilidad del sector hotelero frente a shocks geopolíticos externos.
+ • OPORTUNIDADES: Retornos muy favorables al sustituir diésel no subsidiado; contribución sustantiva a las metas renovables nacionales y posible vinculación de incentivos al impuesto turístico verde (Green Tax); y expansión de modelos de energía como servicio (en el segmento paralelo con PPA privados). Sin interconexiones internacionales pertinentes.
+
+**Fuentes:**
+- <https://climate-laws.org/document/paving-the-way-for-a-just-energy-transition-in-maldives-roadmap-for-the-energy-sector-2024-2033_6691>
+- <https://mote.gov.mv/download/4333/>
+- <https://www.adb.org/sites/default/files/project-documents/60245/60245-001-sd-1168156-en.pdf>
+- <https://www.adb.org/sites/default/files/publication/1135881/mld-ado-april-2026.pdf>
+- <https://documents1.worldbank.org/curated/en/099062724090023235/pdf/P180529-4ffd31f0-eb2e-40d6-afc0-156a20523b73.pdf>
+- <https://content.unops.org/documents/South-Asia-Energy-Transition-Status-Report-2026_ext.pdf>
+- <https://opecfund.org/news/sun-sea-electricity>
+- <https://olmack.com/countries/maldives/>
+- <https://old.environment.gov.mv/v2/en/news/33700>
+- <https://www.businesswire.com/news/home/20260422437338/en/>

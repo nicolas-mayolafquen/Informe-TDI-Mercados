@@ -8,6 +8,7 @@ Figuras:
                                        en los 10 ítems de lista cerrada (Sección 4)
   fig_distribucion_categorias_regional categorías mayoristas y apertura minorista en la región
   fig_comparacion_global_categorias    categorías mayoristas: Grupo 2 frente al resto del curso
+                                       (variante _slide: C4 a C7 agrupadas, para la lámina)
 
 Uso:
   python scripts/generate_figures.py [--json-g2 RUTA] [--json-global RUTA] [--out DIR]
@@ -348,6 +349,49 @@ def fig_comparacion_global(glob: dict, definicion, out: Path) -> None:
     guardar(fig, out, "fig_comparacion_global_categorias")
 
 
+def fig_comparacion_global_lamina(glob: dict, definicion, out: Path) -> None:
+    """Variante para lámina: las cuatro categorías con mercado (C4 a C7) se agrupan en una fila
+    y se dibuja al tamaño final (sin reescalar) para que el texto quede en 7 pt."""
+    cats = [c for c in definicion["categoria_mayorista"]["opciones"] if c != "Sin información"]
+    g2 = glob["conteos_grupo2"]["categoria_mayorista"]
+    resto = glob["conteos_resto_grupos"]["categoria_mayorista"]
+    n_g2, n_resto = sum(g2.values()), sum(resto.values())
+    filas = [
+        ("Monopolio integrado (C1)", [cats[0]]),
+        ("Integrada con IPP (C2)", [cats[1]]),
+        ("Separación con IPP (C3)", [cats[2]]),
+        ("Pool o bolsa (C4 a C7)", cats[3:7]),
+        ("Múltiples mecanismos (C8)", [cats[7]]),
+        ("Sin información o sin dato", ["Sin información", "(vacío o fuera de lista)"]),
+    ]
+    pct_g2 = [100 * sum(g2.get(c, 0) for c in cs) / n_g2 for _, cs in filas]
+    pct_resto = [100 * sum(resto.get(c, 0) for c in cs) / n_resto for _, cs in filas]
+    grupos_con_datos = sum(1 for g in glob["grupos"] if g["grupo"] != 2 and g["fichas_con_contenido"] > 0)
+
+    ancho, alto = 3.45, 2.3
+    fig = plt.figure(figsize=(ancho, alto))
+    izq = 1.42
+    ax = fig.add_axes([izq / ancho, 0.02, (ancho - izq - 0.3) / ancho, 0.83])
+    n = len(filas)
+    vmax = max(pct_g2 + pct_resto)
+    ax.set_xlim(0, vmax * 1.12)
+    ax.set_ylim(n - 0.5, -0.5)
+    limpiar_ejes(ax)
+    ax.axvline(0, color=EJE, lw=0.8)
+    alto_barra, sep = 0.36, 0.02
+    for i, (rot, _) in enumerate(filas):
+        ax.text(-0.03 * vmax, i, rot, ha="right", va="center", fontsize=7, color=TINTA)
+        for desplaz, v, color in ((-(alto_barra / 2 + sep), pct_g2[i], SERIE_1),
+                                  (alto_barra / 2 + sep, pct_resto[i], SERIE_2)):
+            barra_h(ax, fig, i + desplaz, v, alto_barra, color, radio_pt=1.5)
+            ax.text(v + 0.015 * vmax, i + desplaz, f"{v:.0f} %", ha="left", va="center", fontsize=6,
+                    color=TINTA_2 if v else TINTA_TENUE)
+    leyenda(fig, 0.05, alto - 0.12, ancho - 0.1,
+            [(SERIE_1, f"Grupo 2, Asia meridional (n = {n_g2})"),
+             (SERIE_2, f"Resto del curso, {grupos_con_datos} grupos (n = {n_resto})")], fs=6.5)
+    guardar(fig, out, "fig_comparacion_global_categorias_slide")
+
+
 # ---------------------------------------------------------------------------------------
 # Programa principal
 # ---------------------------------------------------------------------------------------
@@ -372,9 +416,10 @@ def main(argv=None) -> int:
     fig_matriz_calor(fichas, etiquetas, abrev, args.out, FORMATO_LAMINA)
     fig_distribucion_regional(fichas, definicion, args.out)
     fig_comparacion_global(glob, definicion, args.out)
+    fig_comparacion_global_lamina(glob, definicion, args.out)
 
     con = sum(1 for f in fichas if f["estado"] != "vacía")
-    print(f"Figuras en {args.out}: 4 (PDF y PNG; la matriz también en versión para lámina). Unidades del Grupo 2 con ficha: {con} de {len(fichas)}.")
+    print(f"Figuras en {args.out}: 4 (PDF y PNG; la matriz y la comparación global también en versión para lámina). Unidades del Grupo 2 con ficha: {con} de {len(fichas)}.")
     return 0
 
 

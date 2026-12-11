@@ -8,6 +8,9 @@ el trabajo sobre las fuentes vive aparte, en data/fuentes/:
   fuentes_para_maestro.xlsx  Generado. Celdas «Fuente o enlace» ya formateadas y ordenadas,
                              en las mismas coordenadas de la hoja «Grupo 2» del maestro,
                              para copiarlas y pegarlas como valores. No se edita a mano.
+  fuentes_detalle.xlsx       Generado. Las mismas fuentes en formato amplio (título, tema,
+                             ítems que respalda, estado del enlace) y las descartadas con su
+                             motivo. No se edita a mano.
 
 Uso:
   python scripts/fuentes_revision.py actualizar [--iso AF BD PK] [--sin-red] [--refrescar]
@@ -16,6 +19,8 @@ Uso:
       Con red, verifica que cada URL abra y lee título y fecha de la página o del PDF.
   python scripts/fuentes_revision.py celdas [--iso AF BD PK]
       Escribe fuentes_para_maestro.xlsx desde la planilla revisada.
+  python scripts/fuentes_revision.py detalle [--iso AF BD PK]
+      Escribe fuentes_detalle.xlsx desde la planilla revisada.
 
 Formato de cada fuente (el de las fichas de Sri Lanka, más el nivel):
   URL — [Autor/organización: … | Año/fecha: … | Nivel: n – etiqueta]
@@ -52,6 +57,7 @@ DIR_FUENTES = RAIZ / "data" / "fuentes"
 PLANILLA = DIR_FUENTES / "fuentes_revision.xlsx"
 RESPALDO = DIR_FUENTES / "fuentes_revision.respaldo.xlsx"
 SALIDA = DIR_FUENTES / "fuentes_para_maestro.xlsx"
+SALIDA_DETALLE = DIR_FUENTES / "fuentes_detalle.xlsx"
 
 # Fichas que ya usan este flujo. Agregar los demás países cuando el grupo adopte la escala.
 ISO_POR_DEFECTO = ["AF", "BD", "PK"]
@@ -157,7 +163,7 @@ COLUMNAS = [
     ("usos", "Usos (ficha.ítem)", 24, "auto"),
     ("celdas", "Celdas en el maestro", 18, "auto"),
     ("verificacion", "Verificación automática", 26, "auto"),
-    ("titulo", "Título (página o PDF)", 40, "auto"),
+    ("titulo_prop", "Título (página o PDF)", 40, "auto"),
     ("autor_prop", "Autor/organización propuesto", 32, "auto"),
     ("fecha_prop", "Año/fecha propuesta", 13, "auto"),
     ("fecha_origen", "Origen de la fecha", 20, "auto"),
@@ -167,6 +173,8 @@ COLUMNAS = [
     ("autor", "Autor/organización", 32, "manual"),
     ("fecha", "Año/fecha", 13, "manual"),
     ("nivel", "Nivel", 8, "manual"),
+    ("titulo", "Título", 40, "manual"),
+    ("tema", "Tema en una frase", 45, "manual"),
     ("respalda", "¿Respalda la ficha?", 12, "manual"),
     ("quitar_de", "Quitar de", 14, "manual"),
     ("agregar_a", "Agregar a", 14, "manual"),
@@ -174,6 +182,9 @@ COLUMNAS = [
 ]
 CLAVES = [c[0] for c in COLUMNAS]
 MANUALES = [c[0] for c in COLUMNAS if c[3] == "manual"]
+# Columnas agregadas después de la primera versión de la planilla: si faltan, se crean vacías.
+AGREGADAS = {"titulo", "tema"}
+ANCHAS = {"usos", "celdas", "titulo_prop", "titulo", "tema", "notas"}  # con ajuste de texto
 FILAS_VALIDACION = 1000  # filas con listas desplegables en las columnas manuales
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -226,7 +237,12 @@ def nivel_de(v) -> int | None:
 
 
 def orden_fecha(s: str) -> tuple[int, int, int]:
-    """«02-06-2026» -> (2026, 6, 2); «05-2026» -> (2026, 5, 0); sin año -> (0, 0, 0)."""
+    """«02-06-2026» -> (2026, 6, 2); «05-2026» -> (2026, 5, 0); sin año -> (0, 0, 0).
+
+    «s. f. (verif. 12-2026)» no tiene fecha: la de verificación no cuenta para ordenar.
+    """
+    if re.match(r"s\.\s*f\.", s or "", re.I):
+        return (0, 0, 0)
     m = re.search(r"\b(?:(\d{1,2})-)?(?:(\d{1,2})-)?((?:19|20)\d{2})\b", s or "")
     if not m:
         return (0, 0, 0)
@@ -392,10 +408,10 @@ def proponer(url: str, con_red: bool) -> dict:
     autor, nivel = regla(url)
     fecha, origen = fecha_de_url(url)
     prop = {"autor_prop": autor, "nivel_prop": nivel, "fecha_prop": fecha,
-            "fecha_origen": origen, "verificacion": "", "titulo": ""}
+            "fecha_origen": origen, "verificacion": "", "titulo_prop": ""}
     if con_red:
         c = consultar(url)
-        prop["verificacion"], prop["titulo"] = c["verificacion"], c["titulo"]
+        prop["verificacion"], prop["titulo_prop"] = c["verificacion"], c["titulo"]
         f_red, o_red = c["fecha"] if isinstance(c["fecha"], tuple) else ("", "")
         # Prioridad: fecha exacta en la URL (prensa) > metadatos de la página > fecha de
         # carga en la URL > metadatos del PDF (fecha de creación del archivo).
@@ -414,12 +430,12 @@ def leer_planilla(ruta: Path) -> list[dict]:
     enc = {texto(c.value): i for i, c in enumerate(ws[1])}
     por_encabezado = {c[1]: c[0] for c in COLUMNAS}
     idx = {por_encabezado[h]: i for h, i in enc.items() if h in por_encabezado}
-    faltan = [c[1] for c in COLUMNAS if c[0] not in idx]
+    faltan = [c[1] for c in COLUMNAS if c[0] not in idx and c[0] not in AGREGADAS]
     if faltan:
         sys.exit(f"La planilla {ruta} no tiene las columnas {faltan}. No cambies los encabezados.")
     filas = []
     for fila in ws.iter_rows(min_row=2, values_only=True):
-        d = {k: (fila[i] if i < len(fila) else None) for k, i in idx.items()}
+        d = {k: None for k in AGREGADAS} | {k: (fila[i] if i < len(fila) else None) for k, i in idx.items()}
         if texto(d["url"]):
             d["url"] = texto(d["url"])
             filas.append(d)
@@ -468,8 +484,7 @@ def escribir_planilla(filas: list[dict], ruta: Path) -> None:
     for i, f in enumerate(filas, start=2):
         for j, (clave, _, _, tipo) in enumerate(COLUMNAS, start=1):
             c = ws.cell(row=i, column=j, value=f.get(clave))
-            c.alignment = Alignment(wrap_text=clave in ("usos", "celdas", "titulo", "notas"),
-                                    vertical="top")
+            c.alignment = Alignment(wrap_text=clave in ANCHAS, vertical="top")
             if tipo == "manual":
                 c.fill = CELDA_MANUAL
     for j in range(len(COLUMNAS)):
@@ -495,17 +510,19 @@ def escribir_instrucciones(ws) -> None:
         ("Cómo usar esta planilla", True),
         ("1. Abre cada URL una vez. Las columnas grises las escribe el script; las amarillas son tuyas y el script nunca las modifica.", False),
         ("2. Confirma o corrige autor/organización, año/fecha y nivel. Si dejas una celda amarilla vacía, se usa el valor propuesto.", False),
-        ("3. «¿Respalda la ficha?»: si la fuente sostiene lo que dicen los ítems donde se usa (Sí, Parcial o No).", False),
-        ("4. «URL corregida»: la URL que debe quedar en la ficha cuando la original está rota o hay una versión estable.", False),
-        ("5. «Quitar de» y «Agregar a»: ítems en formato ficha.ítem separados por comas (ej.: BD-1.6, PK-2.13). En «Quitar de» también vale «todas».", False),
+        ("   Páginas vivas sin fecha de publicación: «s. f. (verif. MM-AAAA)», con el mes en que se revisó.", False),
+        ("3. «Título» y «Tema en una frase» van al Excel de formato amplio (fuentes_detalle.xlsx), no a la celda del maestro.", False),
+        ("4. «¿Respalda la ficha?»: si la fuente sostiene lo que dicen los ítems donde se usa (Sí, Parcial o No).", False),
+        ("5. «URL corregida»: la URL que debe quedar en la ficha cuando la original está rota o hay una versión estable.", False),
+        ("6. «Quitar de» y «Agregar a»: ítems en formato ficha.ítem separados por comas (ej.: BD-1.6, PK-2.13). En «Quitar de» también vale «todas». Anota el motivo en «Notas».", False),
         ("   Para agregar una fuente nueva, escribe su URL en una fila vacía al final y completa «Agregar a».", False),
-        ("6. Marca «Revisado» = Sí cuando termines la fila.", False),
-        ("7. Ejecuta: python scripts/fuentes_revision.py celdas. Genera data/fuentes/fuentes_para_maestro.xlsx.", False),
-        ("8. En ese archivo, la hoja «Estado» dice qué rangos copiar. Pégalos en el Excel del curso con Pegado especial → Valores.", False),
-        ("9. Al descargar el Excel nuevo a data/raw/, ejecuta mingw32-make data y luego python scripts/fuentes_revision.py actualizar.", False),
+        ("7. Marca «Revisado» = Sí cuando termines la fila.", False),
+        ("8. Cierra esta planilla y ejecuta: mingw32-make fuentes. Genera fuentes_para_maestro.xlsx y fuentes_detalle.xlsx en data/fuentes/.", False),
+        ("9. En fuentes_para_maestro.xlsx, la hoja «Estado» dice qué rangos copiar. Pégalos en el Excel del curso con Pegado especial → Valores.", False),
+        ("10. Al descargar el Excel nuevo a data/raw/, ejecuta: mingw32-make data fuentes-revision fuentes.", False),
         ("", False),
         ("Formato de cada fuente en la celda", True),
-        ("URL — [Autor/organización: … | Año/fecha: … | Nivel: n – etiqueta]. Orden: nivel 1 primero; dentro del nivel, la más reciente primero.", False),
+        ("URL — [Autor/organización: … | Año/fecha: … | Nivel: n – etiqueta]. Orden: nivel 1 primero; dentro del nivel, la más reciente primero; las sin fecha al final.", False),
         ("", False),
         ("Escala de niveles (propuesta del grupo; mide el tipo de fuente, no si respalda la afirmación)", True),
     ]
@@ -614,50 +631,65 @@ def cmd_actualizar(args) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Subcomando: celdas
+# Valores finales de una fuente (lo manual manda sobre lo propuesto)
 # ---------------------------------------------------------------------------
-def linea(f: dict) -> str:
-    url = texto(f.get("url_corregida")) or f["url"]
-    autor = texto(f.get("autor")) or texto(f.get("autor_prop")) or "por completar"
-    fecha = texto(f.get("fecha")) or texto(f.get("fecha_prop")) or "s. f."
-    n = nivel_de(f.get("nivel")) or nivel_de(f.get("nivel_prop"))
-    nivel = f"{n} – {NIVELES[n]}" if n else "por clasificar"
-    return f"{url} — [Autor/organización: {autor} | Año/fecha: {fecha} | Nivel: {nivel}]"
+def url_final(f: dict) -> str:
+    return texto(f.get("url_corregida")) or f["url"]
 
 
-def normalizar_celda(s: str | None) -> str:
-    return "\n".join(l.strip() for l in (s or "").splitlines() if l.strip())
+def autor_final(f: dict) -> str:
+    return texto(f.get("autor")) or texto(f.get("autor_prop")) or "por completar"
 
 
-def cmd_celdas(args) -> None:
-    sys.path.insert(0, str(RAIZ / "scripts"))
-    from extract_excel import _URL  # misma detección de URLs que la extracción
+def fecha_final(f: dict) -> str:
+    return texto(f.get("fecha")) or texto(f.get("fecha_prop")) or "s. f."
 
+
+def nivel_final(f: dict) -> int | None:
+    return nivel_de(f.get("nivel")) or nivel_de(f.get("nivel_prop"))
+
+
+def nivel_texto(f: dict) -> str:
+    n = nivel_final(f)
+    return f"{n} – {NIVELES[n]}" if n else "por clasificar"
+
+
+def orden_fuente(f: dict) -> tuple:
+    """Nivel (1 primero), luego la fecha más reciente; las sin fecha quedan al final."""
+    return (nivel_final(f) or 9, tuple(-x for x in orden_fecha(fecha_final(f))))
+
+
+def quitada_de(f: dict, tk: str) -> bool:
+    q = texto(f.get("quitar_de"))
+    return q.lower() == "todas" or tk in tokens_de(q)
+
+
+def leer_planilla_o_salir() -> list[dict]:
     filas = leer_planilla(PLANILLA)
     if not filas:
         sys.exit(f"No existe {rel(PLANILLA)}. Ejecuta primero: "
                  "python scripts/fuentes_revision.py actualizar")
+    return filas
+
+
+def indice_urls(filas: list[dict]) -> dict[str, dict]:
+    """URL del maestro -> fila de la planilla (también por la URL corregida)."""
     por_url = {f["url"]: f for f in filas}
     for f in filas:
         if texto(f.get("url_corregida")):
             por_url.setdefault(texto(f["url_corregida"]), f)
-    fichas = fichas_de(args.json, args.iso)
+    return por_url
 
-    wb = Workbook()
-    hoja = wb.active
-    hoja.title = "Grupo 2"
-    estado = wb.create_sheet("Estado", 0)
-    resumen, detalle, faltantes = [], [], []
 
+def seleccion_por_item(fichas: list[dict], filas: list[dict]):
+    """Fuentes finales de cada ítem: las del maestro, más «Agregar a», menos «Quitar de»,
+    sin duplicados y en el orden de la celda.
+
+    Devuelve [(ficha, ítem, [fila, …])] y las URL del maestro que no están en la planilla.
+    """
+    por_url = indice_urls(filas)
+    resultado, faltantes = [], []
     for fi in fichas:
-        col = re.match(r"([A-Z]+)", fi["items"][0]["celdas"]["fuente"])[1]
-        filas_ficha = [int(re.search(r"\d+", it["celdas"]["fuente"])[0]) for it in fi["items"]]
-        rango = f"{col}{min(filas_ficha)}:{col}{max(filas_ficha)}"
-        hoja[f"{col}{min(filas_ficha) - 1}"] = "Fuente o enlace"
-        hoja[f"{col}{min(filas_ficha) - 2}"] = f"{fi['ficha_id']} · copiar {rango}"
-        hoja[f"{col}{min(filas_ficha) - 2}"].font = Font(bold=True)
-        hoja.column_dimensions[col].width = 100
-        fuentes_ficha, distintas = set(), 0
         for it in fi["items"]:
             tk = token(fi["ficha_id"], it["n"])
             elegidas: list[tuple[int, dict]] = []
@@ -668,33 +700,68 @@ def cmd_celdas(args) -> None:
                     continue
                 elegidas.append((pos, f))
             elegidas += [(999, f) for f in filas if tk in tokens_de(texto(f.get("agregar_a")))]
-            elegidas = [(p, f) for p, f in elegidas
-                        if tk not in tokens_de(texto(f.get("quitar_de")))
-                        and texto(f.get("quitar_de")).lower() != "todas"]
             vistas, unicas = set(), []
             for p, f in elegidas:
-                clave = texto(f.get("url_corregida")) or f["url"]
-                if clave not in vistas:
-                    vistas.add(clave)
+                if not quitada_de(f, tk) and url_final(f) not in vistas:
+                    vistas.add(url_final(f))
                     unicas.append((p, f))
-            unicas.sort(key=lambda pf: (
-                nivel_de(pf[1].get("nivel")) or nivel_de(pf[1].get("nivel_prop")) or 9,
-                tuple(-x for x in orden_fecha(texto(pf[1].get("fecha")) or texto(pf[1].get("fecha_prop")))),
-                pf[0]))
+            unicas.sort(key=lambda pf: (*orden_fuente(pf[1]), pf[0]))
+            resultado.append((fi, it, [f for _, f in unicas]))
+    return resultado, faltantes
+
+
+# ---------------------------------------------------------------------------
+# Subcomando: celdas
+# ---------------------------------------------------------------------------
+def linea(f: dict) -> str:
+    return (f"{url_final(f)} — [Autor/organización: {autor_final(f)} | "
+            f"Año/fecha: {fecha_final(f)} | Nivel: {nivel_texto(f)}]")
+
+
+def normalizar_celda(s: str | None) -> str:
+    return "\n".join(l.strip() for l in (s or "").splitlines() if l.strip())
+
+
+def cmd_celdas(args) -> None:
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from extract_excel import _URL  # misma detección de URLs que la extracción
+
+    filas = leer_planilla_o_salir()
+    fichas = fichas_de(args.json, args.iso)
+    seleccion, faltantes = seleccion_por_item(fichas, filas)
+    por_item = {(fi["ficha_id"], it["n"]): fs for fi, it, fs in seleccion}
+
+    wb = Workbook()
+    hoja = wb.active
+    hoja.title = "Grupo 2"
+    estado = wb.create_sheet("Estado", 0)
+    resumen, detalle = [], []
+
+    for fi in fichas:
+        col = re.match(r"([A-Z]+)", fi["items"][0]["celdas"]["fuente"])[1]
+        filas_ficha = [int(re.search(r"\d+", it["celdas"]["fuente"])[0]) for it in fi["items"]]
+        rango = f"{col}{min(filas_ficha)}:{col}{max(filas_ficha)}"
+        hoja[f"{col}{min(filas_ficha) - 1}"] = "Fuente o enlace"
+        hoja[f"{col}{min(filas_ficha) - 2}"] = f"{fi['ficha_id']} · copiar {rango}"
+        hoja[f"{col}{min(filas_ficha) - 2}"].font = Font(bold=True)
+        hoja.column_dimensions[col].width = 100
+        fuentes_ficha, distintas = {}, 0
+        for it in fi["items"]:
+            unicas = por_item[(fi["ficha_id"], it["n"])]
             # Líneas sin URL que ya estaban en la celda: se conservan al final.
             sueltas = [l.strip() for l in (it["fuente_texto"] or "").splitlines()
                        if l.strip() and not _URL.search(l)]
-            nuevo = "\n".join([linea(f) for _, f in unicas] + sueltas)
+            nuevo = "\n".join([linea(f) for f in unicas] + sueltas)
             celda = it["celdas"]["fuente"]
             hoja[celda] = nuevo
             hoja[celda].alignment = Alignment(wrap_text=True, vertical="top")
-            revisadas = sum(1 for _, f in unicas if texto(f.get("revisado")) == "Sí")
+            revisadas = sum(1 for f in unicas if texto(f.get("revisado")) == "Sí")
             igual = normalizar_celda(nuevo) == normalizar_celda(it["fuente_texto"])
             distintas += not igual
-            fuentes_ficha |= {f["url"] for _, f in unicas}
+            fuentes_ficha |= {f["url"]: f for f in unicas}
             detalle.append([celda, fi["ficha_id"], it["n"], it["item"], len(unicas), revisadas,
                             "Sí" if igual else "No"])
-        rev = sum(1 for u in fuentes_ficha if texto(por_url[u].get("revisado")) == "Sí")
+        rev = sum(1 for f in fuentes_ficha.values() if texto(f.get("revisado")) == "Sí")
         resumen.append([fi["ficha_id"], fi["sistema"] or "", rango, len(fuentes_ficha), rev,
                         distintas, "Sí" if rev == len(fuentes_ficha) and distintas else
                         ("Ya está en el maestro" if not distintas else "No")])
@@ -730,16 +797,133 @@ def cmd_celdas(args) -> None:
     for r in resumen:
         print(f"  {r[0]}  {r[2]:<10} {r[4]:>3}/{r[3]:<3} revisadas · "
               f"{r[5]:>2} celdas distintas del maestro · ¿lista?: {r[6]}")
+    avisar_faltantes(faltantes)
+
+
+def avisar_faltantes(faltantes: list[str]) -> None:
     if faltantes:
         print(f"AVISO: {len(faltantes)} URL del maestro no están en la planilla (ejecuta «actualizar»):",
               *faltantes[:10], sep="\n  ")
+
+
+# ---------------------------------------------------------------------------
+# Subcomando: detalle (formato amplio)
+# ---------------------------------------------------------------------------
+def escribir_tabla(ws, encabezados: list[tuple[str, int]], filas: list[list],
+                   col_url: int | None = None) -> None:
+    for j, (h, ancho) in enumerate(encabezados, start=1):
+        c = ws.cell(row=1, column=j, value=h)
+        c.font = Font(bold=True)
+        c.fill = ENCABEZADO_AUTO
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+        ws.column_dimensions[get_column_letter(j)].width = ancho
+    for i, r in enumerate(filas, start=2):
+        for j, v in enumerate(r, start=1):
+            c = ws.cell(row=i, column=j, value=v)
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+            if j == col_url and v:
+                c.hyperlink = normalizar_url(v)
+                c.font = Font(color="1D4ED8", underline="single")
+    ws.freeze_panes = "C2"
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(encabezados))}{max(len(filas) + 1, 2)}"
+
+
+def cmd_detalle(args) -> None:
+    filas = leer_planilla_o_salir()
+    fichas = fichas_de(args.json, args.iso)
+    seleccion, faltantes = seleccion_por_item(fichas, filas)
+    por_url = indice_urls(filas)
+    pais = {fi["iso"]: fi["pais"] for fi in fichas}
+    orden_iso = {iso: k for k, iso in enumerate(args.iso)}
+
+    # Ítems que respalda cada fuente y de cuáles se quitó, por país.
+    respalda: dict[tuple[str, str], list[str]] = {}
+    quitada: dict[tuple[str, str], list[str]] = {}
+    por_id = {f["id"]: f for f in filas}
+    for fi, it, fs in seleccion:
+        tk = token(fi["ficha_id"], it["n"])
+        for f in fs:
+            respalda.setdefault((fi["iso"], f["id"]), []).append(tk)
+        for u in dict.fromkeys(it["fuentes"] or []):
+            if (f := por_url.get(u)) is not None and quitada_de(f, tk):
+                quitada.setdefault((fi["iso"], f["id"]), []).append(tk)
+
+    def clave(iso_id):
+        iso, fid = iso_id
+        return (orden_iso.get(iso, 99), *orden_fuente(por_id[fid]), fid)
+
+    def titulo(f):
+        return texto(f.get("titulo")) or texto(f.get("titulo_prop"))
+
+    filas_fuentes = [
+        [pais[iso], fid, nivel_texto(f), autor_final(f), fecha_final(f), titulo(f),
+         texto(f.get("tema")), ", ".join(respalda[(iso, fid)]), url_final(f),
+         texto(f.get("verificacion")), "Sí" if texto(f.get("revisado")) == "Sí" else "No"]
+        for iso, fid in sorted(respalda, key=clave) for f in [por_id[fid]]]
+    filas_descartadas = [
+        [pais[iso], fid, nivel_texto(f), autor_final(f), titulo(f),
+         ", ".join(quitada[(iso, fid)]), texto(f.get("notas")), url_final(f)]
+        for iso, fid in sorted(quitada, key=clave) for f in [por_id[fid]]]
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Fuentes"
+    escribir_tabla(ws, [("País", 11), ("ID", 7), ("Nivel", 16), ("Autor/organización", 30),
+                        ("Año/fecha", 12), ("Título", 45), ("Tema en una frase", 55),
+                        ("Ítems que respalda", 20), ("URL", 45), ("Estado del enlace", 22),
+                        ("Revisada", 9)], filas_fuentes, col_url=9)
+    escribir_tabla(wb.create_sheet("Descartadas"),
+                   [("País", 11), ("ID", 7), ("Nivel", 16), ("Autor/organización", 30), ("Título", 45),
+                    ("Quitada de", 20), ("Motivo", 60), ("URL", 45)], filas_descartadas, col_url=8)
+
+    # Resumen: fuentes por país y nivel, y notas de lectura.
+    rs = wb.create_sheet("Resumen")
+    encabezado = ["País", *[f"{n} – {NIVELES[n]}" for n in NIVELES], "Sin nivel", "Total",
+                  "Revisadas", "Descartadas"]
+    conteo = []
+    for iso in sorted({iso for iso, _ in respalda} | {iso for iso, _ in quitada}, key=orden_iso.get):
+        ids = [fid for i, fid in respalda if i == iso]
+        niveles = [nivel_final(por_id[fid]) for fid in ids]
+        conteo.append([pais[iso], *[niveles.count(n) for n in NIVELES], niveles.count(None), len(ids),
+                       sum(1 for fid in ids if texto(por_id[fid].get("revisado")) == "Sí"),
+                       sum(1 for i, fid in quitada if i == iso and (i, fid) not in respalda)])
+    escribir_tabla(rs, [(h, 14) for h in encabezado], conteo)
+    rs.freeze_panes = None
+    fila = len(conteo) + 3
+    notas = [
+        ("Cómo leer este archivo", True),
+        ("«Fuentes»: una fila por fuente y país, en el orden de las celdas del maestro (nivel 1 primero; dentro "
+         "del nivel, la más reciente primero). «Ítems que respalda» usa el formato ficha.ítem (PK-3.8 = ficha 3 "
+         "de Pakistán, ítem 8).", False),
+        ("«Descartadas»: fuentes quitadas de uno o más ítems durante la revisión, con el motivo. Si una fuente "
+         "se quitó solo de algunos ítems, aparece también en «Fuentes».", False),
+        ("Las filas con «Revisada» = No muestran el autor, la fecha y el título propuestos automáticamente.", False),
+        (f"Generado desde {rel(PLANILLA).as_posix()} y {Path(args.json).name} por "
+         "scripts/fuentes_revision.py. No editar a mano.", False),
+        ("", False),
+        ("Escala de niveles (mide el tipo de fuente, no si respalda la afirmación)", True),
+        *[(f"{n} – {nombre}: {DESCRIPCION_NIVELES[n]}", False) for n, nombre in NIVELES.items()],
+    ]
+    for t, negrita in notas:
+        c = rs.cell(row=fila, column=1, value=t)
+        c.font = Font(bold=negrita)
+        fila += 1
+
+    DIR_FUENTES.mkdir(parents=True, exist_ok=True)
+    guardar_determinista(wb, SALIDA_DETALLE)
+    print(f"{rel(SALIDA_DETALLE)}: {len(filas_fuentes)} fuentes en uso, "
+          f"{len(filas_descartadas)} descartadas de al menos un ítem.")
+    for r in conteo:
+        print(f"  {r[0]:<11} " + " · ".join(f"N{n}: {r[n]}" for n in NIVELES)
+              + f" · total {r[7]} · revisadas {r[8]} · descartadas {r[9]}")
+    avisar_faltantes(faltantes)
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nombre in ("actualizar", "celdas"):
+    for nombre in ("actualizar", "celdas", "detalle"):
         p = sub.add_parser(nombre)
         p.add_argument("--json", type=Path, default=JSON_POR_DEFECTO)
         p.add_argument("--iso", nargs="+", default=ISO_POR_DEFECTO)
@@ -748,7 +932,7 @@ def main() -> None:
             p.add_argument("--refrescar", action="store_true",
                            help="volver a proponer (y verificar) todas las fuentes, no solo las nuevas")
     args = ap.parse_args()
-    {"actualizar": cmd_actualizar, "celdas": cmd_celdas}[args.cmd](args)
+    {"actualizar": cmd_actualizar, "celdas": cmd_celdas, "detalle": cmd_detalle}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -31,7 +31,7 @@ Antes de escribir código, tablas o prosa académica, lee el archivo correspondi
 4. **Transparencia epistemológica:** Distingue siempre entre *hecho documentado*, *interpretación analítica*, *inferencia comparada* e *información faltante/incertidumbre*.
 5. **Neutralidad institucional:** No asumas superioridad normativa de mercados liberalizados frente a monopolios integrados o compradores únicos. Evalúa adecuación al contexto territorial, fiscal e institucional.
 6. **No transcribas tablas del Excel a mano:** Toda tabla derivada del Excel debe generarse desde `scripts/` hacia `report/generated/`.
-7. **Fuentes de las fichas:** formato y nivel de confiabilidad según `docs/context/01_metodologia_y_taxonomia.md` §5. La revisión de fuentes vive en `data/fuentes/fuentes_revision.xlsx` (editable) y se lleva al Excel del curso desde `data/fuentes/fuentes_para_maestro.xlsx` (generado por `scripts/fuentes_revision.py`; no editar a mano).
+7. **Fuentes de las fichas:** formato y nivel de confiabilidad según `docs/context/01_metodologia_y_taxonomia.md` §5. La revisión de fuentes vive en `data/fuentes/fuentes_revision.xlsx` (editable) y se lleva al Excel del curso desde `data/fuentes/fuentes_para_maestro.xlsx`; el formato amplio (título, tema, ítems) está en `data/fuentes/fuentes_detalle.xlsx`. Ambos los genera `scripts/fuentes_revision.py`; no editar a mano.
 
 ---
 

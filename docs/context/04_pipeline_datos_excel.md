@@ -127,8 +127,9 @@ Revisa, clasifica y formatea las fuentes de las fichas según el criterio de `01
 
 | Archivo | Quién lo escribe | Contenido |
 |---|---|---|
-| `fuentes_revision.xlsx` | El script (columnas grises) y quien revisa (columnas amarillas) | Una fila por fuente distinta: URL, dónde se usa (`ficha.ítem` y celda), verificación automática, título, y autor, fecha y nivel propuestos. Las columnas manuales corrigen esas propuestas y permiten marcar `Revisado`, corregir la URL, quitar la fuente de ítems o agregarla a otros. |
+| `fuentes_revision.xlsx` | El script (columnas grises) y quien revisa (columnas amarillas) | Una fila por fuente distinta: URL, dónde se usa (`ficha.ítem` y celda), verificación automática, título, y autor, fecha y nivel propuestos. Las columnas manuales corrigen esas propuestas, agregan título y tema en una frase, y permiten marcar `Revisado`, corregir la URL, quitar la fuente de ítems o agregarla a otros. |
 | `fuentes_para_maestro.xlsx` | Solo el script; no se edita | Hoja `Grupo 2` con las celdas «Fuente o enlace» ya formateadas y ordenadas, **en las mismas coordenadas del maestro**; hoja `Estado` con el rango que hay que copiar por ficha, las fuentes revisadas y las celdas que difieren del maestro actual. |
+| `fuentes_detalle.xlsx` | Solo el script; no se edita | Formato amplio. Hoja `Fuentes`: una fila por fuente y país, con nivel, autor, fecha, título, tema, ítems que respalda, URL, estado del enlace y si está revisada. Hoja `Descartadas`: fuentes quitadas de algún ítem, con el motivo (columna «Notas»). Hoja `Resumen`: fuentes por país y nivel. |
 
 Subcomandos:
 - `python scripts/fuentes_revision.py actualizar [--iso AF BD PK] [--sin-red] [--refrescar]` (o `make fuentes-revision`).
@@ -141,7 +142,11 @@ Subcomandos:
   - Arma cada celda con las fuentes del ítem en el maestro, más las de «Agregar a» y menos las de «Quitar de».
   - Elimina duplicados, usa la URL corregida cuando existe y ordena por nivel y fecha.
   - Las líneas sin URL que ya estaban en la celda se conservan al final.
+- `python scripts/fuentes_revision.py detalle [--iso AF BD PK]` (`make fuentes` corre `celdas` y `detalle`).
+  - Usa la misma selección por ítem que `celdas`, así que ambos archivos coinciden.
 
-Las fuentes sin revisar usan los valores propuestos; la hoja `Estado` indica cuándo una ficha está lista para pegar. Se pega en el Excel del curso con *Pegado especial → Valores*. Al volver a descargar el Excel: `make data` y luego `make fuentes-revision`.
+Las fuentes sin revisar usan los valores propuestos; la hoja `Estado` indica cuándo una ficha está lista para pegar. Se pega en el Excel del curso con *Pegado especial → Valores*. Al volver a descargar el Excel: `make data fuentes-revision fuentes`.
 
-Ambos archivos se guardan con fechas internas fijas: la misma entrada produce el mismo archivo. El formato nuevo pasa por `extract_excel.py` sin cambios, porque la regex de URL se detiene en el espacio antes de `—`. Además, se comprobó que el anexo compila con el formato nuevo (0 cuadros sobrellenos).
+La planilla debe estar cerrada en Excel al ejecutar los subcomandos: Windows bloquea el archivo abierto y el script avisa sin escribir. Las columnas «Título» y «Tema en una frase» se agregaron el 10-12-2026; una planilla anterior sin ellas se lee igual y las gana al reescribirse.
+
+Los archivos generados se guardan con fechas internas fijas: la misma entrada produce el mismo archivo. El formato nuevo pasa por `extract_excel.py` sin cambios, porque la regex de URL se detiene en el espacio antes de `—`. Además, se comprobó que el anexo compila con el formato nuevo (0 cuadros sobrellenos).

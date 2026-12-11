@@ -45,9 +45,10 @@ slides: tables figures
 fuentes-revision: $(JSON)
 	$(PYTHON) scripts/fuentes_revision.py actualizar
 
-# Celdas «Fuente o enlace» formateadas, para pegar en el Excel del curso (sin red).
+# Celdas «Fuente o enlace» para pegar en el Excel del curso y fuentes en formato amplio (sin red).
 fuentes: $(JSON)
 	$(PYTHON) scripts/fuentes_revision.py celdas
+	$(PYTHON) scripts/fuentes_revision.py detalle
 
 clean:
 	cd report && latexmk -c main.tex

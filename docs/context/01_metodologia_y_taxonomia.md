@@ -62,8 +62,10 @@ El profesor sugirió clasificar las fuentes de cada ficha y ordenarlas de la má
 URL — [Autor/organización: … | Año/fecha: … | Nivel: n – etiqueta]
 ```
 
-- **Año/fecha:** `DD-MM-AAAA`, `MM-AAAA` o `AAAA`, según lo que publique la fuente. Se usa `s. f.` si la fuente no tiene fecha.
-- **Orden dentro de la celda:** primero el nivel (1 arriba); dentro del mismo nivel, la fuente más reciente primero.
+- **Año/fecha:** `DD-MM-AAAA`, `MM-AAAA` o `AAAA`, según lo que publique la fuente. Si la fuente no tiene fecha se usa `s. f.`. En páginas vivas sin fecha de publicación se usa `s. f. (verif. MM-AAAA)`, con el mes en que se revisó.
+- **Orden dentro de la celda:** primero el nivel (1 arriba); dentro del mismo nivel, la fuente más reciente primero y las sin fecha al final.
+- **Formato amplio** (fuera del maestro, en `data/fuentes/fuentes_detalle.xlsx`): además de lo anterior, el título del documento, el tema en una frase, los ítems que respalda y el estado del enlace.
+- **Antes de quitar una fuente por redundante**, se comprueba que las cifras y fechas del ítem sigan en alguna de las fuentes que quedan. En la revisión de Pakistán (10-12-2026), ocho de las fuentes marcadas como redundantes u opcionales eran el único respaldo de una cifra o una fecha del ítem.
 
 **Escala de niveles.** Mide el *tipo* de fuente, no si respalda bien la afirmación concreta.
 

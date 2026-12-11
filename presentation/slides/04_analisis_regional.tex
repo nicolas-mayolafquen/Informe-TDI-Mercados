@@ -1,0 +1,48 @@
+% ============================================================================
+% Tópico 4 — Análisis regional (2 láminas, ~1:40 min)
+% Matriz de las unidades en los 10 ítems cerrados (fig_matriz_calor_grupo2_slide,
+% dibujada a tamaño final) y patrones por factor histórico-institucional,
+% económico, territorial y de integración, con la ficha que respalda cada caso.
+% ============================================================================
+\section{Análisis regional}
+
+% Muestra de color de la escala de la matriz (misma rampa que scripts/generate_figures.py).
+\definecolor{nivelcero}{HTML}{86B6EF}
+\definecolor{niveluno}{HTML}{2A78D6}
+\definecolor{niveldos}{HTML}{104281}
+\definecolor{nivelna}{HTML}{F0EFEC}
+\newcommand{\muestra}[1]{\tikz[baseline=-0.6ex]\node[fill=#1, minimum width=7pt, minimum height=5pt, inner sep=0pt, rounded corners=1pt]{};}
+
+% ----------------------------------------------------------------------------
+% ~0:50
+\begin{frame}{Comparación regional: las \nUnidadesGdos{} unidades en los ítems cerrados}
+	\mensaje{Solo India tiene mercado mayorista; el resto se distingue por la separación de la cadena y la propiedad.}
+	\centering
+	\figuraslide[5.85cm]{fig_matriz_calor_grupo2_slide}\par
+	{\tiny\color{pizarra}%
+		\muestra{nivelcero}\,integrado, público o sin mercado\quad
+		\muestra{niveluno}\,intermedio\quad
+		\muestra{niveldos}\,separado, privado o con mercado\quad
+		\muestra{nivelna}\,no aplica o sin información\quad
+		(escala descriptiva, sin juicio normativo)\\
+		IV/SP/SA: integración vertical, separación parcial o de actividades · C1 monopolio · C2 integrada con IPP · C3 separación con IPP · C8 múltiples mecanismos\par}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% ~0:50
+\begin{frame}{Patrones regionales: barreras y oportunidades}
+	\mensaje{Comprador único, pago fijo por capacidad y redes aisladas explican la región; el comercio con India la abre.}
+	{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Factor} & \textbf{Barrera observada} & \textbf{Tendencia u oportunidad} \\
+		\midrule
+		Histórico e institucional & Reformas aprobadas que no operan: mercado bilateral \refp{PK}{3}, política Merchant \refp{BD}{3}, Ley 36/2024 \refp{LK}{3}, separación de la NEA \refp{NP}{1} & Separación estatal sin privatización \refp{LK}{13}; distribución privatizada en Delhi y Odisha \refp{IN-3}{12} \\
+		Económico y financiero & Pago fijo por capacidad: 61\,\% del costo de compra en la Red Nacional \refp{PK}{6}; capacidad ociosa de USD~900--1.500 millones al año \refp{BD}{6} & Retiro de garantías soberanas en los nuevos PPA \refp{BD}{6}; más compras por licitación y en bolsa \refp{IN-2}{13} \\
+		Territorial y técnico & Redes aisladas de escala mínima, muchas con diésel: islas de Maldivas, Jaffna, Lakshadweep y Gilgit-Baltistán \refp{MV-2, LK-2, IN-6, PK-4}{1} & Solar con baterías en islas y montaña \refp{LK-2, MV-5, PK-4}{13}; compras solares en Lakshadweep \refp{IN-6}{13} \\
+		Integración regional & Sin mercado regional: Afganistán importa el 75--80\,\% por contratos bilaterales; CASA-1000 no opera \refp{AF}{11} & Nepal y Bután transan en la bolsa india desde 2023 \refp{IN}{11}; acuerdo India--Nepal por 10~GW \refp{NP}{13} \\
+		\bottomrule
+	\end{tabularx}}
+	\vfill
+	{\scriptsize\color{pizarra}Particularidades: India (único mercado, precios por áreas), Maldivas (servicio público privado en islas) y Afganistán (dependencia de importaciones).}
+\end{frame}

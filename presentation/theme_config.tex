@@ -93,6 +93,12 @@
 % \refit{ítems}: ítem de la ficha que respalda una viñeta (rigor con las fuentes).
 \newcommand{\refit}[1]{{\scriptsize\color{pizarra}(ít.~#1)}}
 
+% \refp{fichas}{ítems}: como \refit, pero nombra la ficha (láminas con varios países).
+\newcommand{\refp}[2]{{\scriptsize\color{pizarra}(#1, ít.~#2)}}
+
+% \estado{texto}{color}: estado de una corrección (aplicada, pendiente, confirmada).
+\newcommand{\estado}[2]{{\scriptsize\bfseries\color{#2}#1}}
+
 % \responsable{nombre}: quién levantó la ficha y la presenta; se imprime al pie,
 % junto a las fuentes (\fuentesficha).
 \newcommand{\autorficha}{}
@@ -113,3 +119,6 @@
 			      font=\footnotesize, text=pizarra]
 			{\textbf{Figura pendiente}\\[2pt]\nolinkurl{assets/figures/#2.pdf}\\[2pt](\texttt{make figures})};
 		\end{tikzpicture}}}
+
+% Menos espacio entre el título de la lámina y el contenido (con la opción t de la clase).
+\addtobeamertemplate{frametitle}{}{\vspace*{-0.3cm}}

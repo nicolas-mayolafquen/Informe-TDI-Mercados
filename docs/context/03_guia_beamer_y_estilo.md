@@ -22,12 +22,14 @@
   - Máximo **3 a 5 viñetas cortas** por slide (≤12–15 palabras por viñeta).
   - Prohibido pegar fichas textuales completas del Excel en una slide. La ficha se presenta como **tabla compacta de las respuestas cerradas (generada por script)** más el rasgo que sustenta la clasificación.
   - Al menos el **50% de las slides de resultados y análisis** deben llevar un elemento visual (gráfico de `assets/figures/`, tabla comparativa compacta o esquema TikZ).
-- **Arco narrativo (centrado en las fichas):**
+- **Arco narrativo (los cinco tópicos del informe final; actualizado el 11-12-2026):** 10 minutos, con 5 de holgura que no se espera usar. El tiempo estimado de cada lámina va en su encabezado.
   1. **Portada:** título, curso EL7018, integrantes del Grupo 2, docentes, fecha.
-  2. **Contexto (2 láminas):** alcance y método (8 países, 12 unidades de análisis, criterio *de facto* a nov. 2026, protocolo de fuentes) y cómo leer la ficha común (7 dimensiones, 13 ítems).
-  3. **Una lámina por país (8 láminas):** AF, BD, BT, IN, MV, NP, PK (sus 4 subsistemas en una tabla compacta) y LK (sus 2 subsistemas). Cada una con las respuestas cerradas, 2–3 rasgos que sustentan la clasificación y las fuentes. Presenta quien redactó la ficha.
-  4. **Síntesis (2 láminas):** matriz de calor regional a todo el ancho (`fig_matriz_calor_grupo2_slide`) y una lámina con las fricciones taxonómicas principales.
-  5. **Cierre y respaldo:** lámina de preguntas; respaldo con criterios de codificación, casos límite (AJK, Gilgit-Baltistán, Afganistán) y fuentes completas.
+  2. **Introducción (2 láminas, ~1:40):** objetivo, alcance y unidades de análisis (tabla generada); levantamiento, fuentes (cifras generadas) y limitaciones.
+  3. **Taxonomía (2 láminas, ~2:10):** mapa de la ficha común con cada ítem coloreado según cuánto distingue entre unidades (clase calculada en `cifras_slide.tex`) y los ámbitos sin ítem; tabla de ambigüedades con casos concretos y ajustes propuestos.
+  4. **Caracterización (4 láminas, ~3:20):** una lámina por responsable (AF-BD-PK, IN-NP-BT, LK-MV) con la tabla generada de integración, propiedad y categoría por unidad, cuatro rasgos con su `\refit` y la línea de fuentes; luego vacíos, incertidumbres y correcciones de la revisión entre grupos.
+  5. **Análisis regional (2 láminas, ~1:40):** matriz de calor a todo el ancho (`fig_matriz_calor_grupo2_slide`, leyenda en LaTeX) y tabla de barreras y oportunidades por factor, con la ficha que respalda cada caso (`\refp`).
+  6. **Síntesis global (2 láminas, ~1:40):** categorías del Grupo 2 frente al resto del curso (`fig_comparacion_global_categorias_slide`) con indicadores de mercado generados (`global_kpi_slide.tex`), y conclusiones.
+  7. **Cierre y respaldo:** lámina de preguntas; respaldo con criterios de codificación, fuentes por ficha, casos límite y las respuestas cerradas de cada país.
 ---
 
 ## 3. Implementación en el repositorio (plantillas del curso)
@@ -39,8 +41,9 @@
 - **Presentación:** `presentation/CNU.sty` (tema `smoothbars` + `circles` de la plantilla, original en `docs/reference/plantillas/template_presentacion.zip`).
   - `presentation/theme_config.tex` lo recolorea con la paleta de la §2, agrega el logo de la FCFM (`assets/logos/fcfm_escudo.pdf`) a la portada y define los componentes.
   - Clase `beamer` con `aspectratio=169,10pt,t`; el contenido va alineado arriba, bajo el `\mensaje`.
-  - Láminas: `slides/01_contexto.tex` (2), `slides/02_fichas_paises.tex` (8, una por país), `slides/03_sintesis_y_cierre.tex` (2 + cierre) y `slides/04_respaldo.tex` (después de `\appendix`).
-  - En cada lámina de país, la tabla de respuestas cerradas y la línea de fuentes son piezas generadas (`presentation/generated/ficha_slide_<ISO>.tex` y `fuentes_slide_<ISO>.tex`). Lo único que se escribe a mano es el título, el `\mensaje` y los rasgos, cada uno con su `\refit`.
+  - Láminas, una por tópico del informe: `slides/01_introduccion.tex`, `02_taxonomia.tex`, `03_caracterizacion.tex`, `04_analisis_regional.tex`, `05_sintesis_global.tex` y `06_respaldo.tex` (después de `\appendix`).
+  - Piezas generadas por `make tables` en `presentation/generated/`: `alcance_slide`, `bloque_slide_<bloque>` y `fuentes_bloque_<bloque>` (caracterización por responsable), `global_kpi_slide`, `cifras_slide` (macros y clase de cada ítem), `ficha_slide_<ISO>` y `fuentes_slide_<ISO>` (respaldo por país) y `fuentes_respaldo_slide`. Lo que se escribe a mano es el título, el `\mensaje` y los rasgos, cada uno con su `\refit` o `\refp`.
+  - `main_beamer.tex` carga `report/generated/cifras_base.tex` y `presentation/generated/cifras_slide.tex`: las cifras del texto de las láminas son macros, no números escritos a mano.
 - **Macros comunes:**
 
 | Macro | Dónde | Uso |
@@ -52,7 +55,9 @@
 | `\figuraslide[alto]{archivo}` | presentación | Figura de `assets/figures/`; si no existe, muestra un recuadro del mismo tamaño. |
 | `\inputslide{nombre}` | presentación | Incluye `presentation/generated/<nombre>.tex`. Si no existe, deja un `\pendiente`. |
 | `\refit{ítems}` | presentación | «(ít. k)» en gris tras cada viñeta: el ítem de la ficha que la respalda. |
-| `\responsable{nombre}` + `\fuentesficha{fuentes_slide_<ISO>}` | presentación | Pie de la lámina de país: quién levantó la ficha, cuántas URL cita y los dominios más citados. |
+| `\refp{fichas}{ítems}` | presentación | «(ficha, ít. k)»: como `\refit`, en láminas con varios países. |
+| `\estado{texto}{color}` | presentación | Estado de una corrección (aplicada, confirmada, pendiente). |
+| `\responsable{nombre}` + `\fuentesficha{fuentes_bloque_<bloque>}` | presentación | Pie de la lámina de caracterización: quién levantó las fichas, cuántas URL citan y los dominios más citados. |
 | `\mensaje{frase}` | presentación | La idea que la lámina debe dejar, bajo el título. |
 | `\kpi{valor}{etiqueta}{color}{ancho}` | presentación | Indicador destacado (de la plantilla). |
 | `\fechacorte` | informe | «noviembre de 2026». |

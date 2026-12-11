@@ -1,0 +1,65 @@
+% ============================================================================
+% Tópico 1 — Introducción (2 láminas, ~1:40 min)
+% Objetivo, alcance geográfico y unidades de análisis; levantamiento, fuentes y
+% limitaciones. Cifras: presentation/generated/cifras_slide.tex y alcance_slide.tex.
+% ============================================================================
+\section{Introducción}
+
+% ----------------------------------------------------------------------------
+% ~0:50
+\begin{frame}{Objetivo y alcance: \nPaisesGdos{} países, \nUnidadesGdos{} unidades de análisis}
+	\mensaje{Objetivo: caracterizar y clasificar los sistemas eléctricos de Asia Meridional con la ficha común, para la base comparable del curso.}
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.55\textwidth}
+			\inputslide{alcance_slide}
+		\end{column}
+		\begin{column}{0.42\textwidth}
+			\textbf{\small Cómo se definieron las unidades}
+			\begin{itemize}\footnotesize
+				\item Una ficha por subsistema con reglas, propiedad o mecanismos distintos.
+				\item India: estados agrupados por estructura, según la directriz para países federales.
+				\item Redes aisladas con un mismo marco: una ficha (Afganistán, Gilgit-Baltistán, islas de STELCO).
+				\item Se clasifica la operación vigente (\emph{de facto}) a fines de 2026.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% ~0:50
+\begin{frame}{Levantamiento, fuentes y limitaciones}
+	\mensaje{Fuentes primarias primero, codificación de la operación vigente y validación automática de la planilla.}
+	\centering
+	\begin{tikzpicture}[
+			paso/.style={draw=azulmarino, line width=0.7pt, rounded corners=3pt, fill=white,
+			             text width=2.75cm, minimum height=1.0cm, align=center, font=\scriptsize},
+			num/.style={fill=azulmarino, text=white, circle, inner sep=1.3pt, font=\tiny\bfseries},
+			flecha/.style={-{Stealth[length=4pt]}, line width=0.9pt, color=pizarra}]
+		\node[paso] (p1) at (0,0)     {Barrido de\\fuentes primarias};
+		\node[paso] (p2) at (3.55,0)  {Codificación en la\\ficha común (13 ítems)};
+		\node[paso] (p3) at (7.1,0)   {Auditoría \emph{de facto}\\frente a \emph{de jure}};
+		\node[paso] (p4) at (10.65,0) {Validación automática\\y revisión entre grupos};
+		\foreach \i in {1,...,4} {\node[num] at (p\i.north west) {\i};}
+		\draw[flecha] (p1) -- (p2);
+		\draw[flecha] (p2) -- (p3);
+		\draw[flecha] (p3) -- (p4);
+	\end{tikzpicture}\par
+	\vspace{8pt}
+	\begin{columns}[T,onlytextwidth]
+		\begin{column}{0.44\textwidth}
+			\textbf{\small Fuentes}\par\vspace{3pt}
+			\kpi{\nURLGdos}{URL distintas citadas}{azulmarino}{2.7cm}\hfill
+			\kpi{\nDominiosGdos}{sitios distintos}{azulmarino}{2.7cm}\par
+			\vspace{4pt}
+			{\footnotesize Prioridad: leyes y reguladores; operadores y ministerios; luego multilaterales (BAsD, Banco Mundial) y, al final, prensa.}
+		\end{column}
+		\begin{column}{0.53\textwidth}
+			\textbf{\small Limitaciones}
+			\begin{itemize}\footnotesize
+				\item Transparencia desigual: Afganistán desde 2021; normas de Maldivas publicadas solo en dhivehi.
+				\item Reformas en curso con fechas que se mueven (Pakistán, Sri Lanka, Nepal, Bután).
+				\item Base común casi completa: \coberturaCurso.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}

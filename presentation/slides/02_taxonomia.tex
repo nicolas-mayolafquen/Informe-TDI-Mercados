@@ -1,0 +1,90 @@
+% ============================================================================
+% Tópico 2 — Análisis de la taxonomía (2 láminas, ~2:10 min)
+% Pertinencia y exhaustividad (mapa de la ficha) y claridad: ambigüedades con
+% casos concretos y ajustes propuestos. Desarrollo: Sección 2 del informe.
+% La clase de cada ítem (distingue / varía en un solo país / uniforme) se calcula
+% desde las fichas en presentation/generated/cifras_slide.tex.
+% ============================================================================
+\section{Taxonomía}
+
+% Estilos del mapa de la ficha. \itemficha{n}{texto}: nodo con el estilo de la clase del ítem n.
+\tikzset{
+	cabtax/.style={fill=azulmarino, text=white, font=\scriptsize\bfseries, minimum width=3.3cm,
+	               minimum height=0.42cm, align=center, inner sep=2pt},
+	itemtax/.style={font=\scriptsize, text width=3.06cm, minimum height=0.36cm, inner sep=2.2pt,
+	                align=left, anchor=north, rounded corners=1.5pt,
+	                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+	distingue/.style={itemtax, fill=azulmarino!85, text=white},
+	unacaso/.style={itemtax, fill=azulmarino!20},
+	uniforme/.style={itemtax, fill=white, draw=pizarra!50},
+	abierto/.style={itemtax, fill=suave, font=\scriptsize\itshape},
+	clase/.code={\ifcsname claseitem#1\endcsname
+		\edef\claseactual{\csname claseitem#1\endcsname}%
+		\expandafter\pgfkeysalso\expandafter{\claseactual}%
+		\else\pgfkeysalso{uniforme}\fi},
+}
+\newcommand{\notaitem}[1]{%
+	\ifcsname claseitem#1\endcsname
+		\edef\claseactual{\csname claseitem#1\endcsname}\def\claseunacaso{unacaso}%
+		\ifx\claseactual\claseunacaso\\{\tiny\color{pizarra}varía solo en \csname casoitem#1\endcsname}\fi
+	\fi}
+
+% ----------------------------------------------------------------------------
+% ~1:00
+\begin{frame}{Pertinencia: qué distingue la ficha común en la región}
+	\mensaje{En una región de compradores únicos, solo tres ítems separan a los países; el resto queda en texto libre.}
+	\centering
+	\begin{tikzpicture}[node distance=1.4pt]
+		% Fila 1
+		\node[cabtax] (d1) at (0,0)     {Estructura institucional};
+		\node[clase=1, below=of d1] (i1) {1. Integración de actividades\notaitem{1}};
+		\node[clase=2, below=of i1] (i2) {2. Estructura de propiedad\notaitem{2}};
+		\node[cabtax] (d2) at (3.45,0)  {Mercado mayorista};
+		\node[clase=3, below=of d2] (i3) {3. Existencia del mercado\notaitem{3}};
+		\node[clase=4, below=of i3] (i4) {4. Categoría mayorista\notaitem{4}};
+		\node[clase=5, below=of i4] (i5) {5. Tipo de despacho\notaitem{5}};
+		\node[abierto, below=of i5] (i6) {6. Instrumentos de cobertura};
+		\node[cabtax] (d3) at (6.9,0)   {Representación nodal};
+		\node[clase=7, below=of d3] (i7) {7. Configuración nodal\notaitem{7}};
+		\node[cabtax] (d4) at (10.35,0) {Mercado minorista};
+		\node[clase=8, below=of d4] (i8) {8. Existencia y apertura\notaitem{8}};
+		\node[clase=9, below=of i8] (i9) {9. Comercializadores\notaitem{9}};
+		\node[clase=10, below=of i9] (i10) {10. Agregadores\notaitem{10}};
+		% Fila 2
+		\node[cabtax] (d5) at (1.725,-3.0)  {Integración regional};
+		\node[clase=11, below=of d5] (i11) {11. Participación en mercados\notaitem{11}};
+		\node[cabtax] (d6) at (5.175,-3.0)  {Contexto y trayectoria};
+		\node[abierto, below=of d6] (i12) {12. Evolución del sistema};
+		\node[cabtax] (d7) at (8.625,-3.0)  {Análisis};
+		\node[abierto, below=of d7] (i13) {13. Tendencias, barreras y oportunidades};
+		% Leyenda
+		\begin{scope}[xshift=2.65cm, yshift=-4.3cm, every node/.style={font=\tiny, anchor=west}]
+			\node[distingue, text width=0.25cm, minimum height=0.22cm, anchor=west] at (0,0) {};
+			\node at (0.42,0) {Varía entre países};
+			\node[unacaso, text width=0.25cm, minimum height=0.22cm, anchor=west] at (2.4,0) {};
+			\node at (2.82,0) {Varía en un solo país};
+			\node[uniforme, text width=0.25cm, minimum height=0.22cm, anchor=west] at (5.0,0) {};
+			\node at (5.42,0) {Igual en todas};
+			\node[abierto, text width=0.25cm, minimum height=0.22cm, anchor=west] at (7.0,0) {};
+			\node at (7.42,0) {Abierto};
+		\end{scope}
+	\end{tikzpicture}\par
+	\vfill
+	{\scriptsize\color{pizarra}Clases calculadas sobre las \nUnidadesGdos{} fichas del Grupo~2 (respuestas válidas, sin «Sin información»).}
+\end{frame}
+
+% ----------------------------------------------------------------------------
+% ~1:10
+\begin{frame}{Claridad: ambigüedades observadas y ajustes propuestos}
+	\mensaje{Varias opciones admiten lecturas distintas ante los mismos hechos: faltan reglas de codificación.}
+	{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.65cm}@{}}
+		\toprule
+		\textbf{Ítem} & \textbf{Ambigüedad} & \textbf{Caso concreto} & \textbf{Ajuste propuesto} \\
+		\midrule
+		7. Configuración nodal & Sin mercado, «No aplica» y «Uninodal» se usan para lo mismo; no hay opción zonal & Curso: \nSinMercadoNoAplica{} fichas sin mercado dicen «No aplica» y \nSinMercadoUninodal{} «Uninodal»; India separa precios por áreas & Regla: «No aplica» si no hay mercado; agregar «Zonal» \\
+		5. Tipo de despacho & «Centralizado» incluye el racionamiento & Afganistán y Gilgit-Baltistán racionan; la Red Nacional de Pakistán sigue un orden de mérito & Criterio de despacho (mérito económico vs.\ racionamiento) \\
+		11. Integración regional & No distingue comercio bilateral de mercado regional & Afganistán importa el 75--80\,\% y registra «No»; \nRegionalSinMercado{} fichas del curso dicen «Sí» sin mercado doméstico & Separar comercio transfronterizo y mercado regional \\
+		\bottomrule
+	\end{tabularx}}
+\end{frame}

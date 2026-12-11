@@ -95,6 +95,12 @@ ETIQUETAS_SUBSISTEMA = [
     ("MV", "Gran Malé", "Gran Malé"),
     ("MV", "Redes insulares aisladas", "islas STELCO"),
     ("MV", "Eydhafushi", "Eydhafushi"),
+    ("IN", "nacional de India", "nacional"),
+    ("IN", "empresas estatales separadas", "estados separados"),
+    ("IN", "distribución privada", "distribución privada"),
+    ("IN", "una empresa estatal concentra", "estados semiintegrados"),
+    ("IN", "departamento de energía", "departamentos"),
+    ("IN", "Lakshadweep", "Lakshadweep"),
     ("MV", "Dhuvaafaru", "Dhuvaafaru"),
     ("MV", "Maamigili", "Maamigili"),
     ("MV", "Resorts", "resorts"),
@@ -552,13 +558,13 @@ def ficha_slide(meta: dict, fichas_pais: list[dict], etiquetas: dict) -> str:
         cabecera = r"\textbf{Ítem} & \textbf{Respuesta} \\"
     else:
         rotulo_item = ITEM_SLIDE_CORTO
-        ancho = {2: 2.3, 3: 1.75, 4: 1.5}.get(n, 1.3)
+        ancho = {2: 2.3, 3: 1.75, 4: 1.5}.get(n, 1.6 if n <= 6 else 1.3)
         spec = (r"@{}>{\raggedright\arraybackslash}p{1.95cm}*{" + str(n) + r"}{>{\centering\arraybackslash}p{"
                 + f"{ancho}cm" + r"}}@{}")
         rotulos = []
         for f in fichas_pais:
             e = etiquetas[f["ficha_id"]] or f["ficha_id"]
-            rotulos.append(r"\textbf{" + tex(e[0].upper() + e[1:]) + "}")
+            rotulos.append(r"\textbf{\hspace{0pt}" + tex(e[0].upper() + e[1:]) + "}")
         cabecera = r"\textbf{Ítem} & " + " & ".join(rotulos) + r" \\"
     L += [r"{\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}",
           r"\begin{tabular}{" + spec + "}", r"\toprule", cabecera, r"\midrule"]
@@ -575,86 +581,84 @@ def ficha_slide(meta: dict, fichas_pais: list[dict], etiquetas: dict) -> str:
     return "\n".join(L)
 
 
-def fuentes_slide(meta: dict, fichas_pais: list[dict]) -> str:
+def fuentes_slide(meta: dict, fichas_pais: list[dict], n_top: int = 6, anexo: bool = True) -> str:
     # Sin línea en blanco tras el encabezado: el texto continúa el párrafo de \fuentesficha.
+    # n_top y anexo acortan la línea en las láminas con varios países, donde debe caber en una.
     L = encabezado(meta, f"Fuentes de las fichas de {fichas_pais[0]['pais']} para la presentación.")[:-1]
     urls = {u for f in fichas_pais for it in f["items"] for u in it["fuentes"]}
     if not urls:
         return "\n".join(L) + "\n"
     c = Counter(dominio(u) for u in urls)
-    top = mas_citados(c, 6)
+    top = mas_citados(c, n_top)
     texto = (rf"\textbf{{Fuentes:}} {len(urls)} URL distintas en {len(c)} dominios. Más citados: "
              + ", ".join(f"{tex(d)} ({k})" for d, k in top))
     if len(c) > len(top):
         texto += f"; y {len(c) - len(top)} dominios más"
-    texto += ". Detalle por ítem en el Anexo~A del informe."
+    texto += ". Detalle por ítem en el Anexo~A del informe." if anexo else "."
     L.append(texto)
     return "\n".join(L) + "\n"
 
 
 # Bloques de la caracterización en la presentación: un bloque por responsable de fichas
-# (Nicolás: AF, BD, PK; José: IN, NP, BT; Patricio: LK, MV). Orden de las columnas.
+# (Nicolás: AF, BD, PK; José: IN, NP, BT; Patricio: LK, MV). Orden de las filas.
 BLOQUES_SLIDE = {"AF_BD_PK": ["AF", "BD", "PK"], "IN_NP_BT": ["IN", "NP", "BT"], "LK_MV": ["LK", "MV"]}
-ITEMS_BLOQUE = ["integracion_actividades", "estructura_propiedad", "existencia_mercado", "categoria_mayorista"]
-# Formas cortas de las categorías para columnas angostas (abreviaturas del nombre de la opción).
+ITEMS_BLOQUE = ["integracion_actividades", "estructura_propiedad", "categoria_mayorista"]
+# Formas cortas de las categorías (abreviaturas del nombre de la opción); van precedidas del
+# código C1..C8 de la matriz regional. En celdas p{} se usa 	extcolor y no \color: \color al
+# inicio de la celda la baja una línea.
 VALOR_BLOQUE = {
     "Monopolio verticalmente integrado": "Monopolio integrado",
     "Empresa integrada con IPP": "Integrada con IPP",
     "Separación de actividades con IPP o licitaciones": "Separación con IPP",
     "Múltiples mecanismos mayoristas": "Múltiples mecanismos",
-    "Integración vertical": "Integración vertical",
-    "Separación de actividades": "Separación de activi\\-dades",
 }
 
 
-def valor_bloque(it: dict | None) -> str:
+def valor_bloque(it: dict | None, codigos: dict) -> str:
     valor = (it or {}).get("respuesta")
     if not valor:
-        return r"{\color{pizarra}\itshape vacía}"
+        return r"\textcolor{pizarra}{\itshape vacía}"
     if it.get("respuesta_valida") is False:
         return pendiente("fuera de lista")
     if valor == "Sin información":
-        return r"{\color{pizarra}Sin información}"
-    return VALOR_BLOQUE.get(valor) or VALOR_SLIDE.get(valor, tex(valor))
+        return r"\textcolor{pizarra}{Sin información}"
+    texto = VALOR_BLOQUE.get(valor) or tex(valor)
+    return (r"\textcolor{pizarra}{" + codigos[valor] + r"}~" + texto) if valor in codigos else texto
 
 
-def bloque_slide(meta: dict, isos: list[str], por_pais: dict, etiquetas: dict) -> str:
-    """Tabla de un bloque de la caracterización: una columna por unidad de análisis y una fila
-    por ítem de ITEMS_BLOQUE, más el número de URL distintas de cada ficha."""
-    fichas = [f for iso in isos for f in por_pais.get(iso, [])]
-    paises = " ".join(iso for iso in isos)
-    L = encabezado(meta, f"Respuestas principales de las unidades de {paises} para la caracterización (presentación).")
-    n = len(fichas)
-    ancho = {1: 3.0, 2: 2.6, 3: 2.4}.get(n, 1.62 if n <= 6 else 1.28)
-    spec = (r"@{}>{\raggedright\arraybackslash}p{1.85cm}*{" + str(n) + r"}{>{\centering\arraybackslash}p{"
-            + f"{ancho}cm" + r"}}@{}")
-    # Encabezado en dos niveles: país (abarca sus subsistemas) y subsistema.
-    fila_pais, fila_sub, reglas, col = [r"\textbf{Ítem}"], [""], [], 2
+def bloque_slide(meta: dict, isos: list[str], por_pais: dict, etiquetas: dict, definicion: dict) -> str:
+    """Tabla de un bloque de la caracterización: una fila por unidad de análisis (agrupadas por
+    país) con integración, propiedad y categoría mayorista, más las URL distintas de la ficha."""
+    cats = [c for c in definicion["categoria_mayorista"]["opciones"] if c != "Sin información"]
+    codigos = {c: f"C{i}" for i, c in enumerate(cats, 1)}
+    L = encabezado(meta, f"Respuestas principales de {', '.join(isos)} para la caracterización (presentación).")
+    L += [r"{\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}",
+          r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.95cm}"
+          r">{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{1.15cm}"
+          r">{\raggedright\arraybackslash}p{3.0cm}>{\raggedleft\arraybackslash}p{0.75cm}@{}}",
+          r"\toprule",
+          r"\textbf{País} & \textbf{Unidad} & \textbf{Integración de actividades} & \textbf{Propiedad} & "
+          r"\textbf{Categoría mayorista} & \textbf{URL} \\",
+          r"\midrule"]
+    primero = True
     for iso in isos:
         fs = por_pais.get(iso, [])
         if not fs:
             continue
+        if not primero:
+            L.append(r"\addlinespace[2pt]")
+        primero = False
         k = len(fs)
-        nombre = tex(fs[0]["pais"]) + (f" ({k})" if k > 1 else "")
-        fila_pais.append(r"\multicolumn{" + str(k) + r"}{c}{\textbf{" + nombre + "}}")
-        reglas.append(r"\cmidrule(lr){" + f"{col}-{col + k - 1}" + "}")
-        for f in fs:
+        for j, f in enumerate(fs):
+            pais = (r"\multirow[t]{" + str(k) + r"}{=}{\textbf{" + tex(f["pais"]) + "}}") if j == 0 else ""
             e = etiquetas[f["ficha_id"]] if k > 1 else None
-            fila_sub.append(tex(e[0].upper() + e[1:]) if e else "")
-        col += k
-    L += [r"{\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.08}",
-          r"\begin{tabular}{" + spec + "}", r"\toprule",
-          " & ".join(fila_pais) + r" \\", "".join(reglas)]
-    if any(fila_sub[1:]):
-        L.append(" & ".join(r"{\color{pizarra}" + c + "}" if c else "" for c in fila_sub) + r" \\")
-    L.append(r"\midrule")
-    for k in ITEMS_BLOQUE:
-        celdas = [valor_bloque(next((i for i in f["items"] if i["clave"] == k), None)) for f in fichas]
-        L.append(ITEM_SLIDE_CORTO[k] + " & " + " & ".join(celdas) + r" \\")
-    urls = [len({u for it in f["items"] for u in it["fuentes"]}) for f in fichas]
-    L += [r"\midrule",
-          r"{\color{pizarra}URL citadas} & " + " & ".join(r"{\color{pizarra}" + (str(u) if u else "---") + "}" for u in urls)
-          + r" \\", r"\bottomrule", r"\end{tabular}}", ""]
+            unidad = tex(e[0].upper() + e[1:]) if e else r"\textcolor{pizarra}{Ficha nacional}"
+            celdas = [valor_bloque(next((i for i in f["items"] if i["clave"] == c), None), codigos)
+                      for c in ITEMS_BLOQUE]
+            urls = len({u for it in f["items"] for u in it["fuentes"]})
+            L.append(" & ".join([pais, unidad, *celdas, r"\textcolor{pizarra}{" + (str(urls) if urls else "---") + "}"])
+                     + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}}", ""]
     return "\n".join(L)
 
 
@@ -679,14 +683,13 @@ def global_kpi_slide(meta: dict, definicion: dict, glob: dict) -> str:
         vals = [f["respuestas"].get(clave) for f in fs if _valida(f["respuestas"].get(clave), ops)]
         k = sum(1 for v in vals if v in si)
         pct = round(100 * k / len(vals)) if vals else 0
-        return rf"\textbf{{{pct}\,\%}} {{\color{{pizarra}}({k} de {len(vals)})}}"
+        return rf"\textbf{{{pct}\,\%}}\,\textcolor{{pizarra}}{{\tiny {k}/{len(vals)}}}"
 
     L = encabezado(meta, "Indicadores de mercado del Grupo 2 frente al resto del curso (presentación).")
-    L += [r"{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}",
-          r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedleft\arraybackslash}p{1.75cm}"
-          r">{\raggedleft\arraybackslash}p{1.95cm}@{}}",
+    L += [r"{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}",
+          r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}rr@{}}",
           r"\toprule",
-          r"\textbf{Unidades con\ldots} & \textbf{Grupo 2} & \textbf{Resto (" + str(n_grupos) + r" grupos)} \\",
+          r"\textbf{Unidades con\ldots} & \textbf{Grupo 2} & \textbf{Resto} \\",
           r"\midrule"]
     for clave, si, rotulo in filas:
         L.append(f"{rotulo} & {celda(g2, clave, si)} & {celda(resto, clave, si)} \\\\")
@@ -696,8 +699,9 @@ def global_kpi_slide(meta: dict, definicion: dict, glob: dict) -> str:
 
 def clase_item(fichas: list[dict], clave: str, opciones: set[str]) -> tuple[str, str]:
     """Cuánto distingue un ítem cerrado entre las unidades del Grupo 2 (respuestas válidas, sin
-    «Sin información»): 'distingue' (dos o más unidades se apartan de la respuesta más común),
-    'unacaso' (solo una unidad difiere; se devuelve su nombre) o 'uniforme'."""
+    «Sin información»): 'distingue' (se apartan de la respuesta más común unidades de dos o más
+    países), 'unacaso' (todas las que se apartan son de un mismo país; se devuelve su nombre) o
+    'uniforme'."""
     vals = {}
     for f in fichas:
         it = next((i for i in f["items"] if i["clave"] == clave), None)
@@ -708,15 +712,27 @@ def clase_item(fichas: list[dict], clave: str, opciones: set[str]) -> tuple[str,
     if len(c) <= 1:
         return "uniforme", ""
     moda = c.most_common(1)[0][0]
-    distintas = [fid for fid, v in vals.items() if v != moda]
-    if len(distintas) == 1:
-        f = next(x for x in fichas if x["ficha_id"] == distintas[0])
-        return "unacaso", tex(f["pais"])
+    paises = {f["pais"] for f in fichas if vals.get(f["ficha_id"], moda) != moda}
+    if len(paises) == 1:
+        return "unacaso", tex(paises.pop())
     return "distingue", ""
 
 
-def cifras_slide(meta: dict, fichas: list[dict], definicion: dict) -> str:
-    """Macros con cifras del Grupo 2 para el texto de las láminas (no se escriben a mano)."""
+def cobertura_curso(glob: dict) -> tuple[str, str]:
+    """Cobertura de la base común: (frase completa, solo lo que falta). Cuenta los países
+    asignados a cada grupo en el enunciado que aún no tienen ficha."""
+    grupos = [g for g in glob["grupos"] if g["paises_asignados"]]
+    faltan = [g for g in grupos if g["paises_sin_ficha"]]
+    if not faltan:
+        return f"los {len(grupos)} grupos cubren todos sus países", "todos los grupos cubren sus países"
+    falta = "falta " + lista_es([f"{tex(g['etiqueta'])} ({len(g['paises_sin_ficha'])} de "
+                                 f"{g['paises_asignados']} países)" for g in faltan])
+    return f"{len(grupos) - len(faltan)} de {len(grupos)} grupos cubren todos sus países; {falta}", falta
+
+
+def cifras_slide(meta: dict, fichas: list[dict], definicion: dict, glob: dict) -> str:
+    """Macros con cifras del Grupo 2 y de la base común para el texto de las láminas (no se
+    escriben a mano)."""
     estados = Counter(f["estado"] for f in fichas)
     urls = {u for f in fichas for it in f["items"] for u in it["fuentes"]}
     sin_info = sum(1 for f in fichas for it in f["items"]
@@ -728,6 +744,8 @@ def cifras_slide(meta: dict, fichas: list[dict], definicion: dict) -> str:
         "nURLGdos": len(urls),
         "nDominiosGdos": len({dominio(u) for u in urls}),
         "nSinInfoGdos": sin_info,
+        "coberturaCurso": cobertura_curso(glob)[0],
+        "faltaCobertura": cobertura_curso(glob)[1],
     }
     L = encabezado(meta, "Cifras del Grupo 2 y variación de los ítems cerrados para las láminas.")
     for nombre, valor in cifras.items():
@@ -767,7 +785,8 @@ def alcance_slide(meta: dict, por_pais: dict, etiquetas: dict) -> str:
 
 def fuentes_respaldo_slide(meta: dict, fichas: list[dict], etiquetas: dict) -> str:
     L = encabezado(meta, "Fuentes por ficha (lámina de respaldo).")
-    L += [r"{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}",
+    letra = r"\tiny" if len(fichas) > 14 else r"\scriptsize"  # que quepa en una sola lámina
+    L += [r"{" + letra + r"\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}",
           r"\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{8.2cm}@{}}",
           r"\toprule",
           r"\textbf{Ficha} & \textbf{URL} & \textbf{Dominios más citados} \\",
@@ -875,13 +894,13 @@ def main(argv=None) -> int:
             "alcance_slide.tex": alcance_slide(meta, por_pais, etiquetas),
             "fuentes_respaldo_slide.tex": fuentes_respaldo_slide(meta, fichas, etiquetas),
             "global_kpi_slide.tex": global_kpi_slide(meta, definicion, glob),
-            "cifras_slide.tex": cifras_slide(meta, fichas, definicion),
+            "cifras_slide.tex": cifras_slide(meta, fichas, definicion, glob),
         }
         for nombre, isos in BLOQUES_SLIDE.items():
-            laminas[f"bloque_slide_{nombre}.tex"] = bloque_slide(meta, isos, por_pais, etiquetas)
+            laminas[f"bloque_slide_{nombre}.tex"] = bloque_slide(meta, isos, por_pais, etiquetas, definicion)
             fs_bloque = [f for iso in isos for f in por_pais.get(iso, [])]
             if fs_bloque:
-                laminas[f"fuentes_bloque_{nombre}.tex"] = fuentes_slide(meta, fs_bloque)
+                laminas[f"fuentes_bloque_{nombre}.tex"] = fuentes_slide(meta, fs_bloque, n_top=3, anexo=False)
         for iso, fs in por_pais.items():
             laminas[f"ficha_slide_{iso}.tex"] = ficha_slide(meta, fs, etiquetas)
             laminas[f"fuentes_slide_{iso}.tex"] = fuentes_slide(meta, fs)

@@ -214,15 +214,17 @@ def respuestas(f: dict) -> dict:
 
 FORMATO_INFORME = dict(ancho=6.3, izq=1.55, alto_fila=0.27, cab=0.42, pie=0.55,
                        fs_cab=6.5, fs_fila=7.5, fs_celda=7, sufijo="")
-# Variante para la lámina 16:9: se dibuja al tamaño final (sin reescalar), para que el
-# texto quede en 6-7 pt en pantalla.
-FORMATO_LAMINA = dict(ancho=5.45, izq=1.3, alto_fila=0.128, cab=0.3, pie=0.4,
-                      fs_cab=5.5, fs_fila=6.3, fs_celda=6, sufijo="_slide")
+# Variante para la lámina 16:9: se dibuja al tamaño final (sin reescalar) y sin leyenda
+# (la lámina la escribe en LaTeX). `alto_total` fija la altura de la figura, de modo que
+# la fila se ajusta al número de unidades y la matriz siempre cabe en la lámina.
+FORMATO_LAMINA = dict(ancho=5.5, izq=1.35, alto_total=2.3, cab=0.27, pie=0.02,
+                      fs_cab=5.5, fs_fila=6, fs_celda=5.5, sufijo="_slide", leyenda=False)
 
 
 def fig_matriz_calor(fichas, etiquetas, abrev, out: Path, formato: dict = FORMATO_INFORME) -> None:
     n_filas, n_cols = len(fichas), len(CERRADOS)
-    alto_fila, cab, pie = formato["alto_fila"], formato["cab"], formato["pie"]
+    cab, pie = formato["cab"], formato["pie"]
+    alto_fila = formato.get("alto_fila") or (formato["alto_total"] - cab - pie) / n_filas
     alto = cab + n_filas * alto_fila + pie
     ancho = formato["ancho"]
     izq = formato["izq"]  # columna de rótulos (pulgadas)
@@ -256,11 +258,12 @@ def fig_matriz_calor(fichas, etiquetas, abrev, out: Path, formato: dict = FORMAT
             texto = abrev.get(valor, "—") if valor else "vacía"
             ax.text(j + 0.5, i + 0.5, texto, ha="center", va="center", fontsize=fs_celda, color=tinta)
 
-    # Leyenda (la clave de los niveles va también en el \caption).
-    leyenda(fig, izq, pie - 0.13, ancho - izq - 0.05,
-            [(RAMPA[0], "Nivel 0: integrado, público o sin mercado"), (RAMPA[1], "Nivel 1: intermedio"),
-             (RAMPA[2], "Nivel 2: separado, privado o con mercado"), (NEUTRO, "No aplica o sin información")],
-            fs=fs_cab)
+    # Leyenda (la clave de los niveles va también en el \caption; en la lámina, en LaTeX).
+    if formato.get("leyenda", True):
+        leyenda(fig, izq, pie - 0.13, ancho - izq - 0.05,
+                [(RAMPA[0], "Nivel 0: integrado, público o sin mercado"), (RAMPA[1], "Nivel 1: intermedio"),
+                 (RAMPA[2], "Nivel 2: separado, privado o con mercado"), (NEUTRO, "No aplica o sin información")],
+                fs=fs_cab)
     guardar(fig, out, "fig_matriz_calor_grupo2" + formato["sufijo"])
 
 

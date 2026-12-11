@@ -4,8 +4,9 @@
 % Grupo 2: India y Asia Meridional
 %
 % Compilar desde presentation/:  latexmk -pdf main_beamer.tex  (o `make slides`)
-% 10–12 min + 5 de preguntas, centrada en las fichas (docs/context/03 §2):
-% 12 láminas de contenido, más portada, cierre y respaldo.
+% 10 min (+5 de holgura que no se espera usar). Sigue los cinco tópicos del
+% informe final (docs/context/02): 12 láminas de contenido, más portada, cierre
+% y respaldo. El tiempo estimado de cada lámina está en su encabezado.
 % ============================================================================
 \documentclass[aspectratio=169,10pt,t]{beamer}  % t: contenido alineado arriba, bajo el \mensaje
 \usepackage[spanish,provide=*]{babel}
@@ -25,9 +26,13 @@
 	EL7018 Mercados Internacionales de la Energía · Primavera 2026\\
 	Departamento de Ingeniería Eléctrica, FCFM, Universidad de Chile\\[2pt]
 	{\footnotesize Prof.\ Rodrigo Palma B. · Prof.\ aux.\ Dasla Pando F.}}
-\date{\pendiente{fecha de presentación}}
+\date{Diciembre de 2026}
 
 \input{theme_config}
+
+% Cifras generadas desde el Excel (`make tables`); no se escriben a mano.
+\input{../report/generated/cifras_base}  % base común del curso
+\input{generated/cifras_slide}           % Grupo 2 y clase de cada ítem cerrado
 
 \begin{document}
 
@@ -35,11 +40,13 @@
 	\titlepage
 \end{frame}
 
-\input{slides/01_contexto}          % 2 láminas
-\input{slides/02_fichas_paises}     % 8 láminas, una por país
-\input{slides/03_sintesis_y_cierre} % 2 láminas + cierre
+\input{slides/01_introduccion}      % 2 láminas · ~1:40
+\input{slides/02_taxonomia}         % 2 láminas · ~2:10
+\input{slides/03_caracterizacion}   % 4 láminas · ~3:20
+\input{slides/04_analisis_regional} % 2 láminas · ~1:40
+\input{slides/05_sintesis_global}   % 2 láminas · ~1:40, y cierre
 
 \appendix
-\input{slides/04_respaldo}
+\input{slides/06_respaldo}
 
 \end{document}

@@ -1,8 +1,8 @@
 {
   "metadata": {
     "fuente": "data/raw/Fichas_TI_EL7018_consolidado.xlsx",
-    "sha256": "d4abd677d7e1a85d3973dfd14f2aa9a87bf7e888b3a9e3d2e06de2e4f9d5f779",
-    "generado": "2026-12-11 08:14",
+    "sha256": "98b2a45978ff78c41186d39c710424301c8fe816a699a65ea7ee5a3eb853bea8",
+    "generado": "2026-12-11 21:41",
     "fecha_corte": "2026-11",
     "script": "scripts/extract_excel.py",
     "zonas_fuente": "docs/reference/enunciado_TI_EL7018.pdf, p. 4",
@@ -203,8 +203,7 @@
       "cobertura_paises": 1.0,
       "paises_no_reconocidos_en_zona": [],
       "formato_codigo_pais": {
-        "alfa-2": 19,
-        "alfa-3": 2
+        "alfa-2": 21
       },
       "conteos": {
         "integracion_actividades": {
@@ -213,8 +212,8 @@
           "Separación de actividades": 4
         },
         "estructura_propiedad": {
-          "Mixta": 13,
-          "Pública": 6,
+          "Mixta": 15,
+          "Pública": 4,
           "Privada": 2
         },
         "existencia_mercado": {
@@ -342,8 +341,8 @@
       "zona": "Asia central, Cáucaso y Medio Oriente",
       "etiqueta": "Asia central y Medio Oriente",
       "bloques_detectados": 28,
-      "fichas_completas": 27,
-      "fichas_parciales": 1,
+      "fichas_completas": 28,
+      "fichas_parciales": 0,
       "bloques_vacios": 0,
       "fichas_con_contenido": 28,
       "paises_asignados": 24,
@@ -386,8 +385,8 @@
           "Separación de actividades": 7
         },
         "estructura_propiedad": {
-          "Mixta": 21,
-          "Pública": 7
+          "Mixta": 24,
+          "Pública": 4
         },
         "existencia_mercado": {
           "No": 20,
@@ -395,10 +394,11 @@
         },
         "categoria_mayorista": {
           "Empresa integrada con IPP": 9,
-          "Separación de actividades con IPP o licitaciones": 8,
-          "Monopolio verticalmente integrado": 5,
-          "Múltiples mecanismos mayoristas": 4,
+          "Separación de actividades con IPP o licitaciones": 7,
+          "Múltiples mecanismos mayoristas": 5,
+          "Monopolio verticalmente integrado": 4,
           "Pool voluntario por ofertas con contratos bilaterales físicos": 1,
+          "Pool obligatorio basado en ofertas": 1,
           "Contratos bilaterales físicos con bolsa de energía": 1
         },
         "tipo_despacho": {
@@ -412,14 +412,12 @@
         },
         "apertura_minorista": {
           "Suministro cautivo": 21,
-          "Apertura parcial": 4,
-          "Apertura plena": 2,
-          "Sin información": 1
+          "Apertura parcial": 5,
+          "Apertura plena": 2
         },
         "comercializadores": {
-          "No": 22,
-          "Sí": 5,
-          "Sin información": 1
+          "No": 21,
+          "Sí": 7
         },
         "agregadores": {
           "No": 17,
@@ -427,9 +425,8 @@
           "Sí": 3
         },
         "integracion_regional": {
-          "No": 18,
-          "Sí": 9,
-          "Sin información": 1
+          "No": 22,
+          "Sí": 6
         }
       },
       "respuestas_fuera_de_lista": []
@@ -716,9 +713,10 @@
           "No": 4
         },
         "categoria_mayorista": {
-          "Pool voluntario por ofertas con contratos bilaterales físicos": 4,
+          "Contratos bilaterales físicos con bolsa de energía": 3,
           "Empresa integrada con IPP": 2,
-          "Sin información": 2
+          "Sin información": 2,
+          "Pool voluntario por ofertas con contratos bilaterales físicos": 1
         },
         "tipo_despacho": {
           "Autodespacho": 2,
@@ -1070,8 +1068,8 @@
           "Sí": 2
         },
         "categoria_mayorista": {
-          "Separación de actividades con IPP o licitaciones": 5,
-          "Empresa integrada con IPP": 4
+          "Empresa integrada con IPP": 7,
+          "Separación de actividades con IPP o licitaciones": 2
         },
         "tipo_despacho": {
           "Despacho centralizado": 6,
@@ -1194,9 +1192,9 @@
           "(vacío)": 1
         },
         "agregadores": {
-          "No": 23,
+          "No": 19,
           "Sí": 11,
-          "Sin información": 3,
+          "Sin información": 7,
           "(vacío)": 1,
           "(fuera de lista)": 1
         },
@@ -1847,7 +1845,7 @@
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Separación parcial",
-        "estructura_propiedad": "Pública",
+        "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
         "categoria_mayorista": "Monopolio verticalmente integrado",
         "tipo_despacho": "Despacho centralizado",
@@ -1957,7 +1955,7 @@
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Integración vertical",
-        "estructura_propiedad": "Pública",
+        "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
         "categoria_mayorista": "Empresa integrada con IPP",
         "tipo_despacho": "Coexistencia de ambos",
@@ -2106,7 +2104,7 @@
       "celda_ancla": "A140",
       "pais": "Sri Lanka",
       "pais_excel": "SRI LANKA",
-      "codigo_excel": "LKA",
+      "codigo_excel": "LK",
       "sistema": "LKA-1 · Sistema interconectado nacional (red principal operada por el NSO)",
       "estado": "completa",
       "respuestas": {
@@ -2128,7 +2126,7 @@
       "celda_ancla": "H140",
       "pais": "Sri Lanka",
       "pais_excel": "SRI LANKA",
-      "codigo_excel": "LKA",
+      "codigo_excel": "LK",
       "sistema": "LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu), Nainativu, Analaitivu y Eluvaitivu",
       "estado": "completa",
       "respuestas": {
@@ -2811,7 +2809,7 @@
       "pais": "Irán",
       "pais_excel": "Irán",
       "codigo_excel": "IR",
-      "sistema": "Mercado mayorista de electricidad de Iran",
+      "sistema": "Sistema eléctrico interconectado de Irán (red nacional operada por IGMC)",
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Separación parcial",
@@ -2820,10 +2818,10 @@
         "categoria_mayorista": "Múltiples mecanismos mayoristas",
         "tipo_despacho": "Despacho centralizado",
         "configuracion_nodal": "Uninodal",
-        "apertura_minorista": "Suministro cautivo",
-        "comercializadores": "Sin información",
+        "apertura_minorista": "Apertura parcial",
+        "comercializadores": "Sí",
         "agregadores": "Sin información",
-        "integracion_regional": "Sin información"
+        "integracion_regional": "No"
       }
     },
     {
@@ -2833,7 +2831,7 @@
       "pais": "Israel",
       "pais_excel": "Israel",
       "codigo_excel": "IL",
-      "sistema": "NOGA",
+      "sistema": "Sistema eléctrico de Israel (operado por NOGA)",
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Separación parcial",
@@ -2855,7 +2853,7 @@
       "pais": "Jordania",
       "pais_excel": "Jordania",
       "codigo_excel": "JO",
-      "sistema": "Sistema Electrico nacional de Jordania NEPCO",
+      "sistema": "Sistema eléctrico nacional de Jordania (NEPCO)",
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Separación de actividades",
@@ -2867,7 +2865,7 @@
         "apertura_minorista": "Suministro cautivo",
         "comercializadores": "No",
         "agregadores": "Sin información",
-        "integracion_regional": "Sí"
+        "integracion_regional": "No"
       }
     },
     {
@@ -2877,19 +2875,19 @@
       "pais": "Kazajistán",
       "pais_excel": "Kazajistán",
       "codigo_excel": "KZ",
-      "sistema": "KEGOC y KOREM, el primero opera el sistema electrico fisico y el segundo opera exclusivamente el mercado comercial de compraventa de energia.",
+      "sistema": "Sistema eléctrico unificado de Kazajistán",
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Separación parcial",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "Sí",
-        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "categoria_mayorista": "Múltiples mecanismos mayoristas",
         "tipo_despacho": "Despacho centralizado",
         "configuracion_nodal": "Uninodal",
         "apertura_minorista": "Apertura parcial",
-        "comercializadores": "No",
+        "comercializadores": "Sí",
         "agregadores": "Sin información",
-        "integracion_regional": "Sí"
+        "integracion_regional": "No"
       }
     },
     {
@@ -2899,19 +2897,19 @@
       "pais": "Kirguistán",
       "pais_excel": "Kirguistán",
       "codigo_excel": "KG",
-      "sistema": "Holding estatal NEHC, operado por NESK (national electric grid of Kyrgyztan)",
+      "sistema": "Sistema eléctrico de Kirguistán",
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Separación parcial",
-        "estructura_propiedad": "Pública",
+        "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
-        "categoria_mayorista": "Monopolio verticalmente integrado",
+        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
         "tipo_despacho": "Despacho centralizado",
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
         "comercializadores": "No",
         "agregadores": "Sin información",
-        "integracion_regional": "Sí"
+        "integracion_regional": "No"
       }
     },
     {
@@ -2921,11 +2919,11 @@
       "pais": "Kuwait",
       "pais_excel": "Kuwait",
       "codigo_excel": "KW",
-      "sistema": "Sistema Electrico Nacional MEWRE",
+      "sistema": "Sistema eléctrico nacional de Kuwait (MEWRE)",
       "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Integración vertical",
-        "estructura_propiedad": "Pública",
+        "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
         "categoria_mayorista": "Empresa integrada con IPP",
         "tipo_despacho": "Despacho centralizado",
@@ -2943,16 +2941,16 @@
       "pais": "Líbano",
       "pais_excel": "Líbano",
       "codigo_excel": "LB",
-      "sistema": "Electricite du Liban",
-      "estado": "parcial",
+      "sistema": "Sistema eléctrico de Líbano (Électricité du Liban, EDL)",
+      "estado": "completa",
       "respuestas": {
         "integracion_actividades": "Integración vertical",
-        "estructura_propiedad": "Pública",
+        "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
         "categoria_mayorista": "Monopolio verticalmente integrado",
         "tipo_despacho": "Despacho centralizado",
         "configuracion_nodal": "No aplica",
-        "apertura_minorista": "Sin información",
+        "apertura_minorista": "Suministro cautivo",
         "comercializadores": "No",
         "agregadores": "Sin información",
         "integracion_regional": "No"
@@ -2971,7 +2969,7 @@
         "integracion_actividades": "Separación de actividades",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "Sí",
-        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "categoria_mayorista": "Pool obligatorio basado en ofertas",
         "tipo_despacho": "Despacho centralizado",
         "configuracion_nodal": "Uninodal",
         "apertura_minorista": "Suministro cautivo",
@@ -3983,7 +3981,7 @@
         "integracion_actividades": "Separación de actividades",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "Sí",
-        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
         "tipo_despacho": "Autodespacho",
         "configuracion_nodal": "Uninodal",
         "apertura_minorista": "Apertura plena",
@@ -4005,7 +4003,7 @@
         "integracion_actividades": "Separación de actividades",
         "estructura_propiedad": "Privada",
         "existencia_mercado": "Sí",
-        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
         "tipo_despacho": "Autodespacho",
         "configuracion_nodal": "Uninodal",
         "apertura_minorista": "Apertura plena",
@@ -4027,7 +4025,7 @@
         "integracion_actividades": "Separación de actividades",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "Sí",
-        "categoria_mayorista": "Pool voluntario por ofertas con contratos bilaterales físicos",
+        "categoria_mayorista": "Contratos bilaterales físicos con bolsa de energía",
         "tipo_despacho": "Coexistencia de ambos",
         "configuracion_nodal": "Multinodal",
         "apertura_minorista": "Apertura plena",
@@ -5875,7 +5873,7 @@
         "integracion_actividades": "Integración vertical",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "Sí",
-        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "categoria_mayorista": "Empresa integrada con IPP",
         "tipo_despacho": "Despacho centralizado",
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
@@ -5897,7 +5895,7 @@
         "integracion_actividades": "Integración vertical",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
-        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "categoria_mayorista": "Empresa integrada con IPP",
         "tipo_despacho": "No aplica",
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
@@ -5941,7 +5939,7 @@
         "integracion_actividades": "Integración vertical",
         "estructura_propiedad": "Mixta",
         "existencia_mercado": "No",
-        "categoria_mayorista": "Separación de actividades con IPP o licitaciones",
+        "categoria_mayorista": "Empresa integrada con IPP",
         "tipo_despacho": "No aplica",
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
@@ -6166,7 +6164,7 @@
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
         "comercializadores": "No",
-        "agregadores": "No",
+        "agregadores": "Sin información",
         "integracion_regional": "No"
       }
     },
@@ -6188,7 +6186,7 @@
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
         "comercializadores": "No",
-        "agregadores": "No",
+        "agregadores": "Sin información",
         "integracion_regional": "No"
       }
     },
@@ -6210,7 +6208,7 @@
         "configuracion_nodal": "No aplica",
         "apertura_minorista": "Suministro cautivo",
         "comercializadores": "No",
-        "agregadores": "No",
+        "agregadores": "Sin información",
         "integracion_regional": "No"
       }
     },
@@ -6276,7 +6274,7 @@
         "configuracion_nodal": "No aplica",
         "apertura_minorista": null,
         "comercializadores": null,
-        "agregadores": "No",
+        "agregadores": "Sin información",
         "integracion_regional": null
       }
     },
@@ -7235,8 +7233,8 @@
       "(vacío o fuera de lista)": 7
     },
     "estructura_propiedad": {
-      "Mixta": 186,
-      "Pública": 46,
+      "Mixta": 191,
+      "Pública": 41,
       "Privada": 14,
       "(vacío o fuera de lista)": 8,
       "Sin información": 3
@@ -7247,16 +7245,16 @@
       "(vacío o fuera de lista)": 4
     },
     "categoria_mayorista": {
-      "Empresa integrada con IPP": 76,
-      "Monopolio verticalmente integrado": 54,
-      "Separación de actividades con IPP o licitaciones": 35,
-      "Contratos bilaterales físicos con bolsa de energía": 29,
+      "Empresa integrada con IPP": 79,
+      "Monopolio verticalmente integrado": 53,
+      "Contratos bilaterales físicos con bolsa de energía": 32,
+      "Separación de actividades con IPP o licitaciones": 31,
       "(vacío o fuera de lista)": 18,
-      "Múltiples mecanismos mayoristas": 16,
+      "Múltiples mecanismos mayoristas": 17,
       "Pool obligatorio basado en costos auditados": 14,
-      "Pool voluntario por ofertas con contratos bilaterales físicos": 6,
       "Sin información": 5,
-      "Pool obligatorio basado en ofertas": 4
+      "Pool obligatorio basado en ofertas": 5,
+      "Pool voluntario por ofertas con contratos bilaterales físicos": 3
     },
     "tipo_despacho": {
       "Despacho centralizado": 203,
@@ -7275,28 +7273,27 @@
     },
     "apertura_minorista": {
       "Suministro cautivo": 154,
-      "Apertura parcial": 58,
+      "Apertura parcial": 59,
       "Apertura plena": 32,
-      "(vacío o fuera de lista)": 12,
-      "Sin información": 1
+      "(vacío o fuera de lista)": 12
     },
     "comercializadores": {
-      "No": 163,
-      "Sí": 81,
-      "Sin información": 10,
+      "No": 162,
+      "Sí": 83,
+      "Sin información": 9,
       "(vacío o fuera de lista)": 3
     },
     "agregadores": {
-      "No": 121,
-      "Sin información": 80,
+      "No": 117,
+      "Sin información": 84,
       "Sí": 54,
       "(vacío o fuera de lista)": 2
     },
     "integracion_regional": {
-      "No": 153,
-      "Sí": 92,
+      "No": 157,
+      "Sí": 89,
       "(vacío o fuera de lista)": 9,
-      "Sin información": 3
+      "Sin información": 2
     }
   },
   "conteos_resto_grupos": {
@@ -7307,8 +7304,8 @@
       "(vacío o fuera de lista)": 7
     },
     "estructura_propiedad": {
-      "Mixta": 173,
-      "Pública": 40,
+      "Mixta": 176,
+      "Pública": 37,
       "Privada": 12,
       "(vacío o fuera de lista)": 8,
       "Sin información": 3
@@ -7319,16 +7316,16 @@
       "(vacío o fuera de lista)": 4
     },
     "categoria_mayorista": {
-      "Empresa integrada con IPP": 70,
-      "Monopolio verticalmente integrado": 46,
-      "Separación de actividades con IPP o licitaciones": 30,
-      "Contratos bilaterales físicos con bolsa de energía": 29,
+      "Empresa integrada con IPP": 73,
+      "Monopolio verticalmente integrado": 45,
+      "Contratos bilaterales físicos con bolsa de energía": 32,
+      "Separación de actividades con IPP o licitaciones": 26,
       "(vacío o fuera de lista)": 18,
-      "Múltiples mecanismos mayoristas": 15,
+      "Múltiples mecanismos mayoristas": 16,
       "Pool obligatorio basado en costos auditados": 14,
-      "Pool voluntario por ofertas con contratos bilaterales físicos": 6,
-      "Pool obligatorio basado en ofertas": 4,
-      "Sin información": 4
+      "Pool obligatorio basado en ofertas": 5,
+      "Sin información": 4,
+      "Pool voluntario por ofertas con contratos bilaterales físicos": 3
     },
     "tipo_despacho": {
       "Despacho centralizado": 187,
@@ -7347,28 +7344,27 @@
     },
     "apertura_minorista": {
       "Suministro cautivo": 137,
-      "Apertura parcial": 54,
+      "Apertura parcial": 55,
       "Apertura plena": 32,
-      "(vacío o fuera de lista)": 12,
-      "Sin información": 1
+      "(vacío o fuera de lista)": 12
     },
     "comercializadores": {
-      "No": 152,
-      "Sí": 76,
-      "Sin información": 5,
+      "No": 151,
+      "Sí": 78,
+      "Sin información": 4,
       "(vacío o fuera de lista)": 3
     },
     "agregadores": {
-      "No": 107,
-      "Sin información": 73,
+      "No": 103,
+      "Sin información": 77,
       "Sí": 54,
       "(vacío o fuera de lista)": 2
     },
     "integracion_regional": {
-      "No": 132,
-      "Sí": 92,
+      "No": 136,
+      "Sí": 89,
       "(vacío o fuera de lista)": 9,
-      "Sin información": 3
+      "Sin información": 2
     }
   },
   "conteos_grupo2": {
@@ -7378,8 +7374,8 @@
       "Separación de actividades": 4
     },
     "estructura_propiedad": {
-      "Mixta": 13,
-      "Pública": 6,
+      "Mixta": 15,
+      "Pública": 4,
       "Privada": 2
     },
     "existencia_mercado": {

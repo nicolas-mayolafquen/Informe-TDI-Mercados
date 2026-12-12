@@ -1,0 +1,36 @@
+% ============================================================================
+% Sección 1 — Introducción (versión de 20 páginas)
+% Insumos: enunciado; docs/context/01 §1–2; data/processed/grupo2_fichas.json;
+% validacion_integridad.md; data/fuentes/fuentes_detalle.xlsx (niveles).
+% ============================================================================
+\section{Introducción}\label{sec:introduccion}
+
+\subsection{Objetivo y pregunta de investigación}\label{ssec:objetivo}
+
+El trabajo de investigación del curso EL7018 busca construir, de forma colectiva, una base comparable y trazable de los diseños de mercado eléctrico del mundo, que sirva de base a un artículo científico. La pregunta general es: \emph{¿cómo pueden caracterizarse y clasificarse comparativamente los diseños de mercados eléctricos existentes a nivel internacional, y qué tendencias, barreras y oportunidades se observan en su evolución?}~\cite{el7018_enunciado}. Al Grupo~2 le corresponde India y Asia Meridional. Su objetivo es caracterizar los sistemas de la zona con la ficha común, evaluar críticamente esa taxonomía a partir de su aplicación, explicar las configuraciones regionales y contrastarlas con la base consolidada del curso.
+
+\subsection{Alcance geográfico y unidades de análisis}\label{ssec:alcance}
+
+La zona comprende ocho países, identificados con códigos ISO~3166-1 alfa-2: Afganistán (AF), Bangladés (BD), Bután (BT), India (IN), Maldivas (MV), Nepal (NP), Pakistán (PK) y Sri Lanka (LK). Se aplicó la regla común de unidades de análisis: dentro de un país se levanta una ficha por cada sistema o jurisdicción con reglas, propiedad o mecanismos mayoristas sustantivamente distintos. La excepción son las redes físicamente aisladas que comparten un mismo marco institucional, que se agrupan en una ficha y declaran el supuesto en su alcance. El resultado son 21 unidades, que la Tabla~\ref{tab:unidades-analisis} (Anexo~\ref{anx:complementos}) detalla con su delimitación:
+\begin{itemize}
+	\item \textbf{Una ficha nacional} en Afganistán, Bangladés, Bután y Nepal. La de Afganistán agrupa cuatro subsistemas asincrónicos y redes provinciales aisladas bajo la misma empresa estatal \fic{G2-AF-1}{}.
+	\item \textbf{India (6):} una ficha nacional, para las bolsas y la capa federal, y cinco fichas que agrupan estados y territorios según la estructura de su sector: empresas estatales separadas, distribución privada, empresas semiintegradas, departamentos de gobierno y el sistema insular de Lakshadweep \fic{G2-IN-1}{}.
+	\item \textbf{Pakistán (4):} la red nacional, la empresa privada integrada K-Electric y los sistemas de Azad Jammu y Cachemira (AJK) y de Gilgit-Baltistán, que operan fuera del regulador nacional (fichas~\ref{ficha:G2-PK-1}–\ref{ficha:G2-PK-4}).
+	\item \textbf{Sri Lanka (2):} la red nacional y las cuatro islas aisladas frente a Jaffna.
+	\item \textbf{Maldivas (5):} la red del Gran Malé, las islas del operador estatal, la isla de servicios integrados de Dhuvaafaru, la isla con servicio público privado de Maamigili y los resorts con autogeneración.
+\end{itemize}
+Quedan fuera las microrredes rurales menores, los sistemas solares domiciliarios y la autogeneración detrás del medidor, salvo cuando constituyen el sistema, como en los resorts de Maldivas. La fecha de corte es \fechacorte; la base se extrajo en su versión final el \fechaExtraccion~\cite{el7018_base_fichas}.
+
+\subsection{Procedimiento de levantamiento de información}\label{ssec:procedimiento}
+
+El levantamiento tuvo dos fases. En la primera se hizo un barrido de fuentes primarias por país y se completó la ficha en la planilla común del curso, con listas cerradas validadas para diez ítems y texto libre para tres. En la segunda se auditó cada clasificación con un protocolo común: clasificación \emph{de facto} a la fecha de corte, reformas aprobadas pero no operativas descritas solo como contexto, y «Sin información» con nota cuando falta evidencia. Un script del grupo extrae la planilla, verifica su integridad (opciones válidas, ítems vacíos, códigos ISO y coherencia entre existencia de mercado y configuración nodal) y genera las tablas y figuras de este informe, de modo que ninguna clasificación se transcribe a mano. La versión final no tiene errores de integridad.
+
+Las fichas se corrigieron en tres instancias. La primera fue la revisión entre grupos en las mesas de trabajo del 20-11-2026; la segunda, una reunión de seguimiento con el profesor; y la tercera, la retroalimentación a la presentación de avance del 11-12-2026. En esta última el equipo docente precisó dos criterios que el grupo aplicó a todas las fichas antes del cierre (Sección~\ref{ssec:criterios}): la propiedad se clasifica por la generación, y un productor independiente (IPP) es un generador con autonomía para transar su energía.
+
+\subsection{Fuentes priorizadas}\label{ssec:fuentes}
+
+Se priorizaron fuentes primarias y oficiales: leyes y gacetas, decisiones de los reguladores, códigos de red y de mercado, informes de operadores y empresas eléctricas, y auditorías del Estado. Se complementaron con organismos multilaterales, como el Banco Asiático de Desarrollo, el Banco Mundial e IRENA, y con prensa especializada solo para hechos recientes sin otra fuente. Las 21 fichas citan 247 URL distintas. En las fichas de Afganistán, Bangladés y Pakistán, cada fuente se clasificó además en cinco niveles, desde la normativa o el regulador (nivel~1) hasta la prensa (nivel~5), y se ordenó por nivel y fecha. De sus 118 fuentes, 76 son de nivel~1 o~2 y 22 son de prensa.
+
+\subsection{Principales limitaciones}\label{ssec:limitaciones}
+
+La primera limitación es la asimetría de transparencia. En Afganistán, después de 2021, los organismos multilaterales informan más que las escasas publicaciones oficiales: 14 de sus 31 fuentes son multilaterales. En Maldivas, parte de la regulación de 2026 solo está publicada en dhivehi, por lo que comercializadores y agregadores quedan como «Sin información» en las cinco fichas \fic{G2-MV-1}{9–10}. La segunda es la de las reformas con fechas móviles: el mercado bilateral de Pakistán, el mercado legislado de Sri Lanka, el acceso abierto de Nepal y la plataforma de comercio de Bután están aprobados, pero no operan a la fecha de corte. La tercera es la agregación de India: sus 36 estados y territorios se agrupan en cinco fichas por estructura, lo que pierde diferencias entre estados de un mismo grupo. Por último, la ausencia de agregadores en India y Bután se infirió del marco regulatorio, sin una fuente que la acredite expresamente.

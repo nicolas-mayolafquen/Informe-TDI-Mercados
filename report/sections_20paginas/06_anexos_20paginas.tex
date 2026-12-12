@@ -1,0 +1,46 @@
+% ============================================================================
+% Anexos (versión de 20 páginas). Fuera del límite de páginas.
+% A: fichas íntegras (generadas desde el Excel; no editar a mano).
+% B: tablas y figuras extensas que el cuerpo cita.
+% ============================================================================
+\section{Fichas completas de los sistemas del Grupo 2}\label{anx:fichas}
+
+Las fichas reproducen la versión final de la base común del curso (extraída el \fechaExtraccion), con la respuesta, el fundamento y las fuentes de cada ítem. Las fuentes de Afganistán, Bangladés y Pakistán incluyen su nivel de confiabilidad (Sección~\ref{ssec:fuentes}). La marca «[sin URL]» señala ítems inferidos del marco regulatorio sin una fuente específica.
+
+\inputgenerado{fichas_grupo2}
+
+\section{Tablas y figuras complementarias}\label{anx:complementos}
+
+% Interlineado algo menor para que la tabla quepa en la página con el título del anexo.
+{\def\tablepaddingv{0.88}\renewcommand{\arraystretch}{0.88}\inputgenerado{tabla_unidades_analisis}}
+
+\inputgenerado{tabla_comparativa_regional}
+
+\begin{table}[H]
+	\centering
+	\caption{Ámbitos de la matriz mínima del enunciado~\cite{el7018_enunciado} y su cobertura en la ficha común. Los números son los de los ítems de la ficha.}
+	\label{tab:matriz-vs-ficha}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		Ámbito de la matriz mínima & Ítems de la ficha común & Aspectos sin ítem propio \\
+		\midrule
+		1. Estructura institucional y organización del sector & 1. Integración de actividades; 2. Estructura de propiedad & Funciones de regulador, operador del sistema y operador de mercado; alcance de la jurisdicción (solo en el alcance geográfico) \\
+		\addlinespace
+		2. Organización del mercado de energía & 3. Existencia del mercado; 4. Categoría mayorista; 5. Tipo de despacho; 6. Instrumentos de cobertura (abierto) & Horizontes de mercado (diario, intradiario, tiempo real) y reglas de formación y liquidación de precios \\
+		\addlinespace
+		3. Señales locacionales y congestión & 7. Configuración nodal & Opción zonal; gestión de congestiones y pérdidas \\
+		\addlinespace
+		4. Suficiencia y servicios complementarios & Ninguno (solo de forma indirecta en el ítem~6) & Mecanismos de capacidad, reservas, balance y responsabilidad por desvíos \\
+		\addlinespace
+		5. Mercado minorista y recursos distribuidos & 8. Existencia y apertura; 9. Comercializadores; 10. Agregadores & Respuesta de la demanda, generación distribuida, prosumidores y almacenamiento \\
+		\addlinespace
+		6. Integración e interconexiones & 11. Participación en mercados & Comercio bilateral transfronterizo y reglas de acceso a las interconexiones \\
+		\addlinespace
+		7. Contexto y trayectoria & 12. Evolución del sistema (abierto); 13. Tendencias, barreras y oportunidades (abierto) & --- \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\figuragenerada[0.92\linewidth]{fig_matriz_calor_grupo2}{Configuración de las unidades de análisis del Grupo~2 en los diez ítems de lista cerrada (versión gráfica de la Tabla~\ref{tab:comparativa-regional}). El color indica un nivel ordinal descriptivo definido por el grupo para esta figura: 0, integrado, público o sin mercado; 1, intermedio; 2, separado, privado o con mercado. En la categoría mayorista, C1 corresponde al nivel~0; C2 y C3, al~1; y C4 a C8, al~2. La escala describe el grado de separación, de participación privada y de competencia, sin juicio normativo sobre qué diseño es preferible. Gris: no aplica o sin información. Fuente: base común del curso~\cite{el7018_base_fichas}, extraída el \fechaExtraccion; corte: \fechacorte.}{fig:matriz-calor}

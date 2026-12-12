@@ -1,16 +1,16 @@
 # Validación de integridad — Excel maestro EL7018
 
 - **Archivo:** `data/raw/Fichas_TI_EL7018_consolidado.xlsx`
-- **SHA-256:** `d4abd677d7e1a85d3973dfd14f2aa9a87bf7e888b3a9e3d2e06de2e4f9d5f779`
-- **Generado:** 2026-12-11 08:14 con `scripts/extract_excel.py` (openpyxl 3.1.5)
+- **SHA-256:** `98b2a45978ff78c41186d39c710424301c8fe816a699a65ea7ee5a3eb853bea8`
+- **Generado:** 2026-12-11 21:41 con `scripts/extract_excel.py` (openpyxl 3.1.5)
 - **Fecha de corte de la clasificación:** 2026-11
 
 ## 0. Resumen
 
 | Severidad | Hallazgos (Grupo 2) |
 |---|---|
-| ERROR | 2 |
-| ADVERTENCIA | 10 |
+| ERROR | 0 |
+| ADVERTENCIA | 9 |
 | INFO | 9 |
 
 Criterio de severidad: **ERROR** = rompe una regla del contrato o del criterio del Grupo 2 (respuesta vacía o fuera de lista, metadato o ficha faltante, ISO no alfa-2, incoherencia Existencia/Nodal); **ADVERTENCIA** = afecta la trazabilidad (detalle o fuente vacíos, fuente sin URL, copias, celdas sueltas); **INFO** = observación analítica para la Sección 2.
@@ -20,8 +20,8 @@ Criterio de severidad: **ERROR** = rompe una regla del contrato o del criterio d
 - Grupo 2: 21 bloques de ficha detectados → 21 completas, 0 parciales y 0 vacías.
 - Respuestas cerradas fuera de lista: 0.
 - Incoherencias Existencia = «No» ∧ Configuración nodal ≠ «No aplica»: 0.
-- Códigos de país no alfa-2 o inconsistentes: 2.
-- URLs únicas citadas en las fichas del Grupo 2: 338.
+- Códigos de país no alfa-2 o inconsistentes: 0.
+- URLs únicas citadas en las fichas del Grupo 2: 342.
 
 ## 1. Estructura del libro
 
@@ -82,13 +82,13 @@ Criterio de severidad: **ERROR** = rompe una regla del contrato o del criterio d
 | G2-IN-4 | India | IN | Estados donde una empresa estatal concentra generación y distribución | W73 | completa | 0 | 0 | 0 | 1 | 13 |
 | G2-IN-5 | India | IN | Estados y UT donde un departamento de energía del gobierno opera la r… | AD73 | completa | 0 | 0 | 0 | 1 | 11 |
 | G2-IN-6 | India | IN | Sistema eléctrico de Lakshadweep (Lakshadweep Electricity Department) | AK73 | completa | 0 | 0 | 0 | 1 | 2 |
-| G2-NP-1 | Nepal | NP | Sistema eléctrico integrado de Nepal (INPS), operado por NEA | A96 | completa | 0 | 0 | 0 | 1 | 9 |
+| G2-NP-1 | Nepal | NP | Sistema eléctrico integrado de Nepal (INPS), operado por NEA | A96 | completa | 0 | 0 | 0 | 0 | 11 |
 | G2-PK-1 | Pakistán | PK | Sistema Nacional Interconectado (Red Nacional NGC / ISMO / CPPA-G — 1… | A118 | completa | 0 | 0 | 0 | 0 | 27 |
 | G2-PK-2 | Pakistán | PK | Sistema Eléctrico de K-Electric Limited (Concesión de Karachi y áreas… | H118 | completa | 0 | 0 | 0 | 0 | 16 |
 | G2-PK-3 | Pakistán | PK | Sistema Eléctrico de Azad Jammu y Cachemira (AJK Electricity Departme… | O118 | completa | 0 | 0 | 0 | 0 | 13 |
-| G2-PK-4 | Pakistán | PK | Sistemas Eléctricos Aislados de Gilgit-Baltistán (WPD GB y concesión … | V118 | completa | 0 | 0 | 0 | 0 | 9 |
-| G2-LK-1 | Sri Lanka | LKA | LKA-1 · Sistema interconectado nacional (red principal operada por el… | A140 | completa | 0 | 0 | 0 | 0 | 23 |
-| G2-LK-2 | Sri Lanka | LKA | LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu)… | H140 | completa | 0 | 0 | 0 | 0 | 17 |
+| G2-PK-4 | Pakistán | PK | Sistemas Eléctricos Aislados de Gilgit-Baltistán (WPD GB y concesión … | V118 | completa | 0 | 0 | 0 | 0 | 11 |
+| G2-LK-1 | Sri Lanka | LK | LKA-1 · Sistema interconectado nacional (red principal operada por el… | A140 | completa | 0 | 0 | 0 | 0 | 23 |
+| G2-LK-2 | Sri Lanka | LK | LKA-2 · Sistemas aislados de las islas de Jaffna: Delft (Neduntheevu)… | H140 | completa | 0 | 0 | 0 | 0 | 17 |
 | G2-MV-1 | Maldivas | MV | MV-1. Red interconectada del Gran Malé (Malé – Hulhumalé – Hulhulé / … | A160 | completa | 0 | 0 | 0 | 0 | 23 |
 | G2-MV-2 | Maldivas | MV | MV-2.Redes insulares aisladas atendidas por STELCO (incluidas las ex-… | H160 | completa | 0 | 0 | 0 | 0 | 23 |
 | G2-MV-3 | Maldivas | MV | MV-3. Red insular de R. Dhuvaafaru (MWSC — modelo de servicios integr… | V160 | completa | 0 | 0 | 0 | 0 | 13 |
@@ -113,10 +113,7 @@ Sin hallazgos.
 
 Se compara el código escrito con el alfa-2 del país (AF, BD, BT, IN, LK, MV, NP, PK).
 
-| Severidad | Ficha | Celda | Descripción |
-|---|---|---|---|
-| ERROR | G2-LK-1 (Sri Lanka) | B138 | Código «LKA» (alfa-3); el Grupo 2 estandariza ISO 3166-1 alfa-2 → «LK». |
-| ERROR | G2-LK-2 (Sri Lanka) | I138 | Código «LKA» (alfa-3); el Grupo 2 estandariza ISO 3166-1 alfa-2 → «LK». |
+Sin hallazgos.
 
 ## 7. Grupo 2 — coherencia Existencia del mercado / Configuración nodal
 
@@ -151,7 +148,6 @@ Reglas adicionales que no forman parte del contrato; sirven como insumo para las
 | ADVERTENCIA | G2-IN-4 (India) | AB83 | «Agregadores»: la fuente no contiene URL verificable («Sin fuente específica: inferido del marco de la CERC»). |
 | ADVERTENCIA | G2-IN-5 (India) | AI83 | «Agregadores»: la fuente no contiene URL verificable («Sin fuente específica: inferido del marco de la CERC»). |
 | ADVERTENCIA | G2-IN-6 (India) | AP83 | «Agregadores»: la fuente no contiene URL verificable («Sin fuente específica: inferido de la orden MYT de JERC»). |
-| ADVERTENCIA | G2-NP-1 (Nepal) | F106 | «Agregadores»: la fuente no contiene URL verificable («Sin fuente específica: inferido del marco de la ERC»). |
 | ADVERTENCIA | G2-LK-1 (Sri Lanka) | B137 | País escrito «SRI LANKA»; se normaliza a «Sri Lanka» en el JSON. |
 | ADVERTENCIA | G2-LK-2 (Sri Lanka) | I137 | País escrito «SRI LANKA»; se normaliza a «Sri Lanka» en el JSON. |
 
@@ -162,9 +158,9 @@ Cobertura medida contra la lista de países asignada a cada grupo en el enunciad
 | Grupo | Zona (etiqueta) | Bloques | Completas | Parciales | Vacíos | Países con ficha / asignados | Códigos alfa-2 / alfa-3 / otro | Fuera de lista |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Asia oriental | 10 | 10 | 0 | 0 | 3 / 3 | 10 / 0 / 0 | 4 |
-| 2 | Asia meridional | 21 | 21 | 0 | 0 | 8 / 8 | 19 / 2 / 0 | 0 |
+| 2 | Asia meridional | 21 | 21 | 0 | 0 | 8 / 8 | 21 / 0 / 0 | 0 |
 | 3 | Sudeste asiático | 13 | 12 | 1 | 0 | 11 / 11 | 13 / 0 / 0 | 0 |
-| 4 | Asia central y Medio Oriente | 28 | 27 | 1 | 0 | 24 / 24 | 28 / 0 / 0 | 0 |
+| 4 | Asia central y Medio Oriente | 28 | 28 | 0 | 0 | 24 / 24 | 28 / 0 / 0 | 0 |
 | 5 | Oceanía, Japón y Mongolia | 6 | 6 | 0 | 0 | 4 / 4 | 4 / 2 / 0 | 2 |
 | 6 | Pacífico insular | 14 | 12 | 2 | 0 | 12 / 12 | 9 / 5 / 0 | 0 |
 | 7 | Europa occidental y nórdica | 17 | 17 | 0 | 0 | 16 / 16 | 16 / 0 / 1 | 0 |

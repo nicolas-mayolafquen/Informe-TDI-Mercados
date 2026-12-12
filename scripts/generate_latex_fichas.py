@@ -33,7 +33,7 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_excel import _URL, norm, recortar_url  # noqa: E402  (misma detección de URLs que la extracción)
@@ -157,6 +157,9 @@ def tex(texto: str | None, donde: str = "") -> str:
 def tex_url(url: str, donde: str) -> str:
     if any(c in url for c in "{}\\"):
         raise CaracterNoAdmitido(f"URL con llaves o barra invertida en {donde}: {url}")
+    # Los caracteres no ASCII (p. ej., devanagari en una URL de Nepal) no tienen glifo en
+    # la fuente del informe: se escriben percent-encoded en UTF-8, que es la misma URL.
+    url = "".join(c if ord(c) < 128 else quote(c) for c in url)
     return r"\url{" + url + "}"
 
 

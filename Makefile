@@ -11,7 +11,7 @@ GLOBAL  := data/processed/global_grupos_resumen.json
 TABLAS  := report/generated/fichas_grupo2.tex
 FIGURAS := assets/figures/fig_matriz_calor_grupo2.pdf
 
-.PHONY: all data tables figures report slides fuentes-revision fuentes clean
+.PHONY: all data tables figures report report20 slides fuentes-revision fuentes clean
 
 all: tables figures report slides
 
@@ -36,6 +36,10 @@ $(FIGURAS): $(JSON) $(GLOBAL) scripts/generate_figures.py scripts/generate_latex
 ## 4. Informe y presentación (-g fuerza la pasada completa cuando aparecen tablas nuevas)
 report: tables figures
 	cd report && latexmk -g -pdf -interaction=nonstopmode main.tex
+
+# Versión de 10 a 20 páginas sin anexos (indicación docente de diciembre de 2026).
+report20: tables figures
+	cd report && latexmk -g -pdf -interaction=nonstopmode main_20paginas.tex
 
 slides: tables figures
 	cd presentation && latexmk -g -pdf -interaction=nonstopmode main_beamer.tex

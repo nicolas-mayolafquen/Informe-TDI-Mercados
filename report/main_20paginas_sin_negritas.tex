@@ -1,0 +1,104 @@
+% ============================================================================
+% Informe final (versión de 10 a 20 páginas, SIN títulos de párrafo en negrita) — EL7018 Mercados Internacionales
+% de la Energía (Primavera 2026). Grupo 2: India y Asia Meridional.
+%
+% Instrucción docente: mínimo 10 y máximo 20 páginas sin contar los anexos,
+% con todos los contenidos evaluables. Esta versión:
+%   - no fuerza páginas nuevas entre secciones;
+%   - deja en los anexos las fichas íntegras y las tablas y figuras extensas;
+%   - incorpora la retroalimentación de la presentación del 11-12-2026
+%     (significado de «IPP» y propiedad según la generación).
+% Variante de main_20paginas.tex: los temas se introducen en la primera oración de
+% cada párrafo, sin \paragraph{} ni viñetas con negrita. Texto y cifras idénticos.
+% El informe extenso (main.tex) y main_20paginas.tex se conservan sin cambios.
+%
+% Compilar desde report/:  latexmk -pdf main_20paginas_sin_negritas.tex  (o `make report20-sin-negritas`)
+% ============================================================================
+\documentclass[letterpaper,11pt]{article}
+
+\input{preamble}
+
+% --- Ajustes de esta versión -------------------------------------------------
+% Índice breve: solo secciones (sin listas de figuras ni de tablas), en la misma
+% página del resumen.
+\def\showindexoffigures {false}
+\def\showindexoftables {false}
+\setcounter{tocdepth}{1}
+
+% Fecha de entrega en la portada (la del preámbulo es una marca de borrador).
+\def\tablaintegrantes {
+\begin{tabular}{ll}
+	Integrantes:
+	& \begin{tabular}[t]{@{}l@{}}
+		José Manuel Castro \\
+		Patricio Jara Araya \\
+		Nicolás Mayolafquén S.
+	\end{tabular} \\
+	Profesor:
+	& \begin{tabular}[t]{@{}l@{}}
+		Rodrigo Palma B.
+	\end{tabular} \\
+	Auxiliar:
+	& \begin{tabular}[t]{@{}l@{}}
+		Dasla Pando F.
+	\end{tabular} \\
+	Ayudantes:
+	& \begin{tabular}[t]{@{}l@{}}
+		Felipe Campusano C. \\
+		Francisca Muñoz \\
+		Francisco Inostrosa \\
+		Javiera Jaime C.
+	\end{tabular} \\
+	& \\
+	\multicolumn{2}{l}{Fecha de corte de la información: \fechacorte} \\
+	\multicolumn{2}{l}{Fecha de entrega: 11 de diciembre de 2026} \\
+	\multicolumn{2}{l}{\localizacionuniversidad}
+\end{tabular}}
+
+% Referencias compactas.
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{0pt}
+
+% En las fichas generadas, \pendiente marca fuentes sin URL («sin URL»). En esta
+% versión se imprime como nota neutra entre corchetes, no como marca de borrador.
+\renewcommand{\pendiente}[1]{\textit{[#1]}}
+
+\begin{document}
+
+% Portada y configuración de página de la plantilla. El logo de la portada
+% (estilo 6) entra 17 pt en el margen por diseño; solo ahí se tolera.
+\hfuzz=20pt
+\input{lib/page/portrait}
+\input{lib/cfg/page}
+\hfuzz=1pt
+
+% Resumen e índice en una sola página: el índice de la plantilla empieza con
+% \newpage, que aquí se anula dentro de un grupo.
+\input{sections_20paginas_sin_negritas/00_resumen_20paginas_sin_negritas}
+\begingroup
+\let\newpage\relax
+\vspace{0.6cm}
+\input{lib/page/index}
+\endgroup
+\input{lib/cfg/final}
+
+% ------------------------------- Cuerpo ------------------------------------
+% Sin \clearpage entre secciones (indicación docente).
+\input{sections_20paginas_sin_negritas/01_introduccion_20paginas_sin_negritas}
+\input{sections_20paginas_sin_negritas/02_analisis_taxonomia_20paginas_sin_negritas}
+\input{sections_20paginas_sin_negritas/03_caracterizacion_sistemas_20paginas_sin_negritas}
+\input{sections_20paginas_sin_negritas/04_analisis_regional_20paginas_sin_negritas}
+\input{sections_20paginas_sin_negritas/05_sintesis_global_20paginas_sin_negritas}
+
+% ----------------------------- Referencias ---------------------------------
+\printbibliography[heading=bibintoc, title={Referencias}]
+
+% ------------------------------- Anexos ------------------------------------
+\begin{anexo}
+	% En el índice, los anexos solo con su título (no cada ficha). El entorno anexo
+	% sube tocdepth a 3; esta línea lo devuelve a 1 al leer el índice.
+	\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+	\input{sections_20paginas_sin_negritas/06_anexos_20paginas_sin_negritas}
+\end{anexo}
+
+\end{document}

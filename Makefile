@@ -11,7 +11,7 @@ GLOBAL  := data/processed/global_grupos_resumen.json
 TABLAS  := report/generated/fichas_grupo2.tex
 FIGURAS := assets/figures/fig_matriz_calor_grupo2.pdf
 
-.PHONY: all data tables figures report report20 slides fuentes-revision fuentes clean
+.PHONY: all data tables figures report report20 report20-sin-negritas slides fuentes-revision fuentes clean
 
 all: tables figures report slides
 
@@ -40,6 +40,10 @@ report: tables figures
 # Versión de 10 a 20 páginas sin anexos (indicación docente de diciembre de 2026).
 report20: tables figures
 	cd report && latexmk -g -pdf -interaction=nonstopmode main_20paginas.tex
+
+# Variante sin títulos de párrafo en negrita (mismo texto y cifras).
+report20-sin-negritas: tables figures
+	cd report && latexmk -g -pdf -interaction=nonstopmode main_20paginas_sin_negritas.tex
 
 slides: tables figures
 	cd presentation && latexmk -g -pdf -interaction=nonstopmode main_beamer.tex
